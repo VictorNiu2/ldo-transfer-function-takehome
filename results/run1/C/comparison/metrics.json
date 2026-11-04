@@ -1,0 +1,37 @@
+{
+  "comparison": {
+    "high_frequency": {
+      "hz": 9999999.999999812,
+      "predicted_abs_ohm": 0.05294029209257807,
+      "reference_abs_ohm": 0.05294027578983847
+    },
+    "limits": {
+      "max_db": 0.5,
+      "max_deg": 3.0
+    },
+    "low_frequency": {
+      "hz": 10.0,
+      "predicted_real_ohm": -0.1033436714856587,
+      "reference_real_ohm": -0.1033437656862836
+    },
+    "max_db_error": 0.0001187113575105489,
+    "max_db_error_hz": 724435.9600749789,
+    "max_deg_error": 0.0011655121556845287,
+    "max_deg_error_hz": 999999.9999999842,
+    "max_relative_error": 2.038506990838976e-05,
+    "max_relative_error_hz": 999999.9999999842,
+    "peak": {
+      "predicted_abs_ohm": 0.29380521189564446,
+      "predicted_hz": 999999.9999999842,
+      "reference_abs_ohm": 0.2938056009700111,
+      "reference_hz": 999999.9999999842
+    },
+    "within_limits": true
+  },
+  "op_agreement": {
+    "agrees": true,
+    "failures": [],
+    "max_current_delta_a": 0.0,
+    "max_voltage_delta_v": 0.0
+  }
+}

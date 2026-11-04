@@ -1,0 +1,82 @@
+Title: * nominal operating-point fixture for the supplied sky130 ldo.
+Date: Wed Nov  4 15:56:39  2026
+Command: ngspice-47, Build 
+Plotname: Operating Point
+Flags: real
+No. Variables: 36
+No. Points: 1
+Variables:
+	0	v(vss)	voltage
+	1	v(fb_div)	voltage
+	2	v(gate)	voltage
+	3	v(gate_drive)	voltage
+	4	v(ibias)	voltage
+	5	v(m.xldo.xbias.msky130_fd_pr__nfet_01v8#body)	voltage
+	6	v(m.xldo.xbias.msky130_fd_pr__nfet_01v8#dbody)	voltage
+	7	v(m.xldo.xbias.msky130_fd_pr__nfet_01v8#sbody)	voltage
+	8	v(m.xldo.xinn.msky130_fd_pr__nfet_01v8#body)	voltage
+	9	v(m.xldo.xinn.msky130_fd_pr__nfet_01v8#dbody)	voltage
+	10	v(m.xldo.xinn.msky130_fd_pr__nfet_01v8#sbody)	voltage
+	11	v(m.xldo.xinp.msky130_fd_pr__nfet_01v8#body)	voltage
+	12	v(m.xldo.xinp.msky130_fd_pr__nfet_01v8#dbody)	voltage
+	13	v(m.xldo.xinp.msky130_fd_pr__nfet_01v8#sbody)	voltage
+	14	v(m.xldo.xload.msky130_fd_pr__pfet_01v8#body)	voltage
+	15	v(m.xldo.xload.msky130_fd_pr__pfet_01v8#dbody)	voltage
+	16	v(m.xldo.xload.msky130_fd_pr__pfet_01v8#sbody)	voltage
+	17	v(m.xldo.xlout.msky130_fd_pr__pfet_01v8#body)	voltage
+	18	v(m.xldo.xlout.msky130_fd_pr__pfet_01v8#dbody)	voltage
+	19	v(m.xldo.xlout.msky130_fd_pr__pfet_01v8#sbody)	voltage
+	20	v(m.xldo.xpass.msky130_fd_pr__pfet_01v8#body)	voltage
+	21	v(m.xldo.xpass.msky130_fd_pr__pfet_01v8#dbody)	voltage
+	22	v(m.xldo.xpass.msky130_fd_pr__pfet_01v8#sbody)	voltage
+	23	v(m.xldo.xtail.msky130_fd_pr__nfet_01v8#body)	voltage
+	24	v(m.xldo.xtail.msky130_fd_pr__nfet_01v8#dbody)	voltage
+	25	v(m.xldo.xtail.msky130_fd_pr__nfet_01v8#sbody)	voltage
+	26	v(vcap)	voltage
+	27	v(vin)	voltage
+	28	i(vin)	current
+	29	i(vjoin)	current
+	30	v(vout)	voltage
+	31	v(vref)	voltage
+	32	i(vref)	current
+	33	i(vss)	current
+	34	v(xldo.nleft)	voltage
+	35	v(xldo.tail)	voltage
+Values:
+ 0	0.000000000000000e+00
+	8.023431229742339e-01
+	9.526521025851753e-01
+	9.526521025851753e-01
+	6.333655846081298e-01
+	8.042295633909876e-12
+	2.010404427995072e-11
+	4.022762476015033e-12
+	1.427106573776425e-11
+	3.120077236879659e-11
+	1.084897140730540e-11
+	1.185029261724361e-11
+	2.591140219452690e-11
+	9.638614461107871e-12
+	1.799999999957713e+00
+	1.799999999953348e+00
+	1.799999999978852e+00
+	1.799999999987553e+00
+	1.799999999972347e+00
+	1.799999999993772e+00
+	1.799999999991947e+00
+	1.799999999980832e+00
+	1.799999999995946e+00
+	1.856347718898943e-12
+	4.639461408051990e-12
+	9.295737872356009e-13
+	1.203514684461352e+00
+	1.800000000000000e+00
+	-1.013803640033806e-02
+	0.000000000000000e+00
+	1.203514684461352e+00
+	7.999999999999999e-01
+	0.000000000000000e+00
+	1.063223129820740e-15
+	7.894939370031382e-01
+	1.386529886392678e-01
+
