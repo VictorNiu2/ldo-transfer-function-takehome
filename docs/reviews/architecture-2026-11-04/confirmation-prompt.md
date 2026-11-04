@@ -1,0 +1,9 @@
+Codex follow-up: I applied the agreed edits to docs/ARCHITECTURE.md and docs/DESIGN.md. Please read the current documents and give a final read-only consistency check, in at most 300 words. Do not edit, simulate, start another agent or expand scope. Report only remaining consequential contradictions; otherwise confirm the architecture is coherent for implementation with the stated untested limits.
+
+Key choices: A/B rebuild via build(variant,devices,nominal_op) under a conservative reuse allowlist; DescriptorModel archives b/c/units; all freezes all variants before AC and requires the archived LLM bundle early; full referenced-file verification; optional Git; optional read-only AAA; symbolic explanations are not accepted reductions; eigen/mpmath/benchmark environment qualifications and unsupported pole-zero explanation corrected.
+
+Two deliberate refinements to your suggestions:
+- Model-path identity includes prediction orchestration and OP parsing too. It uses an explicit list of whole source files, excluding plot-only files. If comparison shares analysis.py, a change there conservatively invalidates construction identity; no fragile function-level hashes. Reporting revision is recorded separately.
+- Initial OP limits include voltage absolute 1uV + relative 1e-6, current absolute 1nA + relative 1e-5. They are explicitly proposed and must be checked for nominal repeatability, then frozen before variants. No claim they are measured yet.
+
+I withdrew the causal explanation for the failed degree-two polynomial truncation completely; even "breaks a near-cancelled pair" is unverified. The documents distinguish the successful two-pole modal approximation. The 8-node symbolic topology is explicitly an approximation to full MNA. We will leave numerical and symbolic benchmark source untouched in this architecture review.

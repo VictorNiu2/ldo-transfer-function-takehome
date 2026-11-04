@@ -1,0 +1,117 @@
+"""Sequence analysis and reference validation; own reference and report files.
+
+Outside the frozen construction identity. Reports may be recomputed from saved
+arrays, but nothing here may replace a frozen prediction.
+"""
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from . import compare, config, model, plots, simulate, workflows
+from .analysis import Response
+from .simulate import ProtocolError
+
+LLM_BUNDLE_FILES = ("prompt.md", "metadata.json", "response.txt", "parsed.json")
+PENDING_EXPERIMENT = "not implemented yet"
+
+
+def _reference(condition: config.ResolvedCondition, circuit: model.Circuit, role: str,
+               directory: Path, ledger: simulate.Ledger) -> tuple[Response, simulate.OperatingPoint]:
+    deck = simulate.ac_deck(condition, circuit.probe_nodes, circuit.device_paths, model.OP_PARAMETERS)
+    record = simulate.run(deck, role, directory, condition, ledger)
+    frequency, values = simulate.read_ac(record, len(workflows.frequency_grid(condition)))
+    response = Response(frequency, values)
+    workflows.save_response(response, directory / "response.npz")
+    op = simulate.read_op(record)
+    workflows.save_op(op, directory / "operating_point.json")
+    return response, op
+
+
+def _report(case: Path, title: str, prediction: Response, reference: Response,
+            frozen_op: simulate.OperatingPoint, reference_op: simulate.OperatingPoint,
+            limits: dict[str, float]) -> dict[str, Any]:
+    agreement = compare.op_agreement(frozen_op, reference_op)
+    comparison = compare.compare(prediction, reference, limits)
+    summary = {"comparison": comparison.to_json(), "op_agreement": agreement}
+    workflows.write_json(case / "comparison" / "metrics.json", summary)
+    plots.response_figure(case / "comparison" / "response.png", title,
+                          reference.frequency_hz, prediction.values, reference.values)
+    if not agreement["agrees"]:
+        raise ProtocolError(f"reference bias disagrees with the model: {agreement['failures']}")
+    return summary
+
+
+def analyze(config_path: Path, out: Path, circuit: Path | None = None) -> dict[str, Any]:
+    """Build the nominal model and compare it with nominal ngspice AC."""
+    built = workflows.construct_nominal(config_path, out, circuit)
+    case = out / "nominal"
+    ledger = simulate.Ledger(out / "ledger.jsonl")
+    reference, reference_op = _reference(built.condition, built.circuit, "nominal_validation",
+                                         case / "reference", ledger)
+    return _report(case, "Nominal: model built from .op vs ngspice AC", built.response, reference,
+                   built.op, reference_op, workflows.comparison_limits(built.condition))
+
+
+def validate(config_path: Path, variant: str, out: Path) -> dict[str, Any]:
+    """Run one variant's AC reference only after verifying its frozen prediction."""
+    condition = config.resolve(config_path, variant)
+    case = out / variant
+    prediction_dir = case / "prediction"
+    manifest = workflows.verify_manifest(prediction_dir, condition)
+    if (case / "reference").exists():
+        raise ProtocolError(f"{variant} already has a reference result")
+    ledger = simulate.Ledger(out / "ledger.jsonl")
+    ledger.verify()
+    ledger.append("validation_started", {"variant": variant,
+                                         "manifest_hash": manifest["manifest_hash"]})
+    circuit = workflows.load_circuit(condition)
+    reference, reference_op = _reference(condition, circuit, "validation", case / "reference", ledger)
+    prediction = workflows.load_response(prediction_dir / "transfer" / "response.npz")
+    frozen_op = workflows.load_op(prediction_dir / "op" / "operating_point.json")
+    summary = _report(case, f"Case {variant}: frozen prediction vs ngspice AC", prediction,
+                      reference, frozen_op, reference_op, manifest["comparison_limits"])
+    ledger.append("validation_finished", {
+        "variant": variant, "manifest_hash": manifest["manifest_hash"],
+        "within_limits": summary["comparison"]["within_limits"]})
+    return summary
+
+
+def check_llm_bundle(path: Path) -> dict[str, Any]:
+    """Require a complete archived LLM response before any simulation starts."""
+    missing = [name for name in LLM_BUNDLE_FILES if not (path / name).is_file()]
+    if missing:
+        raise ProtocolError(f"LLM archive {path} is missing {missing}")
+    return workflows.read_json(path / "parsed.json")
+
+
+def compare_llm(bundle: dict[str, Any], case: Path, destination: Path) -> dict[str, Any]:
+    prediction = workflows.load_response(case / "prediction" / "transfer" / "response.npz")
+    reference = workflows.load_response(case / "reference" / "response.npz")
+    anchors = np.array([row["hz"] for row in bundle["anchors"]])
+    values = np.array([complex(row["real_ohm"], row["imag_ohm"]) for row in bundle["anchors"]])
+    result = compare.anchor_comparison(anchors, values, prediction, reference)
+    workflows.write_json(destination / "comparison.json", result)
+    return result
+
+
+def reproduce(config_path: Path, llm_archive: Path, out: Path) -> dict[str, Any]:
+    """Rerun everything in a fresh directory. A rerun is not a new blind experiment."""
+    bundle = check_llm_bundle(llm_archive)
+    if out.exists() and any(out.iterdir()):
+        raise ProtocolError(f"{out} must be new or empty")
+    analyze(config_path, out)
+    variants = [v["id"] for v in workflows.read_json(config_path)["variants"]]
+    for variant in variants:
+        workflows.predict(config_path, variant, out)
+    shutil.copytree(llm_archive, out / "llm")
+    results = {variant: validate(config_path, variant, out) for variant in variants}
+    llm_case = bundle.get("variant", "C")
+    llm = compare_llm(bundle, out / llm_case, out / "llm")
+    summary = {"label": "reproduction, not a blind run", "variants": results, "llm": llm,
+               "experiment": PENDING_EXPERIMENT}
+    workflows.write_json(out / "summary.json", summary)
+    return summary

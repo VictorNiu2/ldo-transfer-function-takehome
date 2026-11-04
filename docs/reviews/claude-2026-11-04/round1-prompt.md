@@ -1,0 +1,12 @@
+You are reviewing the LDO transfer-function take-home with Codex at the user's explicit request. This is a design collaboration, NOT the assignment's later blind LLM change prediction.
+
+Read TASK.md, docs/DESIGN.md, docs/spikes/spike.py, docs/spikes/spike2.py, and materials/ldo/* as needed. You have read-only tools. Do not edit files or run simulations. Do not predict or obtain variant A/B/C responses. Preserve the later prediction-before-reference protocol.
+
+Review and refine the approach, not just code style. Compare (1) operating-point-derived charge-conserving MNA, (2) nominal-AC fitted macromodel plus analytic external branch updates, (3) a hand-derived loop model. Recommend a practical primary approach and fallback for the assignment's 6–8-hour scope. Challenge assumptions about BSIM4 extraction, multiplicity, orientation, singular C / descriptor systems, numerical pole-residue reduction, DC/direct terms, time-domain applicability, simulation provenance and blind prediction, scope claims, and validation priorities. Identify any missing deliverable or likely time sink. Rank concrete issues, suggest exact changes to the plan, and identify what needs experimental evidence. Avoid inventing results; cite local file lines where useful.
+
+Codex's prior review, experimentally reproduced with ngspice 47:
+- spike.py applies the PMOS rs formula to all devices. The supplied NMOS wrapper at models_fet.spice around line 10042 uses (89.1*nf/w+443.5)*(0.14/w)/m instead. Correcting only that in a temporary copy reduced nominal max magnitude error from 0.0156 dB to roughly 0.0001 dB, max complex relative error to 1.21e-5, and removed nearly all the 0.15% DC gap. Originals are not yet changed.
+- The proposed '.ac' blacklist misses undotted ac commands in .control (as used in spike.py). Prefer generated role-specific commands and an allowlist, accounting for includes/startup behavior.
+- spike2.py's d=np.mean(exact-h) is a complex in-band fit to MNA response, not DC matching as its comment claims. Literal d=-ESR yielded about 0.01692 dB and 0.11841 deg nominal max error before the rs correction; the fit gave 0.01562 dB and 0.12150 deg. Need a clearly defined real reduced model and an error budget separate from extraction.
+
+Please return a candid review, approach comparison, and specific minimal revisions. Aim for about 1000–1500 words; give independent judgment rather than simply endorsing Codex's findings.

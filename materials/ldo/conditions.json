@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "circuit": "circuit.spi",
+  "nominal_deck": "nominal.cir",
+  "analysis": {
+    "transfer": "delta_vout_over_delta_iload",
+    "input_element": "ILOAD",
+    "input_positive_direction": {"from": "vout", "to": "vss"},
+    "output_voltage": {"positive_node": "vout", "negative_node": "vss"},
+    "transfer_unit": "V/A",
+    "frequency_hz": {"start": 10, "stop": 10000000}
+  },
+  "nominal": {
+    "corner": "tt",
+    "temperature_c": 27,
+    "parameters": {
+      "SUPPLY_V": 1.8,
+      "REFERENCE_V": 0.8,
+      "BIAS_A": 0.00005,
+      "LOAD_A": 0.01,
+      "COUT_F": 0.000001,
+      "ESR_OHM": 0.05,
+      "RFB_TOP_OHM": 300000,
+      "RFB_BOTTOM_OHM": 600000
+    }
+  },
+  "variant_base": "nominal",
+  "variants": [
+    {"id": "A", "parameter_overrides": {"COUT_F": 0.0000012}},
+    {"id": "B", "parameter_overrides": {"ESR_OHM": 0.1}},
+    {"id": "C", "parameter_overrides": {"LOAD_A": 0.03}}
+  ]
+}

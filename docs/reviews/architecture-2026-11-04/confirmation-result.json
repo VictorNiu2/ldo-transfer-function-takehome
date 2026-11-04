@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 117176,
+  "stop_reason": "end_turn",
+  "session_id": "a2664ff3-0a69-4ff1-a2a3-d17b52f26e79",
+  "total_cost_usd": 2.3270228,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 25305,
+    "cache_read_input_tokens": 551539,
+    "output_tokens": 3052,
+    "output_tokens_details": {
+      "thinking_tokens": 2137
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 25305,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2881,
+        "cache_read_input_tokens": 280024,
+        "cache_creation_input_tokens": 16796,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 16796
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 10809,
+      "thinkingTokens": 7185,
+      "cacheReadInputTokens": 599494,
+      "cacheCreationInputTokens": 248865,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 248865,
+      "webSearchRequests": 0,
+      "costUSD": 2.3270228,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 3,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "**One consequential contradiction remains. Otherwise the architecture is coherent for implementation, with the stated untested limits.**\n\n**The problem:** the whole-file identity conflicts with the build order and the frozen-result rule. It shows up in two ways:\n\n1. **Validation written after the freeze.** ARCHITECTURE section 8 freezes at step 5 and builds `validate` at step 7. Section 5 includes prediction orchestration in the identity, and section 2 places `analyze`, `predict`, `validate` and `all` all in `workflows.py`. Writing `validate` after the freeze would change a hashed file, so `validate` would reject the frozen predictions on its first run.\n2. **Comparison fixes after the reference exists.** Comparison shares `analysis.py`, so fixing a metric bug would change the construction identity. `validate` would then demand a new prediction, even though the frozen H is unchanged and the blind result is already spent. That conflicts with section 5's \"later diagnostic corrections\" and with preserving the original result.\n\n**Smallest fix:**\n- Move `compare` and `reference_pole_check` into `compare.py`.\n- Move validation and `all` orchestration into `validation.py`.\n- Exclude both files from the identity and record their revision separately.\n- Keep `analysis.py` limited to solve and reduce, and keep `workflows.py` limited to the construction and prediction paths, so both stay hashed.\n- Update the section 2 tables and the section 5 wording, and delete the \"if comparison shares `analysis.py`\" sentence. The \"conservative invalidation\" case no longer applies.\n- Keep prediction-time reduction checks in `analysis.py`, because they feed the frozen manifest.\n\nIf you keep the current files instead, `validate`, `all` and comparison must be finished and tested on nominal before step 5, and any later fix to them would force a non-blind re-prediction. I don't recommend that.\n\n**Minor:** `all` needs a defined LLM archive location or flag, because the CLI examples show neither.\n\n**Checked and consistent:** the b/c sign, the Zint and Ddc formulas, the OP reuse allowlist, the blind ordering, optional Git, AAA scope, symbolic status and the environment pinning.",
+  "ttft_ms": 1387,
+  "type": "result",
+  "duration_ms": 31382,
+  "uuid": "b495a1d1-31d2-49fe-877e-53f2dc53c4e0",
+  "ttft_stream_ms": 789,
+  "time_to_request_ms": 101,
+  "first_content_frame_ms": 789,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "claude-opus-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3052,
+      "cacheReadInputTokens": 551539,
+      "cacheCreationInputTokens": 25305,
+      "webSearchRequests": 0,
+      "costUSD": 0.3738038,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2137,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 25305,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}

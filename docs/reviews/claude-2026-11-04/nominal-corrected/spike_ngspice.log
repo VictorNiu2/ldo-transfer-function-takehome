@@ -1,0 +1,210 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * spike nominal
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gm] = 8.240154701366598e-04
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gds] = 4.652240012059016e-06
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gmbs] = 1.811499710798820e-04
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgg] = 3.118756145967809e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgd] = -1.86493082548992e-16
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgs] = -2.64728201716148e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgb] = -4.69609197980842e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cdg] = -1.01374149379536e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cdd] = 2.218261999125912e-16
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cds] = 1.262974028176124e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cdb] = -2.51450796379887e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[csg] = -1.51612113787793e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[csd] = 5.903014737586027e-17
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[css] = 1.891377161928215e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[csb] = -3.75846325524040e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cbg] = -5.88893514294513e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cbd] = -9.43632647394592e-17
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cbs] = -5.07069172942861e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cbb] = 1.096906319884769e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgso] = 1.576406400000000e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgdo] = 1.576406400000000e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgbo] = 7.841934719999999e-19
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[capbd] = 9.418585300246560e-15
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[capbs] = 1.368052124441264e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gbd] = 1.000000000016677e-12
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gbs] = 1.004724197168944e-12
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[id] = 4.394232423260887e-05
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gm] = 8.053515636844911e-04
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gds] = 4.232720839725369e-06
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gmbs] = 1.771075786223156e-04
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgg] = 3.109338903342353e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgd] = -8.59714292415376e-17
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgs] = -2.63618527371792e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgb] = -4.72293915332021e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cdg] = -1.00851549744256e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cdd] = 1.026219675856241e-16
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cds] = 1.257694563283857e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cdb] = -2.50205285517157e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[csg] = -1.51025666348283e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[csd] = 2.687604205997894e-17
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[css] = 1.884533639324767e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[csb] = -3.74545736262538e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cbg] = -5.90566742416967e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cbd] = -4.35265804040654e-17
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cbs] = -5.06042928890709e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cbb] = 1.097044937111716e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgso] = 1.576406400000000e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgdo] = 1.576406400000000e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgbo] = 7.841934719999999e-19
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[capbd] = 8.768680148106740e-15
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[capbs] = 1.368053303397334e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gbd] = 1.000000000000127e-12
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gbs] = 1.004724363746539e-12
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[id] = 4.275683579076465e-05
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gm] = 6.485376248661082e-04
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gds] = 7.176197966542905e-06
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gmbs] = 1.738012816838302e-04
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgg] = 1.200673897306087e-13
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgd] = 3.205398955214591e-16
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgs] = -1.00447125254881e-13
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgb] = -1.99408043712493e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cdg] = -3.63447914812657e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cdd] = -1.40633701307748e-16
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cds] = 4.676686674883752e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cdb] = -1.02814415662641e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[csg] = -5.44696669913584e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[csd] = -2.29973130216644e-16
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[css] = 7.010615794414707e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[csb] = -1.54065178225720e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cbg] = -2.92529312579846e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cbd] = 5.006693600293373e-17
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cbs] = -1.64258994381038e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cbb] = 4.562876376008544e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgso] = 4.737768644825192e-15
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgdo] = 4.661682315678371e-15
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgbo] = 0.000000000000000e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[capbd] = 9.368470221426749e-15
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[capbs] = 1.536211256261420e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gbd] = 1.000000000000102e-12
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gbs] = 1.282439329203771e-12
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[id] = 4.394232283050529e-05
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gm] = 6.336971203917857e-04
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gds] = 7.412305801496794e-06
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gmbs] = 1.699489423447207e-04
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgg] = 1.199588684548056e-13
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgd] = 3.113083401369980e-16
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgs] = -1.00311078217890e-13
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgb] = -1.99590985770530e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cdg] = -3.63092068908580e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cdd] = -1.28900422530677e-16
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cds] = 4.671195152933948e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cdb] = -1.02738442159508e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[csg] = -5.43927232719853e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[csd] = -2.26579240708390e-16
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[css] = 7.000684537247119e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[csb] = -1.53875428597775e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cbg] = -2.92569382919623e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cbd] = 4.417132310206920e-17
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cbs] = -1.64077186839211e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cbb] = 4.562048565278133e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgso] = 4.737768651607855e-15
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgdo] = 4.712355262028319e-15
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgbo] = 0.000000000000000e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[capbd] = 9.988348857641040e-15
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[capbs] = 1.536215208925678e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gbd] = 1.000000000010405e-12
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gbs] = 1.282471200170898e-12
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[id] = 4.275683584213058e-05
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gm] = 1.732388027248009e-03
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gds] = 6.729549269559908e-05
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gmbs] = 3.762434605370595e-04
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgg] = 3.100050163980129e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgd] = -2.14427176711482e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgs] = -2.50821154599123e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgb] = -3.77411441277418e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cdg] = -1.07917589415952e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cdd] = 2.790227135723146e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cds] = 1.074418836973717e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cdb] = -2.74265656386514e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[csg] = -1.42741489041341e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[csd] = 9.380483772931290e-15
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[css] = 1.694657695140747e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[csb] = -3.61047642456649e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cbg] = -5.93459379407199e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cbd] = -1.58400374590145e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cbs] = -2.60864986123237e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cbb] = 1.012724740120581e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgso] = 3.152812800000000e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgdo] = 3.152812800000000e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgbo] = 7.683869440000001e-19
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[capbd] = 2.736277882723789e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[capbs] = 3.049269653104481e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gbd] = 1.004736478600949e-12
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gbs] = 1.298682568384808e-12
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[id] = 8.669915957787036e-05
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gm] = 9.961982146422261e-04
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gds] = 9.011409237422769e-06
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gmbs] = 2.159086634219069e-04
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgg] = 1.489793768921172e-13
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgd] = 6.024386591198108e-17
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgs] = -1.28677960091282e-13
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgb] = -2.03616606667474e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cdg] = -4.59968141182010e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cdd] = 3.110851870902477e-17
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cds] = 5.758519374055342e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cdb] = -1.16194881410614e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[csg] = -6.88156712985134e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[csd] = -6.07789568632941e-17
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[css] = 8.625160700176690e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[csb] = -1.73751567463902e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cbg] = -3.41668914754027e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cbd] = -3.05734277577118e-17
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cbs] = -1.51588406510386e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cbb] = 4.935630555419901e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgso] = 1.576406400000000e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgdo] = 1.576406400000000e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgbo] = 3.841934720000000e-19
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[capbd] = 1.015191052483022e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[capbs] = 1.524626386643523e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gbd] = 1.000000001778438e-12
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gbs] = 1.298623494039724e-12
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[id] = 4.999999935672925e-05
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gm] = 1.096997731325668e-01
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gds] = 1.441853293951026e-02
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gmbs] = 2.311720039579409e-02
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgg] = 2.275793602083237e-12
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgd] = 1.496059438566604e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgs] = -1.60664714133788e-12
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgb] = -8.18752404602017e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cdg] = -6.64288839174712e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cdd] = -8.52948786878985e-14
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cds] = 9.174201348593576e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cdb] = -1.67836416996747e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[csg] = -9.92942672029407e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[csd] = -1.30272093056299e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[css] = 1.373901652309412e-12
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[csb] = -2.50686887223707e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cbg] = -6.18562090879118e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cbd] = 6.596102788753668e-14
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cbs] = -6.84674645830890e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cbb] = 1.237275708822471e-12
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgso] = 1.894953407763412e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgdo] = 1.889527225341517e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgbo] = 0.000000000000000e+00
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[capbd] = 4.452643481023159e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[capbs] = 6.142097693696156e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gbd] = 1.000000013056080e-11
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gbs] = 1.276952995086191e-11
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[id] = 1.000133723229574e-02
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+No. of Data Rows : 601
+ngspice-47 done
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed

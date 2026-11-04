@@ -1,0 +1,34 @@
+* Nominal operating-point fixture for the supplied Sky130 LDO.
+.lib "/Users/victorniu/Downloads/ldo-transfer-function-takehome/materials/pdk/sky130A/continuous/sky130.lib.spice" tt
+.include "/Users/victorniu/Downloads/ldo-transfer-function-takehome/materials/ldo/circuit.spi"
+.param SUPPLY_V=1.8 REFERENCE_V=0.8 BIAS_A=50u
+.param LOAD_A=10m COUT_F=1u ESR_OHM=50m
+.param RFB_TOP_OHM=300k RFB_BOTTOM_OHM=600k
+.options filetype=ascii reltol=2e-4 abstol=1e-12 vntol=1e-6
+.temp 27
+VSS vss 0 0
+VIN vin vss DC {SUPPLY_V}
+VREF vref vss DC {REFERENCE_V}
+IBIAS vin ibias DC {BIAS_A}
+ILOAD vout vss DC {LOAD_A}
+XLDO vin vout vss vref ibias fb_div gate_drive gate ldo_ota5
+RFBTOP vout fb_div {RFB_TOP_OHM}
+RFBBOT fb_div vss {RFB_BOTTOM_OHM}
+VJOIN gate_drive gate 0
+RESR vout vcap {ESR_OHM}
+COUT vcap vss {COUT_F}
+.save v(vin) v(vout) v(vss) v(ibias) v(gate_drive) v(gate) i(VIN)
+.control
+set numdgt=15
+op
+show m.xldo.xinp.msky130_fd_pr__nfet_01v8
+show m.xldo.xpass.msky130_fd_pr__pfet_01v8
+print @m.xldo.xpass.msky130_fd_pr__pfet_01v8[gsource]
+print @m.xldo.xpass.msky130_fd_pr__pfet_01v8[gdrain]
+print @m.xldo.xpass.msky130_fd_pr__pfet_01v8[sourceconductance]
+print @m.xldo.xpass.msky130_fd_pr__pfet_01v8[drainconductance]
+print @m.xldo.xpass.msky130_fd_pr__pfet_01v8[rs]
+print @m.xldo.xpass.msky130_fd_pr__pfet_01v8[rd]
+quit
+.endc
+.end

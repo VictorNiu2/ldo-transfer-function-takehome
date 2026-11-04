@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ldotf"
+version = "0.1.0"
+description = "Operating-point-derived small-signal transfer-function tool for the Sky130 LDO take-home"
+requires-python = ">=3.14,<3.15"
+dependencies = ["numpy==2.5.4", "scipy==1.18.1", "matplotlib==3.11.2"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+ldotf = "ldotf.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["ngspice: runs the ngspice simulator"]

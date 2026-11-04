@@ -1,0 +1,211 @@
+"""Blind-protocol gates, exercised only on synthetic nominal-valued variants."""
+import json
+import shutil
+
+import numpy as np
+import pytest
+
+from ldotf import cli, config, validation, workflows
+from ldotf.simulate import Ledger, ProtocolError
+
+pytestmark = pytest.mark.ngspice
+
+
+@pytest.fixture
+def run(tmp_path, nominal_run):
+    out = tmp_path / "run"
+    shutil.copytree(nominal_run[0], out)
+    return out
+
+
+def roles(out):
+    return [e["payload"]["role"] for e in Ledger(out / "ledger.jsonl").events("simulation")]
+
+
+def test_nominal_within_limits_and_op_agrees(nominal_run):
+    _, summary = nominal_run
+    assert summary["comparison"]["within_limits"] and summary["comparison"]["max_db_error"] < 1e-3
+    assert summary["op_agreement"]["agrees"]
+
+
+def test_nominal_artifacts_exist(nominal_run):
+    out, _ = nominal_run
+    for name in ("environment.json", "nominal/model/model.npz", "nominal/transfer/transfer_function.json",
+                 "nominal/transfer/response.csv", "nominal/reference/ac.raw", "nominal/comparison/response.png"):
+        assert (out / name).exists(), name
+    assert roles(out) == ["model_construction", "nominal_validation"]
+
+
+def test_branch_variant_reuses_op_without_simulation(run, synthetic_config):
+    before = len(roles(run))
+    manifest = workflows.predict(synthetic_config, "T1", run)
+    assert len(roles(run)) == before and manifest["reused_nominal_origin"]
+    assert not (run / "T1" / "reference").exists()
+
+
+def test_bias_variant_runs_op_only(run, synthetic_config):
+    manifest = workflows.predict(synthetic_config, "T2", run)
+    assert roles(run)[-1] == "prediction" and manifest["reused_nominal_origin"] is None
+    assert not list((run / "T2").rglob("ac.raw"))
+    deck = (run / "T2" / "prediction" / "op" / "op.cir").read_text().lower()
+    assert "ac dec" not in deck and " ac 1" not in deck
+    assert manifest["comparison_limits"] == workflows.BIAS_CHANGE_LIMITS
+
+
+def test_identical_variant_predicts_the_nominal_response(run, synthetic_config):
+    workflows.predict(synthetic_config, "T2", run)
+    nominal = workflows.load_response(run / "nominal" / "transfer" / "response.npz").values
+    fresh = workflows.load_response(run / "T2" / "prediction" / "transfer" / "response.npz").values
+    assert np.abs(fresh / nominal - 1).max() < 1e-9
+
+
+def test_validate_records_the_frozen_hash(run, synthetic_config):
+    manifest = workflows.predict(synthetic_config, "T1", run)
+    summary = validation.validate(synthetic_config, "T1", run)
+    assert summary["comparison"]["within_limits"] and summary["op_agreement"]["agrees"]
+    assert (run / "T1" / "comparison" / "response.png").exists()
+    ledger = Ledger(run / "ledger.jsonl")
+    ledger.verify()
+    assert ledger.events("validation_finished")[0]["payload"]["manifest_hash"] == manifest["manifest_hash"]
+    frozen = ledger.events("prediction_frozen")[0]["sequence"]
+    assert frozen < ledger.events("validation_started")[0]["sequence"]
+
+
+def test_validate_requires_a_prediction(run, synthetic_config):
+    before = len(roles(run))
+    with pytest.raises(ProtocolError, match="no frozen prediction"):
+        validation.validate(synthetic_config, "T1", run)
+    assert len(roles(run)) == before
+
+
+@pytest.mark.parametrize("target", ["transfer/response.npz", "model/model.npz", "op/operating_point.json",
+                                    "transfer/transfer_function.json"])
+def test_altered_frozen_file_blocks_validation(run, synthetic_config, target):
+    workflows.predict(synthetic_config, "T1", run)
+    path = run / "T1" / "prediction" / target
+    path.write_bytes(path.read_bytes() + b" ")
+    with pytest.raises(ProtocolError, match="altered"):
+        validation.validate(synthetic_config, "T1", run)
+    assert not (run / "T1" / "reference").exists()
+
+
+def test_removed_and_added_files_block_validation(run, synthetic_config):
+    workflows.predict(synthetic_config, "T1", run)
+    extra = run / "T1" / "prediction" / "extra.txt"
+    extra.write_text("x")
+    with pytest.raises(ProtocolError, match="altered"):
+        validation.validate(synthetic_config, "T1", run)
+    extra.unlink()
+    (run / "T1" / "prediction" / "transfer" / "response.csv").unlink()
+    with pytest.raises(ProtocolError, match="altered"):
+        validation.validate(synthetic_config, "T1", run)
+
+
+def test_altered_manifest_blocks_validation(run, synthetic_config):
+    workflows.predict(synthetic_config, "T1", run)
+    path = run / "T1" / "prediction" / "manifest.json"
+    data = json.loads(path.read_text())
+    data["comparison_limits"]["max_db"] = 99
+    path.write_text(json.dumps(data))
+    with pytest.raises(ProtocolError, match="manifest was altered"):
+        validation.validate(synthetic_config, "T1", run)
+
+
+def test_prediction_for_another_condition_is_rejected(run, synthetic_config):
+    workflows.predict(synthetic_config, "T1", run)
+    shutil.copytree(run / "T1", run / "T2")
+    with pytest.raises(ProtocolError, match="different condition"):
+        validation.validate(synthetic_config, "T2", run)
+
+
+def test_changed_construction_code_blocks_validation(run, synthetic_config, monkeypatch):
+    workflows.predict(synthetic_config, "T1", run)
+    identity = workflows.construction_identity()
+    monkeypatch.setattr(workflows, "construction_identity", lambda: {**identity, "model.py": "changed"})
+    with pytest.raises(ProtocolError, match="construction code changed"):
+        validation.validate(synthetic_config, "T1", run)
+
+
+def test_reference_and_report_code_are_outside_the_identity():
+    assert not {"compare.py", "validation.py", "plots.py", "cli.py"} & set(workflows.CONSTRUCTION_FILES)
+
+
+def test_prediction_is_never_replaced(run, synthetic_config):
+    workflows.predict(synthetic_config, "T1", run)
+    with pytest.raises(ProtocolError, match="already has a prediction"):
+        workflows.predict(synthetic_config, "T1", run)
+
+
+def test_validation_runs_once(run, synthetic_config):
+    workflows.predict(synthetic_config, "T1", run)
+    validation.validate(synthetic_config, "T1", run)
+    with pytest.raises(ProtocolError, match="already has a reference"):
+        validation.validate(synthetic_config, "T1", run)
+
+
+def test_predict_requires_nominal(tmp_path, synthetic_config):
+    with pytest.raises(ProtocolError, match="run analyze"):
+        workflows.predict(synthetic_config, "T1", tmp_path / "empty")
+
+
+def test_stale_nominal_model_is_rejected(run, synthetic_config):
+    path = run / "nominal" / "inputs.json"
+    data = json.loads(path.read_text())
+    data["construction_code"]["model.py"] = "old"
+    path.write_text(json.dumps(data))
+    with pytest.raises(ProtocolError, match="different construction code"):
+        workflows.predict(synthetic_config, "T1", run)
+
+
+def test_nominal_cannot_be_predicted(run, synthetic_config):
+    with pytest.raises(ProtocolError, match="not predicted"):
+        workflows.predict(synthetic_config, "nominal", run)
+
+
+def test_op_reuse_allowlist(synthetic_config):
+    nominal = config.resolve(synthetic_config)
+    assert workflows._may_reuse_op(config.resolve(synthetic_config, "T1"), nominal)
+    assert not workflows._may_reuse_op(config.resolve(synthetic_config, "T2"), nominal)
+
+
+def test_all_fails_before_simulating_without_llm_archive(tmp_path, synthetic_config):
+    code = cli.main(["all", "--conditions", str(synthetic_config), "--out", str(tmp_path / "x"),
+                     "--llm-archive", str(tmp_path / "none")])
+    assert code == 2 and not (tmp_path / "x").exists()
+
+
+def test_all_refuses_a_used_directory(tmp_path, synthetic_config):
+    bundle = llm_bundle(tmp_path / "llm", "T2", [10.0], [-0.2])
+    used = tmp_path / "used"
+    used.mkdir()
+    (used / "x").write_text("x")
+    with pytest.raises(ProtocolError, match="new or empty"):
+        validation.reproduce(synthetic_config, bundle, used)
+
+
+def llm_bundle(path, variant, hz, real):
+    path.mkdir()
+    for name in ("prompt.md", "metadata.json", "response.txt"):
+        (path / name).write_text("x")
+    anchors = [{"hz": f, "real_ohm": r, "imag_ohm": 0.0} for f, r in zip(hz, real)]
+    (path / "parsed.json").write_text(json.dumps({"variant": variant, "anchors": anchors}))
+    return path
+
+
+def test_all_freezes_every_variant_before_any_variant_ac(tmp_path, synthetic_config):
+    grid = 10 * 10 ** (np.arange(0, 601, 50) / 100)
+    bundle = llm_bundle(tmp_path / "llm", "T2", list(grid), [-0.2] * len(grid))
+    out = tmp_path / "fresh"
+    summary = validation.reproduce(synthetic_config, bundle, out)
+    assert summary["label"].startswith("reproduction")
+    entries = Ledger(out / "ledger.jsonl").events()
+    last_freeze = max(e["sequence"] for e in entries if e["event"] == "prediction_frozen")
+    first_ac = min(e["sequence"] for e in entries if e["event"] == "validation_started")
+    assert last_freeze < first_ac
+    assert (out / "llm" / "comparison.json").exists()
+    assert summary["llm"]["tool_max_db_error"] < 1e-3
+
+
+def test_cli_analyze_rejects_reuse(tmp_path, nominal_run, synthetic_config, capsys):
+    code = cli.main(["analyze", "--conditions", str(synthetic_config), "--out", str(nominal_run[0])])
+    assert code == 2 and "already exists" in capsys.readouterr().err

@@ -1,0 +1,29 @@
+{
+  "checked_utc": "2026-11-04T23:20:22.503666+00:00",
+  "material_hash_mismatches": [],
+  "broken_local_links": [],
+  "claude_calls": {
+    "result.json": {
+      "subtype": "success",
+      "is_error": false,
+      "session_id": "a2664ff3-0a69-4ff1-a2a3-d17b52f26e79"
+    },
+    "confirmation-result.json": {
+      "subtype": "success",
+      "is_error": false,
+      "session_id": "a2664ff3-0a69-4ff1-a2a3-d17b52f26e79"
+    },
+    "resolution-result.json": {
+      "subtype": "success",
+      "is_error": false,
+      "session_id": "a2664ff3-0a69-4ff1-a2a3-d17b52f26e79"
+    }
+  },
+  "document_sha256": {
+    "docs/DESIGN.md": "6f266eba590572470a853a9b3a06b76b1c4d452124a018723361c1c218184c80",
+    "docs/ARCHITECTURE.md": "15a82f30cf8d5f2cc00c57736d2a75b5aba42a7b10bcffe71b18d5cc09dee391",
+    "docs/reviews/architecture-2026-11-04/README.md": "e08a15d9c84c0b5b8149ba7df10d73d14b8d0c8673d9710b17eb357184e72ecb"
+  },
+  "simulation_runs_this_review": 0,
+  "production_code_implemented": false
+}

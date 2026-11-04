@@ -1,0 +1,295 @@
+--- before/ARCHITECTURE.md
++++ docs/ARCHITECTURE.md
+@@ -2,11 +2,14 @@
+ 
+ This is the code structure for [DESIGN.md](DESIGN.md), which remains the source
+ for method, evidence, limits and tool choices. Nothing here is implemented yet.
++Reviewed with the original Claude author session; decisions and the exchange
++are preserved in [the architecture review](reviews/architecture-2026-11-04/README.md).
+ 
+ ## 1. Shape of the system
+ 
+ The tool is a one-way pipeline with one central object, the `DescriptorModel`
+-(G, C, node order and output vector). Everything before it creates that object.
++(G, C, signed input vector b, output vector c, units and node order).
++Everything before it creates that object.
+ Everything after it reads that object.
+ 
+ ```text
+@@ -16,22 +19,26 @@
+         |
+      simulate      generate decks, run ngspice, gate by role, log the run
+         |
+-     model         parse devices, read .op values, stamp G and C
++     model         parse supplied text, consume parsed OP, stamp G and C
+         |
+   DescriptorModel  the archived, authoritative H(s)
+         |
+-     analysis      sweep, modes, reduction, external branch, comparison
+-        |
+-     plots + artifacts
++     analysis      sweep, modes, reduction, external branch
++        |
++  frozen prediction ---> compare <--- reference AC
++                            |
++                      plots + artifacts
+ ```
+ 
+ Three rules keep it honest:
+ 
+-1. **One-way data flow.** Reference AC only reaches `analysis.compare`. It never
+-   flows back into `model`, so a prediction cannot be fitted to its answer.
++1. **One-way data flow.** Reference AC reaches `compare.compare` and the optional
++   validation-only `reference_pole_check`. Neither may mutate a frozen model or
++   choose its stamps, reduction order or parameters. Nominal reference AC has
++   informed development; held-out predictions must be frozen before reference.
+ 2. **One door to ngspice.** Only `simulate` starts ngspice, and it checks each
+    deck against the role of that run.
+-3. **Pure core.** `model` and `analysis` never run a simulator or touch the disk.
++3. **Pure core.** `model`, `analysis` and `compare` never run a simulator or touch the disk.
+    They take data and return data, which makes them testable with hand-solved
+    circuits.
+ 
+@@ -42,8 +49,10 @@
+   config.py     conditions, overrides, path and hash handling
+   simulate.py   deck generation, role gate, ngspice runs, .op parsing, ledger
+   model.py      netlist adapter, device checks, stamps, DescriptorModel
+-  analysis.py   solve, modes, reduction, Zint, comparison metrics
+-  workflows.py  analyze, predict, validate, all
++  analysis.py   solve, modes, reduction, Zint, prediction-time reduction checks
++  workflows.py  nominal construction, predict, freeze, construction artifact IO
++  compare.py    reference metrics, OP agreement, optional reference pole checks
++  validation.py analyze/validate/all sequencing, reference and reporting artifact IO
+   plots.py      response, error and pole plots
+   cli.py        argument parsing only
+   compact.py    optional symbolic form
+@@ -57,13 +66,25 @@
+ | `config` | `ResolvedCondition`, input hashes | Standard library | Know about simulation |
+ | `simulate` | `RunRecord`, `OperatingPoint`, ledger | `config` | Build matrices or read predictions |
+ | `model` | `DescriptorModel`, parameter-source table | `config`, `OperatingPoint` data | Run ngspice or read AC data |
+-| `analysis` | `PoleResidue`, `Comparison` | `DescriptorModel` | Run ngspice |
+-| `workflows` | Run order, prediction freeze | All of the above | Contain device or solver logic |
+-| `plots` | Figures | Saved arrays | Compute metrics |
+-| `cli` | Commands and exit codes | `workflows` | Contain logic |
+-
+-`workflows.py` adds one module to the list in DESIGN section 9. It keeps run
+-order in one place and leaves `cli.py` thin.
++| `analysis` | Responses, reductions and prediction-time reduction errors | `DescriptorModel` and input arrays | Run ngspice, read reference AC or mutate the supplied model |
++| `workflows` | Construction/prediction order, input/model artifact IO, freeze | `config`, `simulate`, `model`, `analysis` | Contain device/solver logic or read reference AC |
++| `compare` | Reference comparisons, OP agreement, optional reference diagnostics | Frozen data and reference arrays | Run ngspice, read files, alter model parameters or select prediction order |
++| `validation` | `analyze`/`validate`/`all` sequencing, reference/report IO | `workflows`, `simulate`, `compare`, `plots` | Implement its own construction path or replace frozen predictions |
++| `plots` | Figure files | Arrays supplied by `workflows` or `validation` | Compute metrics |
++| `cli` | Commands and exit codes | `workflows`, `validation` | Contain logic |
++
++`workflows.py` owns construction/prediction; `validation.py` calls those same
++entry points when coordinating nominal analysis and a full reproduction.
++This file boundary lets comparison/reporting fixes retain their own revision
++without changing the prediction-producing code identity. It does not permit
++validation to alter frozen responses or recalibrate a model from reference AC.
++
++`config`/`workflows` load circuit and fixture text; `model.parse_circuit(text)`
++parses the supported syntax without disk IO. `simulate` owns simulator files
++and OP parsing. `workflows` serializes construction/prediction objects to
++JSON/NPZ and reads them back; `validation` owns reference and reporting IO.
++`plots` writes figures. The optional symbolic module is a reporting aid;
++the additional experiment is a required Task 3 deliverable.
+ 
+ ## 3. Core data objects
+ 
+@@ -72,25 +93,33 @@
+ | `ResolvedCondition` | Variant ID, parameters, corner, temperature, paths, input identity | `config.resolve` |
+ | `RunRecord` | Role, deck, command, ngspice version, output hashes, status | `simulate.run` |
+ | `OperatingPoint` | Node voltages and per-device gm, gds, gmbs, C matrix, overlap, junction values, options | `simulate.read_op` |
+-| `DeviceInstance` | Terminals, l, w, nf, m, polarity, wrapper source | `model.parse_circuit` |
+-| `DescriptorModel` | G, C, node names, output vector, source table, approximations | `model.build` |
+-| `Response` | Frequency grid and complex H | `analysis.evaluate` |
++| `DeviceInstance` | Terminals, l, w, nf, m, polarity, wrapper source | `model.parse_circuit(text)` |
++| `DescriptorModel` | G, C, b, c, node names, input/output units and normalization, source table, approximations, OP/input identity, external-branch metadata | `model.build` |
++| `Response` | Frequency grid, complex values, units, quantity/sign convention and model identity | `analysis.evaluate` |
+ | `PoleResidue` | Poles, residues, `Ddc`, reduction error, or a failure reason | `analysis.reduce` |
+-| `Comparison` | dB, degree and complex errors, worst frequencies, peak and end values | `analysis.compare` |
+-| `PredictionManifest` | Grid, H, model, reduction, approximations, limits, hash | `workflows.freeze` |
++| `Comparison` | dB, degree and complex errors, worst frequencies, peak and end values | `compare.compare` |
++| `PredictionManifest` | Canonical resolved inputs, code/material/OP identities, model/response/reduction file hashes, approximations, limits, manifest hash | `workflows.freeze` |
++
++The normalized equations are `(G+sC)x=b*u`, `y=c^T*x`, so
++`H(s)=c^T solve(G+sC,b)`. In this fixture, after grounding vss,
++`b=-e_vout`, `c=e_vout`, u is load current in amperes leaving vout, y is output
++voltage in volts, and H is in ohms. Serialize both vectors; the sign must not
++be inferred from a file name or plotting convention.
+ 
+ Main function signatures:
+ 
+ ```python
+ resolve(config_path, variant=None, circuit=None) -> ResolvedCondition
+-run(deck, role, out_dir) -> RunRecord
++parse_circuit(circuit_text, fixture_text) -> list[DeviceInstance]
++run(deck, role, out_dir, provenance) -> RunRecord
+ read_op(record) -> OperatingPoint
+ build(condition, devices, op) -> DescriptorModel
+ evaluate(model, freqs) -> Response
+ internal_impedance(model, freqs) -> Response
+-replace_output_branch(zint, esr, cout) -> Response
++combine_output_branch(zint, esr, cout) -> Response  # alternate sampled evaluator
+ reduce(model, freqs, limits) -> PoleResidue
+ compare(prediction, reference, limits) -> Comparison
++reference_pole_check(reference, frozen_model) -> Diagnostic  # optional
+ ```
+ 
+ ## 4. Command flows
+@@ -105,27 +134,56 @@
+ ### `predict`
+ 
+ ```text
+-A, B: load nominal model -> swap output branch -> evaluate -> freeze
+-C:    run .op at 30 mA [prediction] -> rebuild all device values -> evaluate -> freeze
+-```
+-
+-Cases A and B need no simulation. Case C uses one `.op`, and nothing from the
+-nominal bias carries over except the circuit topology.
++A, B: verify nominal OP/input identity -> build(variant, devices, nominal_op)
++        -> evaluate -> attempt reduction -> freeze case-specific model and response
++C:    run .op at 30 mA [prediction] -> build(C, devices, new_op)
++        -> evaluate -> attempt reduction -> freeze case-specific model and response
++```
++
++Cases A and B need no simulation. Reusing an OP is permitted only when changed
++parameter keys are within `{COUT_F, ESR_OHM}`, and circuit, fixture, model,
++temperature, corner and all other conditions match. Any other change requires
++a fresh OP and must also satisfy the supported-input contract. Rebuilding from
++that OP uses one stamping path and produces matrices valid off the sampled
++grid. Zint recombination is a cross-check, not a replacement for the archived
++case-specific model. Case C re-extracts every device value at its new bias.
+ 
+ ### `validate`
+ 
+ ```text
+-find frozen manifest -> verify its hash -> run .ac [validation]
++find frozen manifest -> verify inputs/code and all referenced file hashes
++  -> generate reference deck from frozen resolved inputs -> run .ac [validation]
+   -> check its bias matches the model bias -> compare -> save and plot
+ ```
+ 
+-`validate` stops with an error if the manifest is missing or changed.
++`validate` fails if the manifest or a referenced artifact is missing or altered,
++or if the requested condition/materials/construction code no longer matches.
++Record the prediction hash in the validation ledger entry. A changed model
++needs a new prediction; post-reference revisions preserve the original result.
++
++Proposed OP agreement limits are `abs(delta V) <= 1e-6 V + 1e-6*abs(Vop)` and
++`abs(delta I) <= 1e-9 A + 1e-5*abs(Iop)`. Confirm these against nominal
++repeatability, then freeze them before variants. Compare the same external
++nodes and device-current conventions; do not replace the prediction OP with
++the reference OP to make the check pass. These limits are not yet validated.
+ 
+ ### `all`
+ 
+-This command uses a fresh output folder, runs the steps above in order, and
+-reuses the archived LLM response. It never makes a new LLM call or replaces
+-the original blind artifacts.
++This command requires a fresh output folder and `--llm-archive PATH` naming a
++complete archived LLM bundle (prompt, metadata, response and identities), checked
++before simulations begin:
++
++```text
++check inputs and LLM archive -> analyze nominal -> predict and freeze A/B/C
++  -> bind archived LLM bundle -> validate A/B/C -> compare LLM anchors
++  -> required experiment -> regenerate report data, tables and figures
++```
++
++No variant AC runs until every variant prediction is frozen. `all` never makes
++a new LLM call, overwrites original evidence or regenerates report prose.
++A missing LLM archive is an actionable error. A reproduction is labeled as a
++rerun, not a new blind experiment. The first-run LLM call follows the sequence
++in section 8.
+ 
+ ## 5. Blind-protocol enforcement
+ 
+@@ -134,12 +192,29 @@
+ | Deck generation | Commands come from a role allowlist | AC in a prediction deck |
+ | Deck audit | Checks control blocks, includes and `*#` lines | Hidden commands |
+ | Run audit | Checks written plot types, fresh files and failure text | Silent ngspice failures |
+-| Ledger | Hash-linked, append-only `ledger.jsonl` | Unrecorded or reordered runs |
+-| Freeze | Hash saved before reference exists; `validate` checks it | Post-hoc prediction changes |
+-| Git | Predictions committed before validation | Weak order evidence, for reviewers |
++| Ledger | Hash-linked, append-only `ledger.jsonl` | Detectable inconsistencies in the recorded sequence; not external proof of chronology |
++| Freeze | Hash manifest and referenced artifacts before reference; verify before validation | Accidental replacement or mixing of frozen inputs/models/predictions |
++| Git | Optional prediction commit before validation | Additional review history; never a runtime prerequisite |
+ 
+ This is a self-attested record, not tamper-proof evidence, and the report should
+ say so.
++
++The frozen manifest binds the resolved condition, circuit/fixture/PDK,
++construction-code identity, OP, G/C/b/c and node ordering, frequency grid/H,
++any delivered reduction, approximations and limits. A/B additionally name the
++reused nominal OP/model. Check actual referenced bytes, not just the manifest's
++own checksum. Canonical input identities exclude run-specific paths/timestamps;
++exact file hashes and full run/code provenance are recorded separately.
++
++Hash whole files from a declared prediction-producing set: `config.py`,
++`simulate.py` (including deck/OP parsing), `model.py`, `analysis.py` and
++`workflows.py`, plus any shared dependency that affects construction. Keep
++prediction-time reduction error checks in `analysis.py`. `compare.py`,
++`validation.py` and `plots.py` have separately recorded revisions; their changes
++do not invalidate unchanged construction artifacts. Reference decks still go
++through the hashed `simulate` generator from frozen inputs. Reporting fixes
++may recompute metrics from saved arrays without replacing predictions or
++claiming a new blind result. Do not use per-function source hashing.
+ 
+ ## 6. Output layout
+ 
+@@ -150,7 +225,7 @@
+   nominal/
+     inputs.json
+     op/           deck, log, parsed values
+-    model/        G, C, nodes, source table
++    model/        G, C, b, c, nodes, units, source table and provenance
+     transfer/     H(s) evaluator data, poles, residues
+     reference/    AC deck, log, data
+     comparison/   metrics and plots
+@@ -172,8 +247,9 @@
+ | `config` | Variant overrides stay independent, and bad configs are rejected |
+ | `simulate` | AC is refused in prediction; failed runs are detected |
+ | `model` | RC and common-source answers, capacitor row and column sums, wrapper resistance, device-option rejection |
+-| `analysis` | Solver residuals, direct versus pole-residue form, external-branch identity, phase wrap |
+-| `workflows` | `validate` refuses a missing or altered manifest |
++| `analysis` | Solver residuals, direct versus pole-residue form, external-branch identity, prediction-time reduction gate |
++| `compare` | Phase wrap, error metrics and frozen OP agreement thresholds |
++| `workflows` / `validation` | Reject missing/altered manifest or referenced files, wrong case/stale nominal model; freeze all variants before AC; OP reuse only for permitted branch changes |
+ | End to end | Nominal results stay within declared limits |
+ 
+ ## 8. Build order
+@@ -181,10 +257,14 @@
+ 1. `config`, then `simulate` with `.op` and the role gate.
+ 2. `model`, tested on hand-solved circuits, then on the nominal `.op`.
+ 3. `analysis`, reproducing the spike's nominal result.
+-4. `workflows.analyze`, plots and the CLI.
+-5. Freeze, `predict`, and the commit of all predictions and limits.
+-6. The blind LLM call.
+-7. `validate`, discrepancies, then the extra experiment and report.
++4. Implement all CLI paths, including `validation.analyze`, `validate`, `all`,
++   `compare` and plotting. Exercise ordering/manifest/OP gates using nominal-only
++   or synthetic fixtures. Complete these paths before freezing held-out outputs.
++5. Resolve each variant, `predict`, and freeze all models/responses/limits.
++   Optionally commit the frozen artifacts.
++6. Make the fresh tool-free blind LLM call and freeze its complete bundle.
++7. Run `validate`, discrepancies and LLM comparison; then the mandatory additional
++   experiment and report.
+ 
+ Steps 5 to 7 must stay in this order.
+ 
+@@ -195,8 +275,9 @@
+ | New MOS model or wrapper | `model` device tables and checks |
+ | New device type | New stamp function in `model` |
+ | New fixture or topology | Netlist adapter in `model` |
+-| New variant | `conditions.json` only |
+-| New metric | `analysis.compare` |
+-
+-Bias-changing parameters are detected in `workflows`, so a new variant is routed
+-to a fresh `.op` unless it only touches the output branch.
++| New supported variant | `conditions.json`, subject to the established topology/options/temperature/corner/band/operating-mode contract |
++| New reference metric | `compare` |
++
++`workflows` permits OP reuse only for the explicit output-branch allowlist.
++All other parameter changes require a fresh OP, and unsupported device options
++or conditions remain errors rather than becoming supported through config alone.

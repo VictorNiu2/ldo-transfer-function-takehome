@@ -1,0 +1,210 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * nominal operating-point fixture for the supplied sky130 ldo.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device m.xldo.xinp.msky130_f
+      model xldo.xinp:nshort_mode
+          l                 1e-06
+          w               6.4e-05
+          m                     1
+         nf                     8
+         sa                     0
+         sb                     0
+         sd                     0
+        sca                     0
+        scb                     0
+        scc                     0
+         sc                     0
+        min                     0
+         ad                     0
+         as                     0
+         pd                     0
+         ps                     0
+        nrd             0.0021875
+        nrs             0.0021875
+        off                     0
+       rbdb                    50
+       rbsb                    50
+       rbpb                    50
+       rbps                    50
+       rbpd                    50
+     delvto                     0
+      mulu0                     1
+        xgw                     0
+      ngcon                     1
+   trnqsmod                     0
+   acnqsmod                     0
+   rbodymod                     1
+   rgatemod                     0
+     geomod                     0
+    rgeomod                     0
+       gmbs            0.00018115
+         gm           0.000824015
+        gds           4.65224e-06
+      vdsat             0.0841726
+        vth              0.622024
+         id           4.39423e-05
+        ibd           -7.9945e-13
+        ibs          -1.48539e-13
+        gbd                 1e-12
+        gbs           1.00472e-12
+       isub           1.72239e-17
+      igidl                     0
+      igisl                     0
+        igs                     0
+        igd                     0
+        igb                     0
+       igcs                     0
+       igcd                     0
+        vbs             -0.138697
+        vgs              0.663646
+        vds              0.650754
+        cgg           3.11876e-13
+        cgs          -2.64728e-13
+        cgd          -1.86493e-16
+        cbg          -5.88894e-14
+        cbd          -9.43633e-17
+        cbs          -5.07069e-14
+        cdg          -1.01374e-13
+        cdd           2.21826e-16
+        cds           1.26297e-13
+        csg          -1.51612e-13
+        csd           5.90301e-17
+        css           1.89138e-13
+        cgb          -4.69609e-14
+        cdb          -2.51451e-14
+        csb          -3.75846e-14
+        cbb           1.09691e-13
+      capbd           9.41859e-15
+      capbs           1.36805e-14
+         qg             2.857e-13
+         qb          -2.23292e-13
+         qd          -2.49942e-14
+         qs          -3.74133e-14
+       qinv                     0
+       qdef                     0
+       gcrg                     0
+       gtau                     0
+    vgsteff             0.0524591
+     vdseff             0.0827164
+       cgso           1.57641e-14
+       cgdo           1.57641e-14
+       cgbo           7.84193e-19
+       weff           7.95628e-06
+       leff           9.76136e-07
+
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device m.xldo.xpass.msky130_
+      model xldo.xpass:pshort_mod
+          l               1.5e-07
+          w              0.000256
+          m                    10
+         nf                    32
+         sa                     0
+         sb                     0
+         sd                     0
+        sca                     0
+        scb                     0
+        scc                     0
+         sc                     0
+        min                     0
+         ad                     0
+         as                     0
+         pd                     0
+         ps                     0
+        nrd           0.000546875
+        nrs           0.000546875
+        off                     0
+       rbdb                    50
+       rbsb                    50
+       rbpb                    50
+       rbps                    50
+       rbpd                    50
+     delvto                     0
+      mulu0                     1
+        xgw                     0
+      ngcon                     1
+   trnqsmod                     0
+   acnqsmod                     0
+   rbodymod                     1
+   rgatemod                     0
+     geomod                     0
+    rgeomod                     0
+       gmbs             0.0231172
+         gm                0.1097
+        gds             0.0144185
+      vdsat              0.148646
+        vth              0.730499
+         id             0.0100013
+        ibd          -6.05646e-12
+        ibs          -1.07426e-14
+        gbd                 1e-11
+        gbs           1.27695e-11
+       isub           1.87539e-13
+      igidl                     0
+      igisl                     0
+        igs                     0
+        igd                     0
+        igb                     0
+       igcs                     0
+       igcd                     0
+        vbs          -0.000839087
+        vgs              0.846509
+        vds              0.594807
+        cgg           2.27579e-12
+        cgs          -1.60665e-12
+        cgd           1.49606e-13
+        cbg          -6.18562e-13
+        cbd            6.5961e-14
+        cbs          -6.84675e-13
+        cdg          -6.64289e-13
+        cdd          -8.52949e-14
+        cds            9.1742e-13
+        csg          -9.92943e-13
+        csd          -1.30272e-13
+        css            1.3739e-12
+        cgb          -8.18752e-13
+        cdb          -1.67836e-13
+        csb          -2.50687e-13
+        cbb           1.23728e-12
+      capbd           4.45264e-13
+      capbs            6.1421e-13
+         qg           3.38108e-12
+         qb          -2.88823e-12
+         qd          -1.97431e-13
+         qs          -2.95416e-13
+       qinv                     0
+       qdef                    -0
+       gcrg                     0
+       gtau                     0
+    vgsteff               0.12935
+     vdseff              0.145411
+       cgso           1.89495e-13
+       cgdo           1.88953e-13
+       cgbo                     0
+       weff           7.98539e-06
+       leff           1.77988e-07
+
+ngspice-47 done
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
+Error: no such parameter gsource.
+Warning from checkvalid: vector @m.xldo.xpass.msky130_fd_pr__pfet_01v8[gsource] is not available or has zero length.
+Error: no such parameter gdrain.
+Warning from checkvalid: vector @m.xldo.xpass.msky130_fd_pr__pfet_01v8[gdrain] is not available or has zero length.
+Error: no such parameter sourceconductance.
+Warning from checkvalid: vector @m.xldo.xpass.msky130_fd_pr__pfet_01v8[sourceconductance] is not available or has zero length.
+Error: no such parameter drainconductance.
+Warning from checkvalid: vector @m.xldo.xpass.msky130_fd_pr__pfet_01v8[drainconductance] is not available or has zero length.
+Error: no such parameter rs.
+Warning from checkvalid: vector @m.xldo.xpass.msky130_fd_pr__pfet_01v8[rs] is not available or has zero length.
+Error: no such parameter rd.
+Warning from checkvalid: vector @m.xldo.xpass.msky130_fd_pr__pfet_01v8[rd] is not available or has zero length.

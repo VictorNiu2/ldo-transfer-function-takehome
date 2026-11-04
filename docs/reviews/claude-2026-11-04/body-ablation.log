@@ -1,0 +1,6 @@
+full: matrix+overlap+junction+Rser   max|cplx rel|=6.816e-07 max|dB|=0.0000054 max|deg|=0.000029 DC=-0.20086875 (ref -0.20086882) peak 676.083kHz 0.3214326 (ref 676.083kHz 0.3214328)
+no series R                          max|cplx rel|=1.321e-02 max|dB|=0.1072219 max|deg|=0.716161 DC=-0.19840446 (ref -0.20086882) peak 676.083kHz 0.3212811 (ref 676.083kHz 0.3214328)
+no junction caps                     max|cplx rel|=5.727e-03 max|dB|=0.0471462 max|deg|=0.260303 DC=-0.20086875 (ref -0.20086882) peak 676.083kHz 0.3198354 (ref 676.083kHz 0.3214328)
+reciprocal caps only                 max|cplx rel|=2.477e-01 max|dB|=2.3600346 max|deg|=11.855079 DC=-0.20086875 (ref -0.20086882) peak 707.946kHz 0.2453961 (ref 676.083kHz 0.3214328)
+poles (Hz, |p|<1.6THz): [np.float64(755780.0), np.float64(3135530.0), np.float64(249372990.0), np.float64(444671000.0), np.float64(755363300.0), np.float64(528205999820.0), np.float64(918035507860.0), np.float64(1201209467980.0), np.float64(1380327503040.0)] unstable 0
+pass dev {'gm': 0.1096997731327197, 'gds': 0.01441853293951514, 'gmbs': 0.02311720039558314, 'cgg': 2.275793602082306e-12, 'cgso': 1.894953407763413e-13, 'cgdo': 1.889527225341166e-13, 'capbd': 4.452643480963931e-13, 'capbs': 6.142097693680061e-13}

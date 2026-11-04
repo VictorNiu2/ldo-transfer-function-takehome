@@ -1,0 +1,180 @@
+--- before/DESIGN.md
++++ docs/DESIGN.md
+@@ -4,6 +4,8 @@
+ implemented. Corrected feasibility scripts and nominal evidence exist. No case
+ A, B or C operating point, AC reference, or prediction has been produced here.
+ This review is separate from Task 2's future blind LLM prediction.
++The implementable interfaces and command sequencing are specified in
++[ARCHITECTURE.md](ARCHITECTURE.md), reviewed with the original Claude author.
+ 
+ Review prompts, raw responses, decisions and reproduction commands are in
+ [the review record](reviews/claude-2026-11-04/README.md). The previous design is
+@@ -146,7 +148,11 @@
+ ## 4. Full model, reduction and parameter changes
+ 
+ A/B do not change DC bias: the ideal output capacitor opens the ESR branch at
+-DC. Reuse the full internal network, without the external ESR/capacitor branch:
++DC. Build each case's full matrices using its resolved condition and the saved
++nominal OP, permitting reuse only for `{COUT_F, ESR_OHM}` overrides with every
++other input unchanged. This archives an evaluable model for each case using
++one stamping path. Cross-check by removing the external branch and recombining
++the full internal network analytically:
+ 
+ ```text
+ Zint(s) = e^T (Gint + s*Cint)^(-1) e
+@@ -227,13 +233,18 @@
+ ldotf analyze  --circuit materials/ldo/circuit.spi --conditions materials/ldo/conditions.json --out results/run1
+ ldotf predict  --conditions materials/ldo/conditions.json --variant C --out results/run1
+ ldotf validate --conditions materials/ldo/conditions.json --variant C --out results/run1
+-ldotf all      --conditions materials/ldo/conditions.json --out results/fresh-run
++ldotf all      --conditions materials/ldo/conditions.json --llm-archive results/run1/llm --out results/fresh-run
+ ```
+ 
+ The condition config resolves circuit/fixture paths relative to its own file.
+-`all` uses a fresh directory, freezes all A/B/C predictions before obtaining
+-variant references, and reuses the archived LLM response. It must not require
+-a new paid LLM call or silently replace the original blind artifacts.
++`all` requires a complete archived LLM bundle via `--llm-archive PATH`, failing
++early if it is missing.
++It uses a fresh directory, freezes all A/B/C predictions before obtaining
++variant references, reuses that LLM bundle, runs the required extra experiment,
++and regenerates report data/figures/tables. It does not regenerate prose,
++make a new paid LLM call or replace the original blind artifacts. Artifact
++hash verification, OP agreement thresholds, source-file identity boundaries
++and IO ownership are specified in ARCHITECTURE sections 2–5.
+ 
+ ## 6. Validation priorities and metrics
+ 
+@@ -290,7 +301,7 @@
+ anchors directly with tool and SPICE evaluations; do not treat interpolation
+ as additional LLM predictions. If the response is malformed, retain it and
+ report that limitation rather than silently repairing predictions after AC.
+-The two Claude design-review calls here do not fulfill this deliverable.
++These Claude design-review calls do not fulfill this deliverable.
+ 
+ ## 8. Additional experiment
+ 
+@@ -319,8 +330,12 @@
+ ## 9. Implementation and delivery budget
+ 
+ Keep modules small: `config`, `simulate` (decks/OP/ledger), `model` (adapter and
+-stamps), `analysis` (solve/reduce/compare), `plots`, and `cli`. Split further only
+-when actual complexity warrants it. NumPy/SciPy and a plotting library suffice.
++stamps), `analysis` (solve/reduce), `workflows` (construction/prediction and
++freeze), `compare` (reference metrics/diagnostics), `validation` (reference and
++reproduction orchestration), `plots`, and `cli`. The prediction/reference file
++boundary lets later comparison fixes preserve the frozen construction-code
++identity. Finish and test the command paths before freezing the first held-out
++predictions. NumPy/SciPy and a plotting library suffice.
+ 
+ | Work | Budget |
+ |---|---:|
+@@ -351,37 +366,60 @@
+ 
+ Tool benchmarks ran on the nominal case only, using `spikes/numeric_bench.py`
+ and `spikes/symbolic_bench.py`. They do not show behaviour at case A, B or C.
++Claude's benchmark environment was Python 3.12, NumPy 2.2.6 and SciPy 1.15.3;
++Codex's corrected nominal checks used Python 3.14, NumPy 2.5.4 and SciPy 1.18.1.
++Timing comparisons belong to their recorded environment. The benchmark outputs
++and qualifications are preserved in the
++[architecture review](reviews/architecture-2026-11-04/README.md).
+ 
+ | Job | Tool | Nominal evidence | Status |
+ |---|---|---|---|
+ | Device linearization | ngspice 47 `.op`, run with `-n` as a logged subprocess | Full MNA errors in section 2 | Core |
+ | Frequency sweep | `numpy.linalg.solve` | 601 points in 0.006 s | Core |
+-| Poles and residues | `scipy.linalg.eig(-G, C, left=True, right=True)` with homogeneous eigenvalues | 0.0008 s; cond(G) = 2.6e7 | Core |
+-| Pole precision check | `mpmath`, 60-digit root refinement | Agrees with QZ to 7.7e-10 | Tests only |
+-| Independent pole check | `scipy.interpolate.AAA` on reference AC, after that reference exists | 3 terms; poles within about 6 Hz of QZ | Core check, never the model |
++| Poles and residues | `scipy.linalg.eig(-G, C, left=True, right=True)` | Ordinary generalized eig benchmark: 0.0008 s; homogeneous coordinates/scaling/residual gates are planned, not benchmarked here | Core |
++| Pole precision check | `mpmath`, 60-digit root refinement | One dominant root agrees with QZ to 7.7e-10 relative; same float-rounded matrices and QZ initial guess | Optional numerical consistency check |
++| Independent pole check | `scipy.interpolate.AAA` on reference AC, after that reference exists | 3 support points; fitted dominant poles within roughly 8 Hz of QZ | Optional, validation-only, non-gating |
+ | Compact symbolic form | SymPy sparse `ring` with memoized cofactor expansion | 43 symbols in 0.4 s, 60258 + 29564 terms | Optional |
+ | Physical explanation | Hand analysis, `-Zo/(1+T)` | 1.89 dB, 6.75 deg | Report only |
+ 
+-AAA uses only the reference data and shares no MNA code, so it tests the poles
+-independently. It also found a 2/2 rational form with zeros near -722 kHz and
+--3.18 MHz. Use it for checking, not for building a prediction.
++AAA offers an independent fitting route using reference data, not proof of the
++full pole spectrum. The fitted 2/2 form has zeros near -722 kHz and -3.18 MHz;
++its poles/zeros are slightly nonconjugate because the benchmark used one-sided
++complex frequency data. Report fit residual, tolerance sensitivity, conjugate
++symmetry and possible spurious modes. Do not infer out-of-band poles from this
++fit or use it to select prediction stamps/order. Reference data may reach only
++comparison and a read-only reference-pole diagnostic after freeze.
++
++The 60-digit refinement uses `verify=False` and checks only one root of the
++already floating-point matrices; it does not validate device extraction or all
++modes. Likewise the measured `cond(G)=2.6e7` is not a condition estimate for the
++whole generalized pencil or every `G+jwC` solve.
+ 
+ Compact symbolic results, all using 8 nodes, against nominal SPICE:
+ 
+ | Form | Terms (num + den) | Max error |
+ |---|---:|---:|
+-| Exact 8-node symbolic | 29564 + 60258 | 0.021 dB, 0.098 deg |
++| Algebraically exact for the approximated 8-node topology | 29564 + 60258 | 0.021 dB, 0.098 deg |
+ | Truncated to s^3, pruned at 5% per coefficient | 97 + 59 | 0.055 dB, 0.445 deg |
+ | Truncated to s^3, no pruning | not counted | 0.074 dB, 0.499 deg |
+ | Truncated to s^2 | not counted | 4.915 dB, 23.677 deg |
+ 
+-- Do not truncate to s^2. A pole near 3.14 MHz nearly cancels the ESR zero near
+-  3.18 MHz, and truncating the polynomials breaks that cancellation.
++- Separately truncating numerator and denominator polynomials to degree two
++  failed in this benchmark. That is different from the successful two-pole
++  modal reduction in section 4. The earlier explanation attributing failure
++  to cancellation of the 3.14 MHz pole with the ESR zero was not established
++  and is withdrawn; no specific mechanism is claimed without further evidence.
+ - Keep at least XPASS and XINP capacitances. XPASS alone gives 1.82 dB and 6.18
+   deg, and adding XINP gives 0.12 dB and 0.61 deg.
+ - Term pruning uses nominal magnitudes, so a pruned form is valid only near
+   nominal. Re-check any compact form against the full MNA at each operating
+   point. That needs no AC run, so it is allowed during prediction.
++- These symbolic forms are explanation-only: their errors do not pass the
++  separate 0.01 dB / 0.1 deg reduction gate against the near-exact full model.
++  Stricter coefficient pruning did not monotonically improve transfer error
++  (5% gave 0.055 dB; 0.5% gave 0.074 dB). Coefficient tolerance is not a bound
++  on transfer-function error. No symbolic substitute is accepted before its
++  own per-case full-model comparison passes.
+ - The full MNA stays the authoritative prediction. Fit the symbolic form into the
+   buffer, and cut it first if time runs short.
+ 
+@@ -390,8 +428,8 @@
+ | Tool | Finding |
+ |---|---|
+ | ngspice `.pz` | Returned 30 poles, all at tens of GHz or higher, and no zeros. It missed the 756 kHz pair. Tested in one configuration |
+-| SymPy `DomainMatrix.det` | Stopped after more than 280 s on a smaller 28-symbol model; memoized expansion took under 1 s on it |
+-| Lcapy | Fast for reciprocal circuits, but rejects a `s*cx` VCCS: non-reciprocal terms would need sensed controlled sources |
++| SymPy `DomainMatrix.det` | Author reports stopping a run after over 280 s on a different, cruder 28-symbol model. Scratch script not retained; not a reproducible timing comparison |
++| Lcapy | Author observed rejection of a `s*cx` VCCS in one setup. Scratch script not retained; not a general claim about Lcapy's capabilities |
+ | SLiCAP | Not tested; direct stamping already covers the need |
+ | SymEngine, python-flint | Not tested; not needed at 0.4 s |
+ | scikit-rf `VectorFitting` | Extra dependency; AAA is already in SciPy |
+@@ -400,10 +438,20 @@
+ | PySpice, spicelib | A logged subprocess suits the deck audit in section 5 better |
+ | ngspice `.sens` | Not tested; its AC form would be validation-only |
+ 
+-Dependencies: `numpy`, `scipy>=1.15` for AAA, `matplotlib` and `pytest`. Add
+-`sympy` only with the compact form, and `mpmath` for tests.
+-
+-Spike provenance: `spikes/spike.py` was accidentally overwritten on 2026-11-04,
+-then rebuilt from the review record. The rebuilt file regenerates
+-`nominal-corrected/spike.cir`, `spike_ac.txt` and `spike.py.log` byte for byte.
+-`spike2.py.log` agrees to about 11 significant digits.
++For production bootstrap, pin the already-verified primary environment:
++Python 3.14, NumPy 2.5.4 and SciPy 1.18.1. Pin plotting/test packages when
++selected. AAA is optional and already available in this SciPy version; `sympy`
++and `mpmath` remain optional, separately pinned extras if retained. Do not mix
++timing results from the two environments as though they were one benchmark.
++
++Spike provenance: `spikes/spike.py` was accidentally overwritten on 2026-11-04
++and rebuilt from the review record. The author's byte-for-byte comparison
++applied to that rebuild. Codex subsequently reconciled resolved input paths
++and stricter simulator-failure checks, then reproduced the numerical reduction
++results. Do not interpret the earlier byte equality as a guarantee about every
++later source version. Design changes now use one editor at a time.
++
++API references: [SciPy eig](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.eig.html)
++documents the explicit `homogeneous_eigvals=True` option;
++[SciPy AAA](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.AAA.html)
++documents fit tolerance and spurious pole-zero doublets.
