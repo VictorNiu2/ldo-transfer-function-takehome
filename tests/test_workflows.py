@@ -157,6 +157,39 @@ def test_stale_nominal_model_is_rejected(run, synthetic_config):
         workflows.predict(synthetic_config, "T1", run)
 
 
+def test_changed_nominal_bias_is_rejected_before_op_reuse(run, synthetic_config, tmp_path):
+    changed = tmp_path / "changed.json"
+    data = json.loads(synthetic_config.read_text())
+    data["nominal"]["parameters"]["REFERENCE_V"] = 0.81
+    changed.write_text(json.dumps(data))
+    before = len(roles(run))
+    with pytest.raises(ProtocolError, match="different nominal condition"):
+        workflows.predict(changed, "T1", run)
+    assert len(roles(run)) == before and not (run / "T1").exists()
+
+
+def test_altered_nominal_op_is_rejected_before_reuse(run, synthetic_config):
+    path = run / "nominal" / "op" / "operating_point.json"
+    data = json.loads(path.read_text())
+    data["devices"]["xpass"]["gm"] *= 1.1
+    path.write_text(json.dumps(data))
+    with pytest.raises(ProtocolError, match="nominal operating point.*altered"):
+        workflows.predict(synthetic_config, "T1", run)
+    assert not (run / "T1").exists()
+
+
+@pytest.mark.parametrize("remove", [False, True])
+def test_changed_nominal_op_source_is_rejected(run, synthetic_config, remove):
+    path = run / "nominal" / "op" / "op.log"
+    if remove:
+        path.unlink()
+    else:
+        path.write_text(path.read_text() + "changed\n")
+    with pytest.raises(ProtocolError, match="nominal operating point source was altered"):
+        workflows.predict(synthetic_config, "T1", run)
+    assert not (run / "T1").exists()
+
+
 def test_nominal_cannot_be_predicted(run, synthetic_config):
     with pytest.raises(ProtocolError, match="not predicted"):
         workflows.predict(synthetic_config, "nominal", run)
@@ -185,11 +218,36 @@ def test_all_refuses_a_used_directory(tmp_path, synthetic_config):
 
 def llm_bundle(path, variant, hz, real):
     path.mkdir()
-    for name in ("prompt.md", "metadata.json", "response.txt"):
+    for name in ("prompt.md", "response.txt"):
         (path / name).write_text("x")
+    (path / "metadata.json").write_text(json.dumps({"model": "test-fixture"}))
     anchors = [{"hz": f, "real_ohm": r, "imag_ohm": 0.0} for f, r in zip(hz, real)]
     (path / "parsed.json").write_text(json.dumps({"variant": variant, "anchors": anchors}))
     return path
+
+
+@pytest.mark.parametrize("change", [
+    lambda b: b.update(variant="unknown"),
+    lambda b: b.pop("variant"),
+    lambda b: b.pop("anchors"),
+    lambda b: b.update(anchors=[]),
+    lambda b: b["anchors"][0].update(hz=0),
+    lambda b: b["anchors"][0].update(hz=11.1),
+    lambda b: b["anchors"][0].update(real_ohm=float("nan")),
+    lambda b: b["anchors"][0].update(real_ohm=0, imag_ohm=0),
+])
+def test_invalid_llm_archive_is_rejected_before_simulation(
+        tmp_path, synthetic_config, monkeypatch, change):
+    bundle = llm_bundle(tmp_path / "llm", "T2", [10.0], [-0.2])
+    path = bundle / "parsed.json"
+    data = json.loads(path.read_text())
+    change(data)
+    path.write_text(json.dumps(data))
+    monkeypatch.setattr(validation, "analyze", lambda *a, **kw: pytest.fail("simulation started"))
+    out = tmp_path / "run"
+    with pytest.raises(ProtocolError, match="LLM archive"):
+        validation.reproduce(synthetic_config, bundle, out)
+    assert not out.exists()
 
 
 def test_all_freezes_every_variant_before_any_variant_ac(tmp_path, synthetic_config):

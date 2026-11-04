@@ -1,0 +1,96 @@
+{
+  "analyses": [
+    "op"
+  ],
+  "command": [
+    "ngspice",
+    "-n",
+    "-b",
+    "op.cir"
+  ],
+  "deck": "op.cir",
+  "deck_portable_hash": "158970aa1bbfa3fbcb3693ba5038dbf1b58b62e63eb6e735f8bed9e2ed2be1ff",
+  "directory": "results/nominal-development/nominal/op",
+  "ngspice_version": "ngspice-47",
+  "output_hashes": {
+    "op.cir": "b8d70b68b3b19cbd914d70e68c85581babc5c357c9347f76dde860ba9d753f7f",
+    "op.raw": "3760baf9d50cf0242bf70175141e4aa60faad95579e31e2f5706f4ae4bba992d"
+  },
+  "plots": [
+    "Operating Point"
+  ],
+  "probes": {
+    "devices": {
+      "xbias": "m.xldo.xbias.msky130_fd_pr__nfet_01v8",
+      "xinn": "m.xldo.xinn.msky130_fd_pr__nfet_01v8",
+      "xinp": "m.xldo.xinp.msky130_fd_pr__nfet_01v8",
+      "xload": "m.xldo.xload.msky130_fd_pr__pfet_01v8",
+      "xlout": "m.xldo.xlout.msky130_fd_pr__pfet_01v8",
+      "xpass": "m.xldo.xpass.msky130_fd_pr__pfet_01v8",
+      "xtail": "m.xldo.xtail.msky130_fd_pr__nfet_01v8"
+    },
+    "nodes": [
+      "fb_div",
+      "gate",
+      "gate_drive",
+      "ibias",
+      "vcap",
+      "vin",
+      "vout",
+      "vref",
+      "vss",
+      "xldo.nleft",
+      "xldo.tail"
+    ],
+    "parameters": [
+      "gm",
+      "gds",
+      "gmbs",
+      "id",
+      "isub",
+      "vds",
+      "vgs",
+      "vbs",
+      "vdsat",
+      "vth",
+      "cgso",
+      "cgdo",
+      "cgbo",
+      "capbd",
+      "capbs",
+      "gbd",
+      "gbs",
+      "m",
+      "nf",
+      "l",
+      "w",
+      "nrd",
+      "nrs",
+      "rbodymod",
+      "rgatemod",
+      "trnqsmod",
+      "acnqsmod",
+      "geomod",
+      "cgg",
+      "cgd",
+      "cgs",
+      "cgb",
+      "cdg",
+      "cdd",
+      "cds",
+      "cdb",
+      "csg",
+      "csd",
+      "css",
+      "csb",
+      "cbg",
+      "cbd",
+      "cbs",
+      "cbb"
+    ]
+  },
+  "returncode": 0,
+  "role": "model_construction",
+  "status": "ok",
+  "variant": "nominal"
+}

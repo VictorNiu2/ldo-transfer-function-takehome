@@ -8,6 +8,12 @@ The method is in [docs/DESIGN.md](docs/DESIGN.md), the code structure is in
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and the assignment is in
 [TASK.md](TASK.md).
 
+Private repository: [VictorNiu2/ldo-transfer-function-takehome](https://github.com/VictorNiu2/ldo-transfer-function-takehome).
+The latest implementation review is in
+[docs/reviews/codex-implementation-2026-11-04.md](docs/reviews/codex-implementation-2026-11-04.md).
+Saved nominal results, including raw simulation output and plots, are in
+[results/nominal-development](results/nominal-development).
+
 ## Status
 
 Implemented: `config`, `simulate`, `model`, `analysis`, `compare`, `workflows`,
@@ -21,6 +27,14 @@ symbolic form and reference pole check are not built.
 ## Setup
 
 Requires ngspice 47 and Python 3.14.
+
+Clone the repository using a GitHub account with access, then run the setup
+commands from the repository directory:
+
+```bash
+git clone https://github.com/VictorNiu2/ldo-transfer-function-takehome.git
+cd ldo-transfer-function-takehome
+```
 
 ```bash
 python3.14 -m venv .venv
@@ -51,6 +65,12 @@ python3.14 -m venv .venv
 `predict` cannot run AC, and `validate` refuses to run unless a frozen prediction
 exists and every hashed input, code file and artifact still matches. An output
 directory is never reused. Exit code 2 means a checked error.
+
+Reusing a nominal operating point also verifies its original input identity,
+saved data hash, and simulator log. After changing construction code or nominal
+inputs, start a fresh run. `all` checks the archived LLM variant and numerical
+anchors before any simulation; it requires nonempty prompt/response files and
+a nonempty JSON metadata object.
 
 ## Tests
 

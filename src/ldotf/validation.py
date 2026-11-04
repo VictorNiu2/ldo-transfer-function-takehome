@@ -5,6 +5,7 @@ arrays, but nothing here may replace a frozen prediction.
 """
 from __future__ import annotations
 
+import math
 import shutil
 from pathlib import Path
 from typing import Any
@@ -80,12 +81,43 @@ def validate(config_path: Path, variant: str, out: Path) -> dict[str, Any]:
     return summary
 
 
-def check_llm_bundle(path: Path) -> dict[str, Any]:
-    """Require a complete archived LLM response before any simulation starts."""
+def check_llm_bundle(path: Path, config_path: Path) -> dict[str, Any]:
+    """Require a usable archived LLM response before any simulation starts."""
     missing = [name for name in LLM_BUNDLE_FILES if not (path / name).is_file()]
     if missing:
         raise ProtocolError(f"LLM archive {path} is missing {missing}")
-    return workflows.read_json(path / "parsed.json")
+    try:
+        bundle = workflows.read_json(path / "parsed.json")
+        metadata = workflows.read_json(path / "metadata.json")
+        if not isinstance(metadata, dict) or not metadata:
+            raise ValueError("metadata.json must be a nonempty object")
+        for name in ("prompt.md", "response.txt"):
+            if not (path / name).read_text().strip():
+                raise ValueError(f"{name} is empty")
+        if not isinstance(bundle, dict) or not isinstance(bundle.get("variant"), str):
+            raise ValueError("parsed.json must specify a variant")
+        if bundle["variant"] == config.NOMINAL:
+            raise ValueError("the LLM must predict a changed case")
+        condition = config.resolve(config_path, bundle["variant"])
+        grid = workflows.frequency_grid(condition)
+        anchors = bundle.get("anchors")
+        if not isinstance(anchors, list) or not anchors:
+            raise ValueError("anchors must be a nonempty list")
+        for row in anchors:
+            if not isinstance(row, dict):
+                raise ValueError("each anchor must be an object")
+            values = [row.get(k) for k in ("hz", "real_ohm", "imag_ohm")]
+            if any(isinstance(v, bool) or not isinstance(v, (int, float))
+                   or not math.isfinite(v) for v in values):
+                raise ValueError("anchor values must be finite numbers")
+            hz, real, imag = values
+            if hz <= 0 or not np.isclose(grid, hz, rtol=1e-6, atol=0).any():
+                raise ValueError("anchor frequencies must be on the reference grid")
+            if real == 0 and imag == 0:
+                raise ValueError("anchor responses must be nonzero for dB comparison")
+    except (OSError, ValueError) as error:
+        raise ProtocolError(f"LLM archive {path} is invalid: {error}") from error
+    return bundle
 
 
 def compare_llm(bundle: dict[str, Any], case: Path, destination: Path) -> dict[str, Any]:
@@ -100,7 +132,7 @@ def compare_llm(bundle: dict[str, Any], case: Path, destination: Path) -> dict[s
 
 def reproduce(config_path: Path, llm_archive: Path, out: Path) -> dict[str, Any]:
     """Rerun everything in a fresh directory. A rerun is not a new blind experiment."""
-    bundle = check_llm_bundle(llm_archive)
+    bundle = check_llm_bundle(llm_archive, config_path)
     if out.exists() and any(out.iterdir()):
         raise ProtocolError(f"{out} must be new or empty")
     analyze(config_path, out)
@@ -109,7 +141,7 @@ def reproduce(config_path: Path, llm_archive: Path, out: Path) -> dict[str, Any]
         workflows.predict(config_path, variant, out)
     shutil.copytree(llm_archive, out / "llm")
     results = {variant: validate(config_path, variant, out) for variant in variants}
-    llm_case = bundle.get("variant", "C")
+    llm_case = bundle["variant"]
     llm = compare_llm(bundle, out / llm_case, out / "llm")
     summary = {"label": "reproduction, not a blind run", "variants": results, "llm": llm,
                "experiment": PENDING_EXPERIMENT}

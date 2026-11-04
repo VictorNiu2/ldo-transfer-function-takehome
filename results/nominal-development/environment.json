@@ -1,0 +1,13 @@
+{
+  "ngspice": "ngspice-47",
+  "ngspice_flags": [
+    "-n",
+    "-b"
+  ],
+  "numpy": "2.5.4",
+  "platform": "macOS-15.7.9-arm64-arm-64bit-Mach-O",
+  "python": "3.14.3",
+  "scipy": "1.18.1",
+  "spice_environment": [],
+  "spinit_sha256": "797867b66bac960ae42638280347d1c41dcfd233eea656c6dfdba91569b173cb"
+}

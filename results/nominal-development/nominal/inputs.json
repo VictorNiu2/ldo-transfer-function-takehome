@@ -1,0 +1,50 @@
+{
+  "condition": {
+    "analysis": {
+      "frequency_hz": {
+        "start": 10,
+        "stop": 10000000
+      },
+      "input_element": "ILOAD",
+      "input_positive_direction": {
+        "from": "vout",
+        "to": "vss"
+      },
+      "output_voltage": {
+        "negative_node": "vss",
+        "positive_node": "vout"
+      },
+      "transfer": "delta_vout_over_delta_iload",
+      "transfer_unit": "V/A"
+    },
+    "corner": "tt",
+    "file_hashes": {
+      "circuit": "4033a084223e565946a954ce13fe092733729ad6eb7fb571fe3da029218fd44b",
+      "fixture": "3a0d4b2ed72c8c5b06a3a4c114686a19437899a6c7b9f025d86685b74be1c5af",
+      "pdk": "5a84abf6fb61b9b42bd148315676c9f2edce037928c1ba50a97f47fe0e6119ab"
+    },
+    "overrides": {},
+    "parameters": {
+      "BIAS_A": 5e-05,
+      "COUT_F": 1e-06,
+      "ESR_OHM": 0.05,
+      "LOAD_A": 0.01,
+      "REFERENCE_V": 0.8,
+      "RFB_BOTTOM_OHM": 600000.0,
+      "RFB_TOP_OHM": 300000.0,
+      "SUPPLY_V": 1.8
+    },
+    "temperature_c": 27.0,
+    "variant": "nominal"
+  },
+  "condition_identity": "b1e26f966dc945ba56f9ba30428595cbb40bdb60fda7df3ee9aebc41d3058f6e",
+  "construction_code": {
+    "__init__.py": "a8ea4ab15dbd5ace617fa5756247cd3d6ae8d8befa9aeb4e4d0edff0375c2a9b",
+    "analysis.py": "73eb9965ae2be22962b923cf3ddf5ac1d7dd8c7f8aa4be6a967f0c450d820ccf",
+    "config.py": "c3b59b5e99f8eb8b67b97e058b3b9e13d1c7ef400b730824280d02330be99d99",
+    "model.py": "4ecfbf781677f183e328167dafc4ddb6935edd8a769bdbede23406a5a2dae83d",
+    "simulate.py": "7839431ac2835d9515e9c88b065bb27ab62a70325f701a790f7c842ec606d561",
+    "workflows.py": "628da8a1773fa8fdf8ed5e75ad60dde4662044b1b83a2c94cb6f572712fb3152"
+  },
+  "materials_identity": "770fc03062f7335ec8a456e6c40c41fa8825a2292def070ec794a189a6e0d5cc"
+}

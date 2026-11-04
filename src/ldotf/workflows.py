@@ -173,7 +173,11 @@ def construct_nominal(config_path: Path, out: Path, circuit_path: Path | None = 
     descriptor = model.build(condition, circuit, op)
     save_model(descriptor, directory / "model")
     response, reduction = _transfer_artifacts(descriptor, condition, directory / "transfer")
-    ledger.append("model_constructed", {"variant": condition.variant, "op_identity": op.identity})
+    ledger.append("model_constructed", {
+        "variant": condition.variant, "op_identity": op.identity,
+        "inputs_sha256": sha256_file(directory / "inputs.json"),
+        "operating_point_sha256": sha256_file(directory / "op" / "operating_point.json"),
+    })
     return Construction(condition, circuit, op, descriptor, response, reduction)
 
 
@@ -187,8 +191,25 @@ def _nominal_origin(condition: ResolvedCondition, out: Path) -> tuple[dict[str, 
         raise ProtocolError("the nominal model was built from different materials")
     if inputs["construction_code"] != construction_identity():
         raise ProtocolError("the nominal model was built by different construction code")
+    if inputs["condition_identity"] != condition.identity:
+        raise ProtocolError("the nominal model was built for a different nominal condition")
+    ledger = Ledger(out / "ledger.jsonl")
+    ledger.verify()
+    records = [e["payload"] for e in ledger.events("model_constructed")
+               if e["payload"]["variant"] == config.NOMINAL]
+    if len(records) != 1:
+        raise ProtocolError("the nominal model needs exactly one construction record")
+    record = records[0]
+    if record.get("inputs_sha256") != sha256_file(directory / "inputs.json"):
+        raise ProtocolError("the nominal inputs were altered or lack a construction hash")
     op_path = directory / "op" / "operating_point.json"
+    if not op_path.is_file() or record.get("operating_point_sha256") != sha256_file(op_path):
+        raise ProtocolError("the nominal operating point was altered or lacks a construction hash")
     op = load_op(op_path)
+    log_path = directory / "op" / "op.log"
+    if (op.identity != record["op_identity"] or not log_path.is_file()
+            or sha256_file(log_path) != op.identity):
+        raise ProtocolError("the nominal operating point source was altered")
     return {"condition_identity": inputs["condition_identity"], "op_identity": op.identity,
             "operating_point_sha256": sha256_file(op_path)}, op
 
