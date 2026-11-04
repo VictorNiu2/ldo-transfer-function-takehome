@@ -1,0 +1,87 @@
+{
+  "anchors": [
+    {
+      "hz": 10.0,
+      "imag_ohm": -1.22e-06,
+      "real_ohm": -0.11513
+    },
+    {
+      "hz": 31.622776601683796,
+      "imag_ohm": -3.859e-06,
+      "real_ohm": -0.11513
+    },
+    {
+      "hz": 100.0,
+      "imag_ohm": -1.22e-05,
+      "real_ohm": -0.11513
+    },
+    {
+      "hz": 316.2277660168379,
+      "imag_ohm": -3.859e-05,
+      "real_ohm": -0.11513
+    },
+    {
+      "hz": 1000.0,
+      "imag_ohm": -0.000122,
+      "real_ohm": -0.11513
+    },
+    {
+      "hz": 3162.2776601683795,
+      "imag_ohm": -0.0003859,
+      "real_ohm": -0.115132
+    },
+    {
+      "hz": 10000.0,
+      "imag_ohm": -0.00122,
+      "real_ohm": -0.115146
+    },
+    {
+      "hz": 31622.776601683796,
+      "imag_ohm": -0.00386,
+      "real_ohm": -0.115286
+    },
+    {
+      "hz": 100000.0,
+      "imag_ohm": -0.01222,
+      "real_ohm": -0.11673
+    },
+    {
+      "hz": 316227.7660168379,
+      "imag_ohm": -0.03867,
+      "real_ohm": -0.13282
+    },
+    {
+      "hz": 1000000.0,
+      "imag_ohm": 0.11092,
+      "real_ohm": -0.27362
+    },
+    {
+      "hz": 3162277.660168379,
+      "imag_ohm": 0.05391,
+      "real_ohm": -0.05592
+    },
+    {
+      "hz": 10000000.0,
+      "imag_ohm": 0.01597,
+      "real_ohm": -0.05039
+    }
+  ],
+  "assumptions": [
+    "Model: Zout = 1/(go + Yc + Gm/D(s)), with Yc = sC/(1+sC*ESR) and D(s) = 1 + s(tau_a+tau_fb) + s^2*tau_a*tau_fb.",
+    "The model was fitted to the nominal 10 mA data, giving Gm = 4.964 S, tau_a = 2.2e-7 s and tau_fb = 5.15e-8 s. It reproduced the nominal points checked at 100 kHz, 316 kHz, 1 MHz and 3.16 MHz, and the nominal peak of about 0.321 ohm near 676 kHz, to within about 1 percent.",
+    "tau_a is the error-amplifier gate pole. tau_fb is attributed to the 200 kohm divider resistance driving about 0.25 pF at the fb input, and it is held constant with load.",
+    "Pass gm is estimated to rise from 0.110 S to about 0.195 S at 30 mA, an EKV-style moderate-inversion estimate reduced slightly for short-channel effects. This gives gm/Id of about 6.5.",
+    "Pass gds is estimated at about 0.036 S, which has little effect because it is small compared with Gm.",
+    "Pass Vgs is estimated to rise by about 0.133 V, moving the gate to about 0.82 V, with vout near 1.20 V.",
+    "Amplifier output conductance rises about 2 percent to 11.9 uS because of the bias shift, while input-pair gm stays essentially unchanged at fixed tail current. This reduces the effective amplifier gain from about 67.9 to about 66.6.",
+    "The resulting closed-loop values are Gm of about 8.65 S and low-frequency |H| of about 0.115 ohm.",
+    "Gate capacitance rises from about 2.55 pF to about 2.77 pF at higher inversion, giving tau_a of about 2.34e-7 s.",
+    "Remaining second-order effects, including Cgd feedthrough, are small. The main uncertainty is the extrapolated pass gm and gate capacitance, which directly affect the low-frequency level and the peak location."
+  ],
+  "peak": {
+    "hz": 935000.0,
+    "magnitude_ohm": 0.3
+  },
+  "sign_convention": "H_I = delta Vout / delta Iload with positive load current flowing from vout to vss, so H = -Zout, the real part is negative at low frequency, and H tends to -(ESR + 1/(j*omega*Cout)) at high frequency.",
+  "variant": "C"
+}

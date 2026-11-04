@@ -1,0 +1,68 @@
+{
+  "cli_version": "2.1.312 (Claude Code)",
+  "command": [
+    "claude",
+    "-p",
+    "--output-format",
+    "stream-json",
+    "--verbose",
+    "--input-format",
+    "text",
+    "--tools",
+    "",
+    "--no-session-persistence",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "",
+    "--safe-mode",
+    "--model",
+    "claude-opus-5-5",
+    "--system-prompt",
+    "You are an analog circuit expert. Answer from reasoning alone. You have no tools and no simulator. Return only the requested JSON object."
+  ],
+  "duration_ms": 141349,
+  "mcp_servers": [],
+  "prompt_sha256": "14557e7fbc9cc36e8ec5ed85bf463ffb38d00e9013c22fd0ce3864e88d531e93",
+  "reported_model": "claude-opus-5-5",
+  "requested_model": "claude-opus-5-5",
+  "response_sha256": "8b88fa606db3662fa32230485952f419524c9f4cc868e9726aff33a1f02ab027",
+  "started_utc": "2026-11-04T23:53:59.113867+00:00",
+  "system_prompt": "You are an analog circuit expert. Answer from reasoning alone. You have no tools and no simulator. Return only the requested JSON object.",
+  "tool_prediction_manifest_at_call": "d0cb665ea77a1c1be3bdd765af03864cf3775c83f59f942e8f8f9ec490c69c0f",
+  "tool_uses": 0,
+  "tools_offered": [],
+  "usage": {
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 4216,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "cache_creation_input_tokens": 4216,
+    "cache_read_input_tokens": 0,
+    "fallback_credit": null,
+    "inference_geo": "global",
+    "input_tokens": 2,
+    "iterations": [
+      {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 4216,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 4216,
+        "cache_read_input_tokens": 0,
+        "input_tokens": 2,
+        "output_tokens": 14265,
+        "type": "message"
+      }
+    ],
+    "output_tokens": 14265,
+    "output_tokens_details": {
+      "thinking_tokens": 12810
+    },
+    "server_tool_use": {
+      "web_fetch_requests": 0,
+      "web_search_requests": 0
+    },
+    "service_tier": "standard",
+    "speed": "standard"
+  }
+}
