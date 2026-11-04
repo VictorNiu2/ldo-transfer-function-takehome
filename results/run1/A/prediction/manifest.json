@@ -1,0 +1,83 @@
+{
+  "approximations": [
+    "Quasi-static linearization about one DC operating point (acnqsmod=trnqsmod=0).",
+    "rbodymod=1 body resistors omitted: intrinsic body nodes are tied to the external body.",
+    "Impact-ionization and gate-induced currents are not stamped (igcmod=igbmod=0).",
+    "Ideal voltage sources are AC shorts and ideal current sources other than the input are AC opens.",
+    "Forward-mode devices only; a reverse-biased device is rejected."
+  ],
+  "comparison_limits": {
+    "max_db": 0.1,
+    "max_deg": 1.0
+  },
+  "condition": {
+    "analysis": {
+      "frequency_hz": {
+        "start": 10,
+        "stop": 10000000
+      },
+      "input_element": "ILOAD",
+      "input_positive_direction": {
+        "from": "vout",
+        "to": "vss"
+      },
+      "output_voltage": {
+        "negative_node": "vss",
+        "positive_node": "vout"
+      },
+      "transfer": "delta_vout_over_delta_iload",
+      "transfer_unit": "V/A"
+    },
+    "corner": "tt",
+    "file_hashes": {
+      "circuit": "4033a084223e565946a954ce13fe092733729ad6eb7fb571fe3da029218fd44b",
+      "fixture": "3a0d4b2ed72c8c5b06a3a4c114686a19437899a6c7b9f025d86685b74be1c5af",
+      "pdk": "5a84abf6fb61b9b42bd148315676c9f2edce037928c1ba50a97f47fe0e6119ab"
+    },
+    "overrides": {
+      "COUT_F": 1.2e-06
+    },
+    "parameters": {
+      "BIAS_A": 5e-05,
+      "COUT_F": 1.2e-06,
+      "ESR_OHM": 0.05,
+      "LOAD_A": 0.01,
+      "REFERENCE_V": 0.8,
+      "RFB_BOTTOM_OHM": 600000.0,
+      "RFB_TOP_OHM": 300000.0,
+      "SUPPLY_V": 1.8
+    },
+    "temperature_c": 27.0,
+    "variant": "A"
+  },
+  "condition_identity": "b253f56d674c469e2d58ccaf7e5bdb790c26f327421bb266ca52e2440e837ba1",
+  "construction_code": {
+    "__init__.py": "a8ea4ab15dbd5ace617fa5756247cd3d6ae8d8befa9aeb4e4d0edff0375c2a9b",
+    "analysis.py": "73eb9965ae2be22962b923cf3ddf5ac1d7dd8c7f8aa4be6a967f0c450d820ccf",
+    "config.py": "c3b59b5e99f8eb8b67b97e058b3b9e13d1c7ef400b730824280d02330be99d99",
+    "model.py": "4ecfbf781677f183e328167dafc4ddb6935edd8a769bdbede23406a5a2dae83d",
+    "simulate.py": "7839431ac2835d9515e9c88b065bb27ab62a70325f701a790f7c842ec606d561",
+    "workflows.py": "628da8a1773fa8fdf8ed5e75ad60dde4662044b1b83a2c94cb6f572712fb3152"
+  },
+  "files": {
+    "model/model.json": "47d26289047b00c693119a058ab6582fca9bdaaeecb5795a9e682992c3a6ebe6",
+    "model/model.npz": "68c5e0ba875b76b6cadf2060657f42cc19bde6dac8c465cab98428d701217bef",
+    "op/operating_point.json": "0e8c00b8824effa709d114b6e5d9cf797749582f196af69ce73a63508d9e82f9",
+    "transfer/response.csv": "5490561cf5cb72d3ec8477af060535563016875dbc53a7b81a29124e7d1d3d60",
+    "transfer/response.npz": "8efabf75d44f205f8b48293a78e0f780111907c28f8aa25ab6fb120b58ba7163",
+    "transfer/transfer_function.json": "f34b768865f731a685295e19ff433431579efad73d8dd0690f1f5c6e1fb0be73"
+  },
+  "manifest_hash": "2e2335feeebcfe7ac2a6015b8ff779d0f4c0d9bbb35919472279df0e81205cef",
+  "op_identity": "c17fe751d434b9760c909ad16ee133d0d9329d845d99d343ad110b748e9d1c41",
+  "reduction_delivered": true,
+  "reduction_limits": {
+    "max_db": 0.01,
+    "max_deg": 0.1
+  },
+  "reused_nominal_origin": {
+    "condition_identity": "b1e26f966dc945ba56f9ba30428595cbb40bdb60fda7df3ee9aebc41d3058f6e",
+    "op_identity": "c17fe751d434b9760c909ad16ee133d0d9329d845d99d343ad110b748e9d1c41",
+    "operating_point_sha256": "0e8c00b8824effa709d114b6e5d9cf797749582f196af69ce73a63508d9e82f9"
+  },
+  "variant": "A"
+}

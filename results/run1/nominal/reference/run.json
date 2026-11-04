@@ -1,0 +1,99 @@
+{
+  "analyses": [
+    "ac",
+    "op"
+  ],
+  "command": [
+    "ngspice",
+    "-n",
+    "-b",
+    "ac.cir"
+  ],
+  "deck": "ac.cir",
+  "deck_portable_hash": "f73824bf1b94f04410bfeb72c6474e26967fe2efce82216779da03ce522865f9",
+  "directory": "results/run1/nominal/reference",
+  "ngspice_version": "ngspice-47",
+  "output_hashes": {
+    "ac.cir": "ca59e8c1a4929887253a45bcf4d6f9e6b437aeb3b3b1b8789f51786c1aedb408",
+    "ac.raw": "63208b3f895547bd9c62850da2344e675a4a1718c3c72188cd6bdd537059deef",
+    "op.raw": "6b0f8dd679791190249da2638898821015416fcc82950298c519717c2030dd35"
+  },
+  "plots": [
+    "Operating Point",
+    "AC Analysis"
+  ],
+  "probes": {
+    "devices": {
+      "xbias": "m.xldo.xbias.msky130_fd_pr__nfet_01v8",
+      "xinn": "m.xldo.xinn.msky130_fd_pr__nfet_01v8",
+      "xinp": "m.xldo.xinp.msky130_fd_pr__nfet_01v8",
+      "xload": "m.xldo.xload.msky130_fd_pr__pfet_01v8",
+      "xlout": "m.xldo.xlout.msky130_fd_pr__pfet_01v8",
+      "xpass": "m.xldo.xpass.msky130_fd_pr__pfet_01v8",
+      "xtail": "m.xldo.xtail.msky130_fd_pr__nfet_01v8"
+    },
+    "nodes": [
+      "fb_div",
+      "gate",
+      "gate_drive",
+      "ibias",
+      "vcap",
+      "vin",
+      "vout",
+      "vref",
+      "vss",
+      "xldo.nleft",
+      "xldo.tail"
+    ],
+    "parameters": [
+      "gm",
+      "gds",
+      "gmbs",
+      "id",
+      "isub",
+      "vds",
+      "vgs",
+      "vbs",
+      "vdsat",
+      "vth",
+      "cgso",
+      "cgdo",
+      "cgbo",
+      "capbd",
+      "capbs",
+      "gbd",
+      "gbs",
+      "m",
+      "nf",
+      "l",
+      "w",
+      "nrd",
+      "nrs",
+      "rbodymod",
+      "rgatemod",
+      "trnqsmod",
+      "acnqsmod",
+      "geomod",
+      "cgg",
+      "cgd",
+      "cgs",
+      "cgb",
+      "cdg",
+      "cdd",
+      "cds",
+      "cdb",
+      "csg",
+      "csd",
+      "css",
+      "csb",
+      "cbg",
+      "cbd",
+      "cbs",
+      "cbb"
+    ]
+  },
+  "returncode": 0,
+  "role": "nominal_validation",
+  "status": "ok",
+  "variant": "nominal"
+}

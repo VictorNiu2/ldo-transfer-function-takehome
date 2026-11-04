@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "approximations": [
+      "Quasi-static linearization about one DC operating point (acnqsmod=trnqsmod=0).",
+      "rbodymod=1 body resistors omitted: intrinsic body nodes are tied to the external body.",
+      "Impact-ionization and gate-induced currents are not stamped (igcmod=igbmod=0).",
+      "Ideal voltage sources are AC shorts and ideal current sources other than the input are AC opens.",
+      "Forward-mode devices only; a reverse-biased device is rejected."
+    ],
+    "condition_identity": "260881e609641bfb30a8dcaf5af19d2f07f8a81fac2062cf67fe30c4b916749f",
+    "dc_kcl_residual_a": {
+      "fb_div": -2.117582368135751e-21,
+      "gate_drive": 8.125215249427976e-13,
+      "ibias": -6.432179550271144e-13,
+      "vcap": 0.0,
+      "vout": 6.076462250037551e-12,
+      "xldo.nleft": 1.381300347540193e-12,
+      "xldo.tail": -4.4265494590113585e-13
+    },
+    "device_diagnostics": {
+      "xbias": {
+        "gm_over_id": 19.92396454917191,
+        "saturation_margin_v": 0.5667476837902905,
+        "series_drop_measured_v": 9.945195248528549e-05,
+        "series_drop_wrapper_v": 9.945195184561437e-05,
+        "series_resistance_ohm": 0.99451953125
+      },
+      "xinn": {
+        "gm_over_id": 18.810515938684233,
+        "saturation_margin_v": 0.6058811298175579,
+        "series_drop_measured_v": 8.589646455969824e-05,
+        "series_drop_wrapper_v": 8.589646387376648e-05,
+        "series_resistance_ohm": 0.99451953125
+      },
+      "xinp": {
+        "gm_over_id": 18.791496679532717,
+        "saturation_margin_v": 0.5686554179975429,
+        "series_drop_measured_v": 8.641915015661361e-05,
+        "series_drop_wrapper_v": 8.641914950741016e-05,
+        "series_resistance_ohm": 0.99451953125
+      },
+      "xload": {
+        "gm_over_id": 14.786965503746094,
+        "saturation_margin_v": 0.9113166108263336,
+        "series_drop_measured_v": 0.00029161205763106324,
+        "series_drop_wrapper_v": 0.00029161205031064976,
+        "series_resistance_ohm": 3.3558984375000005
+      },
+      "xlout": {
+        "gm_over_id": 14.80108782099402,
+        "saturation_margin_v": 0.8744518538781366,
+        "series_drop_measured_v": 0.0002898483136076768,
+        "series_drop_wrapper_v": 0.00028984830807178417,
+        "series_resistance_ohm": 3.3558984375000005
+      },
+      "xpass": {
+        "gm_over_id": 7.13591670358459,
+        "saturation_margin_v": 0.36166234319909385,
+        "series_drop_measured_v": 0.00503407153036739,
+        "series_drop_wrapper_v": 0.005034071529859296,
+        "series_resistance_ohm": 0.08389746093750002
+      },
+      "xtail": {
+        "gm_over_id": 19.978553884589015,
+        "saturation_margin_v": 0.07128375519190934,
+        "series_drop_measured_v": 8.615780632370562e-05,
+        "series_drop_wrapper_v": 8.615780625035933e-05,
+        "series_resistance_ohm": 0.497259765625
+      }
+    },
+    "input": {
+      "element": "ILOAD",
+      "from": "vout",
+      "to": "vss",
+      "unit": "A"
+    },
+    "op_identity": "f15ea0c456f35282e4838ad884f71a648626a99a71ac488f49f751f4cc6afecc",
+    "output": {
+      "negative_node": "vss",
+      "positive_node": "vout",
+      "unit": "V"
+    },
+    "output_branch": {
+      "cout_f": 1e-06,
+      "esr_ohm": 0.05,
+      "mid": "vcap",
+      "node": "vout"
+    },
+    "parameter_sources": [
+      [
+        "Device connections, l, w, nf, m",
+        "Parsed circuit file and resolved wrapper instance"
+      ],
+      [
+        "gm, gds, gmbs, charge derivatives, overlap and junction terms",
+        "ngspice OP values; already scaled by multiplicity"
+      ],
+      [
+        "Extrinsic Rs, Rd",
+        "swx_nrds and nrd expressions parsed from the supplied wrapper, checked against the OP voltage drop"
+      ],
+      [
+        "External R and C, supply, reference, load, bias, corner, temperature",
+        "Resolved fixture plus nominal configuration and one variant's overrides"
+      ]
+    ],
+    "quantity": "delta V(out,neg) / delta I(load)",
+    "transfer_unit": "ohm",
+    "variant": "C"
+  },
+  "nodes": [
+    "fb_div",
+    "gate_drive",
+    "ibias",
+    "vcap",
+    "vout",
+    "xldo.nleft",
+    "xldo.tail",
+    "xinp.d",
+    "xinp.s",
+    "xinn.d",
+    "xinn.s",
+    "xload.d",
+    "xload.s",
+    "xlout.d",
+    "xlout.s",
+    "xtail.d",
+    "xtail.s",
+    "xbias.d",
+    "xbias.s",
+    "xpass.d",
+    "xpass.s"
+  ]
+}

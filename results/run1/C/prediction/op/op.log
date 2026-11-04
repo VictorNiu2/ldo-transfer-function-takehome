@@ -1,0 +1,687 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * nominal operating-point fixture for the supplied sky130 ldo.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+ Reference value :  0.00000e+00
+No. of Data Rows : 1
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device m.xldo.xpass.msky130_ m.xldo.xbias.msky130_ m.xldo.xtail.msky130_
+      model xldo.xpass:pshort_mod xldo.xbias:nshort_mod xldo.xtail:nshort_mod
+          l               1.5e-07                 5e-07                 5e-07
+          w              0.000256               6.4e-05              0.000128
+          m                    10                     1                     1
+         nf                    32                     8                    16
+         sa                     0                     0                     0
+         sb                     0                     0                     0
+         sd                     0                     0                     0
+        sca                     0                     0                     0
+        scb                     0                     0                     0
+        scc                     0                     0                     0
+         sc                     0                     0                     0
+        min                     0                     0                     0
+         ad                     0                     0                     0
+         as                     0                     0                     0
+         pd                     0                     0                     0
+         ps                     0                     0                     0
+        nrd           0.000546875             0.0021875            0.00109375
+        nrs           0.000546875             0.0021875            0.00109375
+        off                     0                     0                     0
+       rbdb                    50                    50                    50
+       rbsb                    50                    50                    50
+       rbpb                    50                    50                    50
+       rbps                    50                    50                    50
+       rbpd                    50                    50                    50
+     delvto                     0                     0                     0
+      mulu0                     1                     1                     1
+        xgw                     0                     0                     0
+      ngcon                     1                     1                     1
+   trnqsmod                     0                     0                     0
+   acnqsmod                     0                     0                     0
+   rbodymod                     1                     1                     1
+   rgatemod                     0                     0                     0
+     geomod                     0                     0                     0
+    rgeomod                     0                     0                     0
+       gmbs             0.0413526           0.000215909           0.000375904
+         gm              0.214087           0.000996198            0.00173079
+        gds             0.0292103           9.01141e-06           6.81815e-05
+      vdsat              0.232509             0.0665184             0.0662993
+        vth               0.73098                0.6239              0.624498
+         id             0.0300013                 5e-05           8.66326e-05
+        ibd          -6.06689e-12          -6.43316e-13          -1.47463e-13
+        ibs          -3.20604e-14          -6.45864e-17          -5.59541e-17
+        gbd                 1e-11                 1e-12           1.00488e-12
+        gbs           1.26408e-11           1.29862e-12           1.29868e-12
+       isub           1.20766e-14           1.60292e-18           1.57293e-19
+      igidl                     0                     0                     0
+      igisl                     0                     0                     0
+        igs                     0                     0                     0
+        igd                     0                     0                     0
+        igb                     0                     0                     0
+       igcs                     0                     0                     0
+       igcd                     0                     0                     0
+        vbs           -0.00251704           -4.9726e-05          -4.30789e-05
+        vgs               0.97028              0.633316              0.633323
+        vds              0.594172              0.633266              0.137583
+        cgg           2.41901e-12           1.48979e-13           3.10226e-13
+        cgs          -1.80998e-12          -1.28678e-13          -2.50631e-13
+        cgd           1.67846e-13           6.02439e-17          -2.19076e-14
+        cbg          -5.63092e-13          -3.41669e-14          -5.91838e-14
+        cbd           7.12613e-14          -3.05734e-17          -1.61802e-14
+        cbs          -7.40275e-13          -1.51588e-14          -2.59541e-14
+        cdg          -7.44593e-13          -4.59968e-14          -1.08199e-13
+        cdd           -9.3789e-14           3.11085e-17           2.84878e-14
+        cds           1.02113e-12           5.75852e-14            1.0721e-13
+        csg          -1.11132e-12          -6.88157e-14          -1.42843e-13
+        csd          -1.45319e-13           -6.0779e-17           9.59994e-15
+        css           1.52913e-12           8.62516e-14           1.69375e-13
+        cgb          -7.76872e-13          -2.03617e-14          -3.76875e-14
+        cdb          -1.82749e-13          -1.16195e-14          -2.74994e-14
+        csb          -2.72486e-13          -1.73752e-14          -3.61312e-14
+        cbb           1.23211e-12           4.93563e-14           1.01318e-13
+      capbd           4.45052e-13           1.01519e-14           2.73825e-14
+      capbs           6.13544e-13           1.52463e-14           3.04927e-14
+         qg           3.67369e-12           1.10035e-13            2.2123e-13
+         qb          -2.96309e-12          -8.38476e-14          -1.66773e-13
+         qd          -2.84755e-13          -1.04873e-14          -2.26101e-14
+         qs          -4.25849e-13          -1.56997e-14          -3.18469e-14
+       qinv                     0                     0                     0
+       qdef                    -0                     0                     0
+       gcrg                     0                     0                     0
+       gtau                     0                     0                     0
+    vgsteff              0.241906             0.0351044             0.0348064
+     vdseff              0.226355             0.0653674             0.0588292
+       cgso           1.89508e-13           1.57641e-14           3.15281e-14
+       cgdo           1.89255e-13           1.57641e-14           3.15281e-14
+       cgbo                     0           3.84193e-19           7.68387e-19
+       weff           7.98539e-06           7.95628e-06           7.95628e-06
+       leff           1.77988e-07           4.76136e-07           4.76136e-07
+
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device m.xldo.xlout.msky130_ m.xldo.xload.msky130_ m.xldo.xinn.msky130_f
+      model xldo.xlout:pshort_mod xldo.xload:pshort_mod xldo.xinn:nshort_mode
+          l                 4e-07                 4e-07                 1e-06
+          w               6.4e-05               6.4e-05               6.4e-05
+          m                     1                     1                     1
+         nf                     8                     8                     8
+         sa                     0                     0                     0
+         sb                     0                     0                     0
+         sd                     0                     0                     0
+        sca                     0                     0                     0
+        scb                     0                     0                     0
+        scc                     0                     0                     0
+         sc                     0                     0                     0
+        min                     0                     0                     0
+         ad                     0                     0                     0
+         as                     0                     0                     0
+         pd                     0                     0                     0
+         ps                     0                     0                     0
+        nrd             0.0021875             0.0021875             0.0021875
+        nrs             0.0021875             0.0021875             0.0021875
+        off                     0                     0                     0
+       rbdb                    50                    50                    50
+       rbsb                    50                    50                    50
+       rbpb                    50                    50                    50
+       rbps                    50                    50                    50
+       rbpd                    50                    50                    50
+     delvto                     0                     0                     0
+      mulu0                     1                     1                     1
+        xgw                     0                     0                     0
+      ngcon                     1                     1                     1
+   trnqsmod                     0                     0                     0
+   acnqsmod                     0                     0                     0
+   rbodymod                     1                     1                     1
+   rgatemod                     0                     0                     0
+     geomod                     0                     0                     0
+    rgeomod                     0                     0                     0
+       gmbs           0.000171365           0.000172214           0.000178715
+         gm           0.000639184           0.000642459            0.00081233
+        gds           7.15444e-06            7.1098e-06           4.49661e-06
+      vdsat             0.0980554             0.0981378             0.0835667
+        vth              0.977482              0.977323              0.621789
+         id           4.31849e-05           4.34477e-05           4.31849e-05
+        ibd          -9.82652e-13           -1.0196e-12           -8.3716e-13
+        ibs          -1.85944e-16          -1.87075e-16          -1.47549e-13
+        gbd                 1e-12                 1e-12                 1e-12
+        gbs           1.28246e-12           1.28245e-12           1.00487e-12
+       isub           6.67099e-13           1.16186e-12           1.19784e-16
+      igidl                     0                     0                     0
+      igisl                     0                     0                     0
+        igs                     0                     0                     0
+        igd                     0                     0                     0
+        igb                     0                     0                     0
+       igcs                     0                     0                     0
+       igcd                     0                     0                     0
+        vbs          -0.000144924          -0.000145806             -0.137712
+        vgs                1.0096                1.0096              0.662288
+        vds              0.972507               1.00945              0.689448
+        cgg           1.19911e-13           1.19937e-13           3.11463e-13
+        cgs          -1.00244e-13          -1.00275e-13          -2.64211e-13
+        cgd           3.18417e-16           3.19984e-16           -1.5185e-16
+        cbg          -2.92729e-14          -2.92715e-14          -5.89846e-14
+        cbd           4.90301e-17           5.00175e-17          -7.68843e-17
+        cbs          -1.64058e-14          -1.64102e-14           -5.0694e-14
+        cdg           -3.6276e-14           -3.6285e-14          -1.01145e-13
+        cdd          -1.38436e-16          -1.40406e-16           1.80826e-16
+        cds           4.66787e-14           4.66917e-14           1.26072e-13
+        csg          -5.43623e-14            -5.438e-14          -1.51333e-13
+        csd          -2.29011e-16          -2.29596e-16           4.79088e-17
+        css           6.99708e-14           6.99934e-14           1.88833e-13
+        cgb          -1.99859e-14          -1.99815e-14          -4.70998e-14
+        cdb          -1.02643e-14          -1.02663e-14          -2.51082e-14
+        csb          -1.53794e-14          -1.53838e-14          -3.75476e-14
+        cbb           4.56296e-14           4.56316e-14           1.09756e-13
+      capbd           9.50453e-15           9.37117e-15           9.25888e-15
+      capbs           1.53621e-14           1.53621e-14           1.36904e-14
+         qg           1.04316e-13           1.04327e-13           2.85223e-13
+         qb           -8.3491e-14          -8.34892e-14          -2.23107e-13
+         qd          -8.33385e-15          -8.33896e-15          -2.48736e-14
+         qs          -1.24909e-14          -1.24993e-14          -3.72424e-14
+       qinv                     0                     0                     0
+       qdef                    -0                    -0                     0
+       gcrg                     0                     0                     0
+       gtau                     0                     0                     0
+    vgsteff             0.0636737             0.0637715             0.0517074
+     vdseff             0.0969481             0.0970739             0.0822128
+       cgso           4.73777e-15           4.73777e-15           1.57641e-14
+       cgdo           4.67745e-15           4.66168e-15           1.57641e-14
+       cgbo                     0                     0           7.84193e-19
+       weff           7.98539e-06           7.98539e-06           7.95628e-06
+       leff           4.27988e-07           4.27988e-07           9.76136e-07
+
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device m.xldo.xinp.msky130_f
+      model xldo.xinp:nshort_mode
+          l                 1e-06
+          w               6.4e-05
+          m                     1
+         nf                     8
+         sa                     0
+         sb                     0
+         sd                     0
+        sca                     0
+        scb                     0
+        scc                     0
+         sc                     0
+        min                     0
+         ad                     0
+         as                     0
+         pd                     0
+         ps                     0
+        nrd             0.0021875
+        nrs             0.0021875
+        off                     0
+       rbdb                    50
+       rbsb                    50
+       rbpb                    50
+       rbps                    50
+       rbpd                    50
+     delvto                     0
+      mulu0                     1
+        xgw                     0
+      ngcon                     1
+   trnqsmod                     0
+   acnqsmod                     0
+   rbodymod                     1
+   rgatemod                     0
+     geomod                     0
+    rgeomod                     0
+       gmbs           0.000179607
+         gm           0.000816447
+        gds           4.60661e-06
+      vdsat              0.083843
+        vth              0.621789
+         id           4.34477e-05
+        ibd          -8.00211e-13
+        ibs           -1.4755e-13
+        gbd                 1e-12
+        gbs           1.00487e-12
+       isub           1.90029e-17
+      igidl                     0
+      igisl                     0
+        igs                     0
+        igd                     0
+        igb                     0
+       igcs                     0
+       igcd                     0
+        vbs             -0.137712
+        vgs              0.662817
+        vds              0.652498
+        cgg           3.11686e-13
+        cgs          -2.64465e-13
+        cgd          -1.84019e-16
+        cbg          -5.89415e-14
+        cbd          -9.31617e-17
+        cbs          -5.07195e-14
+        cdg          -1.01276e-13
+        cdd           2.18934e-16
+        cds           1.26196e-13
+        csg          -1.51469e-13
+        csd           5.82464e-17
+        css           1.88988e-13
+        cgb          -4.70365e-14
+        cdb          -2.51398e-14
+        csb          -3.75779e-14
+        cbb           1.09754e-13
+      capbd            9.4153e-15
+      capbs           1.36904e-14
+         qg           2.85394e-13
+         qb          -2.23135e-13
+         qd          -2.49345e-14
+         qs          -3.73245e-14
+       qinv                     0
+       qdef                     0
+       gcrg                     0
+       gtau                     0
+    vgsteff             0.0520583
+     vdseff             0.0823976
+       cgso           1.57641e-14
+       cgdo           1.57641e-14
+       cgbo           7.84193e-19
+       weff           7.95628e-06
+       leff           9.76136e-07
+
+ Capacitor: Fixed capacitor
+     device                  cout
+      model                     C
+capacitance                 1e-06
+      dtemp                     0
+     bv_max                 1e+99
+          i                     0
+          p                     0
+
+ Isource: Independent current source
+     device                 iload                 ibias
+         dc                  0.03                 5e-05
+          m                     1                     1
+      acmag                     0                     0
+      pulse                     -                     -
+        sin                     -                     -
+        exp                     -                     -
+        pwl                     -                     -
+       sffm                     -                     -
+         am                     -                     -
+    trnoise                     -                     -
+   trrandom                     -                     -
+          v              -1.20079              -1.16663
+          p             0.0360238           5.83317e-05
+    current                  0.03                 5e-05
+
+ Resistor: Simple linear resistor
+     device                  resr                rfbbot                rfbtop
+      model                     R                     R                     R
+ resistance                  0.05                600000                300000
+         ac                  0.05                600000                300000
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+      noisy                     1                     1                     1
+          i                     0           1.33422e-06           1.33422e-06
+          p                     0           1.06808e-06            5.3404e-07
+
+ Vsource: Independent voltage source
+     device                 vjoin                  vref                   vin
+         dc                     0                   0.8                   1.8
+      acmag                     0                     0                     0
+      pulse                     -                     -                     -
+        sin                     -                     -                     -
+        exp                     -                     -                     -
+        pwl                     -                     -                     -
+       sffm                     -                     -                     -
+         am                     -                     -                     -
+    trnoise                     -                     -                     -
+   trrandom                     -                     -                     -
+    portnum                     0                     0                     0
+         z0                     0                     0                     0
+        pwr                     0                     0                     0
+       freq                     0                     0                     0
+      phase                     0                     0                     0
+          i                     0                     0             -0.030138
+          p                     0                     0            -0.0542483
+
+ Vsource: Independent voltage source
+     device                   vss
+         dc                     0
+      acmag                     0
+      pulse                     -
+        sin                     -
+        exp                     -
+        pwl                     -
+       sffm                     -
+         am                     -
+    trnoise                     -
+   trrandom                     -
+    portnum                     0
+         z0                     0
+        pwr                     0
+       freq                     0
+      phase                     0
+          i          -1.27643e-14
+          p                    -0
+
+v(fb_div) = 8.005294548619316e-01
+v(gate) = 8.272029084420451e-01
+v(gate_drive) = 8.272029084420451e-01
+v(ibias) = 6.333655846081655e-01
+v(vcap) = 1.200794182292898e+00
+v(vin) = 1.800000000000000e+00
+v(vout) = 1.200794182292898e+00
+v(vref) = 7.999999999999999e-01
+v(vss) = 0.000000000000000e+00
+v(xldo.nleft) = 7.902539565809351e-01
+v(xldo.tail) = 1.376691692105882e-01
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gm] = 8.164470932890687e-04
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gds] = 4.606613447618182e-06
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gmbs] = 1.796073534304641e-04
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[id] = 4.344768845252890e-05
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[isub] = 1.900288452580192e-17
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[vds] = 6.524983682201904e-01
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[vgs] = 6.628170760767365e-01
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[vbs] = -1.37712378773348e-01
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[vdsat] = 8.384295022264746e-02
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[vth] = 6.217886215625185e-01
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgso] = 1.576406400000000e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgdo] = 1.576406400000000e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgbo] = 7.841934719999999e-19
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[capbd] = 9.415303150199972e-15
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[capbs] = 1.369037201681471e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gbd] = 1.000000000016302e-12
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[gbs] = 1.004865333334544e-12
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[m] = 1.000000000000000e+00
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[nf] = 8.000000000000000e+00
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[l] = 1.000000000000000e-06
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[w] = 6.400000000000000e-05
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[nrd] = 2.187500000000000e-03
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[nrs] = 2.187500000000000e-03
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[rbodymod] = 1.000000000000000e+00
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[rgatemod] = 0.000000000000000e+00
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[trnqsmod] = 0.000000000000000e+00
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[acnqsmod] = 0.000000000000000e+00
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[geomod] = 0.000000000000000e+00
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgg] = 3.116857121519037e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgd] = -1.84019000745891e-16
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgs] = -2.64465231446013e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cgb] = -4.70364617051443e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cdg] = -1.01275574984037e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cdd] = 2.189342596815481e-16
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cds] = 1.261964408998957e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cdb] = -2.51398001755405e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[csg] = -1.51468665530242e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[csd] = 5.824642879872244e-17
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[css] = 1.889882893737891e-13
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[csb] = -3.75778702723460e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cbg] = -5.89414716376251e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cbd] = -9.31616877343799e-17
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cbs] = -5.07194988276713e-14
+@m.xldo.xinp.msky130_fd_pr__nfet_01v8[cbb] = 1.097541321530308e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gm] = 8.123303524985944e-04
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gds] = 4.496608077306705e-06
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gmbs] = 1.787152825760670e-04
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[id] = 4.318490546173800e-05
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[isub] = 1.197844364504379e-16
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[vds] = 6.894478427668972e-01
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[vgs] = 6.622878825576216e-01
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[vbs] = -1.37712117430066e-01
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[vdsat] = 8.356671294933921e-02
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[vth] = 6.217885300739123e-01
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgso] = 1.576406400000000e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgdo] = 1.576406400000000e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgbo] = 7.841934719999999e-19
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[capbd] = 9.258880589106592e-15
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[capbs] = 1.369037463439808e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gbd] = 1.000000000005399e-12
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[gbs] = 1.004865371361808e-12
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[m] = 1.000000000000000e+00
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[nf] = 8.000000000000000e+00
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[l] = 1.000000000000000e-06
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[w] = 6.400000000000000e-05
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[nrd] = 2.187500000000000e-03
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[nrs] = 2.187500000000000e-03
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[rbodymod] = 1.000000000000000e+00
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[rgatemod] = 0.000000000000000e+00
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[trnqsmod] = 0.000000000000000e+00
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[acnqsmod] = 0.000000000000000e+00
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[geomod] = 0.000000000000000e+00
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgg] = 3.114626581394875e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgd] = -1.51850078722400e-16
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgs] = -2.64211047753401e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cgb] = -4.70997603073641e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cdg] = -1.01145129309021e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cdd] = 1.808255206768945e-16
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cds] = 1.260724977587364e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cdb] = -2.51081939703919e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[csg] = -1.51332941510864e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[csd] = 4.790883949315634e-17
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[css] = 1.888325933553407e-13
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[csb] = -3.75475606839698e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cbg] = -5.89845873196021e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cbd] = -7.68842814476507e-17
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cbs] = -5.06940433606761e-14
+@m.xldo.xinn.msky130_fd_pr__nfet_01v8[cbb] = 1.097555149617258e-13
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gm] = 6.424594499398117e-04
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gds] = 7.109799374168671e-06
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gmbs] = 1.722141414953232e-04
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[id] = 4.344768707122855e-05
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[isub] = 1.161858482044204e-12
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[vds] = 1.009454431361434e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[vgs] = 1.009600237393910e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[vbs] = -1.45805983360336e-04
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[vdsat] = 9.813782053510035e-02
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[vth] = 9.773231918677366e-01
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgso] = 4.737767350159400e-15
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgdo] = 4.661681551226279e-15
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgbo] = 0.000000000000000e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[capbd] = 9.371166790032893e-15
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[capbs] = 1.536212905484989e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gbd] = 1.000000000000104e-12
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[gbs] = 1.282452626741963e-12
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[m] = 1.000000000000000e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[nf] = 8.000000000000000e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[l] = 3.999999999999999e-07
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[w] = 6.400000000000000e-05
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[nrd] = 2.187500000000000e-03
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[nrs] = 2.187500000000000e-03
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[rbodymod] = 1.000000000000000e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[rgatemod] = 0.000000000000000e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[trnqsmod] = 0.000000000000000e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[acnqsmod] = 0.000000000000000e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[geomod] = 0.000000000000000e+00
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgg] = 1.199365068609161e-13
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgd] = 3.199838491402812e-16
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgs] = -1.00274961502126e-13
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cgb] = -1.99815292079300e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cdg] = -3.62850018132935e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cdd] = -1.40405798199457e-16
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cds] = 4.669170175508744e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cdb] = -1.02662941435945e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[csg] = -5.43800369096360e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[csd] = -2.29595523548163e-16
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[css] = 6.999344673166662e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[csb] = -1.53838142984824e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cbg] = -2.92714681379866e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cbd] = 5.001747260733871e-17
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cbs] = -1.64101869846277e-14
+@m.xldo.xload.msky130_fd_pr__pfet_01v8[cbb] = 4.563163765000688e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gm] = 6.391835662543060e-04
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gds] = 7.154439217217816e-06
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gmbs] = 1.713645191802752e-04
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[id] = 4.318490464921648e-05
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[isub] = 6.670989314247215e-13
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[vds] = 9.725072432443472e-01
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[vgs] = 1.009601119265029e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[vbs] = -1.44924125072610e-04
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[vdsat] = 9.805538936621061e-02
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[vth] = 9.774816758214621e-01
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgso] = 4.737767351666949e-15
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgdo] = 4.677454244836667e-15
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgbo] = 0.000000000000000e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[capbd] = 9.504529522233629e-15
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[capbs] = 1.536213781654186e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gbd] = 1.000000000000296e-12
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[gbs] = 1.282459691456315e-12
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[m] = 1.000000000000000e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[nf] = 8.000000000000000e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[l] = 3.999999999999999e-07
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[w] = 6.400000000000000e-05
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[nrd] = 2.187500000000000e-03
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[nrs] = 2.187500000000000e-03
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[rbodymod] = 1.000000000000000e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[rgatemod] = 0.000000000000000e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[trnqsmod] = 0.000000000000000e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[acnqsmod] = 0.000000000000000e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[geomod] = 0.000000000000000e+00
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgg] = 1.199111774288413e-13
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgd] = 3.184171783696511e-16
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgs] = -1.00243699755596e-13
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cgb] = -1.99858948516151e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cdg] = -3.62759895602367e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cdd] = -1.38436338471681e-16
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cds] = 4.667869782131963e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cdb] = -1.02642719226113e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[csg] = -5.43623326829424e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[csd] = -2.29010954413176e-16
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[css] = 6.997077278900802e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[csb] = -1.53794291516525e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cbg] = -2.92728551856622e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cbd] = 4.903011451520593e-17
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cbs] = -1.64057708547318e-14
+@m.xldo.xlout.msky130_fd_pr__pfet_01v8[cbb] = 4.562959592587883e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gm] = 1.730793936834294e-03
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gds] = 6.818150407449597e-05
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gmbs] = 3.759040614783123e-04
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[id] = 8.663259347161195e-05
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[isub] = 1.572929103443528e-19
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[vds] = 1.375830114042645e-01
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[vgs] = 6.333225057050403e-01
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[vbs] = -4.30789012811616e-05
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[vdsat] = 6.629925621235515e-02
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[vth] = 6.244979375046998e-01
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgso] = 3.152812800000000e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgdo] = 3.152812800000000e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgbo] = 7.683869440000001e-19
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[capbd] = 2.738247266782165e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[capbs] = 3.049269737582690e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gbd] = 1.004877905083701e-12
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[gbs] = 1.298682864060974e-12
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[m] = 1.000000000000000e+00
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[nf] = 1.600000000000000e+01
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[l] = 5.000000000000000e-07
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[w] = 1.280000000000000e-04
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[nrd] = 1.093750000000000e-03
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[nrs] = 1.093750000000000e-03
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[rbodymod] = 1.000000000000000e+00
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[rgatemod] = 0.000000000000000e+00
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[trnqsmod] = 0.000000000000000e+00
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[acnqsmod] = 0.000000000000000e+00
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[geomod] = 0.000000000000000e+00
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgg] = 3.102261539996286e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgd] = -2.19075828122099e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgs] = -2.50631065485956e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cgb] = -3.76875057014627e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cdg] = -1.08198951881461e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cdd] = 2.848784952564949e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cds] = 1.072104634011944e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cdb] = -2.74993610453826e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[csg] = -1.42843420185569e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[csd] = 9.599939597333224e-15
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[css] = 1.693747150176269e-13
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[csb] = -3.61312344293909e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cbg] = -5.91837819325980e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cbd] = -1.61802063107728e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cbs] = -2.59541129328655e-14
+@m.xldo.xtail.msky130_fd_pr__nfet_01v8[cbb] = 1.013181011762362e-13
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gm] = 9.961982146431438e-04
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gds] = 9.011409237430643e-06
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gmbs] = 2.159086634221019e-04
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[id] = 4.999999935678205e-05
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[isub] = 1.602915277610337e-18
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[vds] = 6.332661326556802e-01
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[vgs] = 6.333158586322427e-01
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[vbs] = -4.97259678804468e-05
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[vdsat] = 6.651844886538970e-02
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[vth] = 6.238998941732671e-01
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgso] = 1.576406400000000e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgdo] = 1.576406400000000e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgbo] = 3.841934720000000e-19
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[capbd] = 1.015191052482995e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[capbs] = 1.524626386643523e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gbd] = 1.000000001778438e-12
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[gbs] = 1.298623494039723e-12
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[m] = 1.000000000000000e+00
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[nf] = 8.000000000000000e+00
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[l] = 5.000000000000000e-07
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[w] = 6.400000000000000e-05
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[nrd] = 2.187500000000000e-03
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[nrs] = 2.187500000000000e-03
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[rbodymod] = 1.000000000000000e+00
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[rgatemod] = 0.000000000000000e+00
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[trnqsmod] = 0.000000000000000e+00
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[acnqsmod] = 0.000000000000000e+00
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[geomod] = 0.000000000000000e+00
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgg] = 1.489793768921280e-13
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgd] = 6.024386591199067e-17
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgs] = -1.28677960091296e-13
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cgb] = -2.03616606667444e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cdg] = -4.59968141182056e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cdd] = 3.110851870902400e-17
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cds] = 5.758519374055898e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cdb] = -1.16194881410624e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[csg] = -6.88156712985204e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[csd] = -6.07789568633006e-17
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[css] = 8.625160700177531e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[csb] = -1.73751567463917e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cbg] = -3.41668914754021e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cbd] = -3.05734277577141e-17
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cbs] = -1.51588406510387e-14
+@m.xldo.xbias.msky130_fd_pr__nfet_01v8[cbb] = 4.935630555419846e-14
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gm] = 2.140870219166910e-01
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gds] = 2.921025600781096e-02
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gmbs] = 4.135263288294590e-02
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[id] = 3.000133420968164e-02
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[isub] = 1.207658591569608e-14
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[vds] = 5.941717461767346e-01
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[vgs] = 9.702800557930271e-01
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[vbs] = -2.51703575727413e-03
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[vdsat] = 2.325094029776408e-01
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[vth] = 7.309804704837592e-01
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgso] = 1.895078062071604e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgdo] = 1.892547335909608e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgbo] = 0.000000000000000e+00
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[capbd] = 4.450523213100075e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[capbs] = 6.135442960138551e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gbd] = 1.000000012675673e-11
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[gbs] = 1.264081373999740e-11
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[m] = 1.000000000000000e+01
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[nf] = 3.200000000000000e+01
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[l] = 1.500000000000000e-07
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[w] = 2.560000000000000e-04
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[nrd] = 5.468750000000001e-04
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[nrs] = 5.468750000000001e-04
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[rbodymod] = 1.000000000000000e+00
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[rgatemod] = 0.000000000000000e+00
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[trnqsmod] = 0.000000000000000e+00
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[acnqsmod] = 0.000000000000000e+00
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[geomod] = 0.000000000000000e+00
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgg] = 2.419009740146835e-12
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgd] = 1.678462750464503e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgs] = -1.80998426133479e-12
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cgb] = -7.76871753858496e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cdg] = -7.44592701317748e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cdd] = -9.37890476110579e-14
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cds] = 1.021130418926402e-12
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cdb] = -1.82748669997597e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[csg] = -1.11132462077780e-12
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[csd] = -1.45318538499849e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[css] = 1.529128684726246e-12
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[csb] = -2.72485525448592e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cbg] = -5.63092418051283e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cbd] = 7.126131106445644e-14
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cbs] = -7.40274842317859e-13
+@m.xldo.xpass.msky130_fd_pr__pfet_01v8[cbb] = 1.232105949304686e-12
+ASCII raw file "op.raw"
+ngspice-47 done
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed
