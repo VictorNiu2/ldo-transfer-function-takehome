@@ -1,0 +1,40 @@
+Title: * nominal operating-point fixture for the supplied sky130 ldo.
+Date: Wed Nov  4 15:58:58  2026
+Command: ngspice-47, Build 
+Plotname: Operating Point
+Flags: real
+No. Variables: 15
+No. Points: 1
+Variables:
+	0	v(vss)	voltage
+	1	v(fb_div)	voltage
+	2	v(gate)	voltage
+	3	v(gate_drive)	voltage
+	4	v(ibias)	voltage
+	5	v(vcap)	voltage
+	6	v(vin)	voltage
+	7	i(vin)	current
+	8	i(vjoin)	current
+	9	v(vout)	voltage
+	10	v(vref)	voltage
+	11	i(vref)	current
+	12	i(vss)	current
+	13	v(xldo.nleft)	voltage
+	14	v(xldo.tail)	voltage
+Values:
+ 0	0.000000000000000e+00
+	8.023431229676078e-01
+	9.526521025847776e-01
+	9.526521025847776e-01
+	6.333655846097290e-01
+	1.203514684451412e+00
+	1.800000000000000e+00
+	-1.013803640034406e-02
+	0.000000000000000e+00
+	1.203514684451412e+00
+	7.999999999999999e-01
+	0.000000000000000e+00
+	-3.405649123961871e-15
+	7.894939369946226e-01
+	1.386529886333455e-01
+

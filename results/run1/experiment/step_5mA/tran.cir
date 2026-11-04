@@ -1,0 +1,31 @@
+* Nominal operating-point fixture for the supplied Sky130 LDO.
+.lib "/Users/victorniu/Downloads/ldo-transfer-function-takehome/materials/pdk/sky130A/continuous/sky130.lib.spice" tt
+.include "/Users/victorniu/Downloads/ldo-transfer-function-takehome/materials/ldo/circuit.spi"
+.param SUPPLY_V=1.8
+.param REFERENCE_V=0.8
+.param BIAS_A=5e-05
+.param LOAD_A=0.01
+.param COUT_F=1e-06
+.param ESR_OHM=0.05
+.param RFB_TOP_OHM=300000.0
+.param RFB_BOTTOM_OHM=600000.0
+.temp 27.0
+VSS vss 0 0
+VIN vin vss DC {SUPPLY_V}
+VREF vref vss DC {REFERENCE_V}
+IBIAS vin ibias DC {BIAS_A}
+ILOAD vout vss PWL(0 0.01 1e-06 0.01 2e-06 0.015 1e-05 0.015)
+XLDO vin vout vss vref ibias fb_div gate_drive gate ldo_ota5
+RFBTOP vout fb_div {RFB_TOP_OHM}
+RFBBOT fb_div vss {RFB_BOTTOM_OHM}
+VJOIN gate_drive gate 0
+RESR vout vcap {ESR_OHM}
+COUT vcap vss {COUT_F}
+.control
+set numdgt=15
+set filetype=ascii
+tran 2e-09 1e-05
+write tran.raw v(vout) v(vss)
+quit
+.endc
+.end

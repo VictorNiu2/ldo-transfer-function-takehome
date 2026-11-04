@@ -1,0 +1,27 @@
+{
+  "analyses": [
+    "tran"
+  ],
+  "command": [
+    "ngspice",
+    "-n",
+    "-b",
+    "tran.cir"
+  ],
+  "deck": "tran.cir",
+  "deck_portable_hash": "097836c46751f1a1b94d696f5064c7f8eb9b0549f7e1d33aec3ac89139c7d2ae",
+  "directory": "results/run1/experiment/convergence_half_step",
+  "ngspice_version": "ngspice-47",
+  "output_hashes": {
+    "tran.cir": "c3f67f14df6347533d2092db8d17f2c07b49058416c8e918c0801175dcc2c7d3",
+    "tran.raw": "fc9e4b2ad16356b2d72ffcc294f5cc76103805fd08f1f8763d5ed703c85bbb69"
+  },
+  "plots": [
+    "Transient Analysis"
+  ],
+  "probes": {},
+  "returncode": 0,
+  "role": "experiment",
+  "status": "ok",
+  "variant": "nominal"
+}

@@ -1,0 +1,99 @@
+{
+  "analyses": [
+    "ac",
+    "op"
+  ],
+  "command": [
+    "ngspice",
+    "-n",
+    "-b",
+    "ac.cir"
+  ],
+  "deck": "ac.cir",
+  "deck_portable_hash": "4fa4f9cfd0215d7cb2219c560d4e5d2a4b47ff5a61e1feffe87d69d669d8cffd",
+  "directory": "results/run1/diagnostics/body_network/A",
+  "ngspice_version": "ngspice-47",
+  "output_hashes": {
+    "ac.cir": "63cdcf1ef1ca145f74fed0795248b654505ce33a6805aa44b84fff9f3d1056ce",
+    "ac.raw": "94297f44e10085feb2aa9908a426d6328e1673137106c4b8c8eb1d9b808599a8",
+    "op.raw": "aa2f37e8fee79009fb3b0f5377153073806e8b40fb4a336a7498f3c90a6c6941"
+  },
+  "plots": [
+    "Operating Point",
+    "AC Analysis"
+  ],
+  "probes": {
+    "devices": {
+      "xbias": "m.xldo.xbias.msky130_fd_pr__nfet_01v8",
+      "xinn": "m.xldo.xinn.msky130_fd_pr__nfet_01v8",
+      "xinp": "m.xldo.xinp.msky130_fd_pr__nfet_01v8",
+      "xload": "m.xldo.xload.msky130_fd_pr__pfet_01v8",
+      "xlout": "m.xldo.xlout.msky130_fd_pr__pfet_01v8",
+      "xpass": "m.xldo.xpass.msky130_fd_pr__pfet_01v8",
+      "xtail": "m.xldo.xtail.msky130_fd_pr__nfet_01v8"
+    },
+    "nodes": [
+      "fb_div",
+      "gate",
+      "gate_drive",
+      "ibias",
+      "vcap",
+      "vin",
+      "vout",
+      "vref",
+      "vss",
+      "xldo.nleft",
+      "xldo.tail"
+    ],
+    "parameters": [
+      "gm",
+      "gds",
+      "gmbs",
+      "id",
+      "isub",
+      "vds",
+      "vgs",
+      "vbs",
+      "vdsat",
+      "vth",
+      "cgso",
+      "cgdo",
+      "cgbo",
+      "capbd",
+      "capbs",
+      "gbd",
+      "gbs",
+      "m",
+      "nf",
+      "l",
+      "w",
+      "nrd",
+      "nrs",
+      "rbodymod",
+      "rgatemod",
+      "trnqsmod",
+      "acnqsmod",
+      "geomod",
+      "cgg",
+      "cgd",
+      "cgs",
+      "cgb",
+      "cdg",
+      "cdd",
+      "cds",
+      "cdb",
+      "csg",
+      "csd",
+      "css",
+      "csb",
+      "cbg",
+      "cbd",
+      "cbs",
+      "cbb"
+    ]
+  },
+  "returncode": 0,
+  "role": "experiment",
+  "status": "ok",
+  "variant": "A"
+}

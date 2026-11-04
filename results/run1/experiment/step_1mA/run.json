@@ -1,0 +1,27 @@
+{
+  "analyses": [
+    "tran"
+  ],
+  "command": [
+    "ngspice",
+    "-n",
+    "-b",
+    "tran.cir"
+  ],
+  "deck": "tran.cir",
+  "deck_portable_hash": "e3802c2790d0fe266cf8f5266c49d616c655aae17401c94b90170883e9dcd55b",
+  "directory": "results/run1/experiment/step_1mA",
+  "ngspice_version": "ngspice-47",
+  "output_hashes": {
+    "tran.cir": "ebbba73e3ddb6d45ab3b2371fddc6137c451d9674f2068fc9c0a01e18116bd62",
+    "tran.raw": "ae9f1aa80ba943adbc020cd2fdba759b4d5c3e6fc8241743d8cf57849dba0e7c"
+  },
+  "plots": [
+    "Transient Analysis"
+  ],
+  "probes": {},
+  "returncode": 0,
+  "role": "experiment",
+  "status": "ok",
+  "variant": "nominal"
+}

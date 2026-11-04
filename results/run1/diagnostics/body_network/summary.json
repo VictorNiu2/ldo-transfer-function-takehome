@@ -1,0 +1,58 @@
+{
+  "A": {
+    "against_rbodymod0_reference": {
+      "max_db": 1.5648771661635993e-06,
+      "max_deg": 9.420819754789336e-06
+    },
+    "against_supplied_reference": {
+      "max_db": 6.9559284766202e-05,
+      "max_deg": 0.0005200662034861102
+    },
+    "reference_change": {
+      "max_db": 6.945470267342123e-05,
+      "max_deg": 0.0005156407204918083
+    }
+  },
+  "B": {
+    "against_rbodymod0_reference": {
+      "max_db": 1.5648747524515155e-06,
+      "max_deg": 8.719212680714696e-06
+    },
+    "against_supplied_reference": {
+      "max_db": 7.291167713342685e-05,
+      "max_deg": 0.0005443856038713671
+    },
+    "reference_change": {
+      "max_db": 7.272034283559151e-05,
+      "max_deg": 0.000540402864924665
+    }
+  },
+  "C": {
+    "against_rbodymod0_reference": {
+      "max_db": 7.880538492161163e-06,
+      "max_deg": 5.200193766103074e-05
+    },
+    "against_supplied_reference": {
+      "max_db": 0.0001187113575105489,
+      "max_deg": 0.0011655121556845287
+    },
+    "reference_change": {
+      "max_db": 0.0001186992764968479,
+      "max_deg": 0.0011371800794792034
+    }
+  },
+  "nominal": {
+    "against_rbodymod0_reference": {
+      "max_db": 1.5648778518005514e-06,
+      "max_deg": 9.914483277193566e-06
+    },
+    "against_supplied_reference": {
+      "max_db": 8.018978415003596e-05,
+      "max_deg": 0.0006394874377018667
+    },
+    "reference_change": {
+      "max_db": 8.009210509154157e-05,
+      "max_deg": 0.0006343419634399341
+    }
+  }
+}

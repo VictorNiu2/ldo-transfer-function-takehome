@@ -1,0 +1,37 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: * nominal operating-point fixture for the supplied sky130 ldo.
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+Using SPARSE 1.3 as Direct Linear Solver
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vss                                          0
+vin                                        1.8
+vref                                       0.8
+ibias                                 0.633366
+vout                                   1.20351
+xldo.nleft                            0.789494
+fb_div                                0.802343
+xldo.tail                             0.138653
+gate_drive                            0.952652
+gate                                  0.952652
+vcap                                   1.20351
+vjoin#branch                                 0
+vref#branch                                  0
+vin#branch                           -0.010138
+vss#branch                         1.06322e-15
+
+ Reference value :  0.00000e+00
+No. of Data Rows : 10014
+ASCII raw file "tran.raw"
+ngspice-47 done
+Note: Starting dynamic gmin stepping
+Note: Dynamic gmin stepping completed

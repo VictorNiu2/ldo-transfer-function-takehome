@@ -1,0 +1,62 @@
+{
+  "baseline_valid": true,
+  "declared": {
+    "amplitudes_a": [
+      0.0001,
+      0.001,
+      0.005,
+      0.02
+    ],
+    "error_limit": 0.05,
+    "rise_s": 1e-06,
+    "start_s": 1e-06,
+    "step_s": 2e-09,
+    "stop_s": 1e-05
+  },
+  "first_amplitude_over_limit_a": 0.005,
+  "numerics": {
+    "converged": true,
+    "limit": 0.01,
+    "linear_backward_euler_relative": 0.0003558554850179706,
+    "linear_halved_step_relative": 1.0321900507966103e-06,
+    "spice_halved_step_relative": 1.6739653188988313e-06
+  },
+  "steps": [
+    {
+      "amplitude_a": 0.0001,
+      "max_error_v": 9.437616363086964e-08,
+      "max_excursion_v": 2.297777575799298e-05,
+      "relative_error": 0.0041072802095755605,
+      "settled_linear_v": -2.0086878424131862e-05,
+      "settled_spice_v": -2.0017902327973403e-05,
+      "within_limit": true
+    },
+    {
+      "amplitude_a": 0.001,
+      "max_error_v": 8.98452722714033e-06,
+      "max_excursion_v": 0.0002242310259730207,
+      "relative_error": 0.04006817160182526,
+      "settled_linear_v": -0.00020086878424131863,
+      "settled_spice_v": -0.00019434077351299095,
+      "within_limit": true
+    },
+    {
+      "amplitude_a": 0.005,
+      "max_error_v": 0.00018479449501738218,
+      "max_excursion_v": 0.0010196900404719766,
+      "relative_error": 0.18122614488991937,
+      "settled_linear_v": -0.0010043439212065932,
+      "settled_spice_v": -0.0008715528577130094,
+      "within_limit": false
+    },
+    {
+      "amplitude_a": 0.02,
+      "max_error_v": 0.0017729062228497008,
+      "max_excursion_v": 0.00316920180948968,
+      "relative_error": 0.5594172695285639,
+      "settled_linear_v": -0.004017375684826373,
+      "settled_spice_v": -0.0027205021654159722,
+      "within_limit": false
+    }
+  ]
+}
