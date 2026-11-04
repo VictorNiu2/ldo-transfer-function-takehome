@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import analysis, config, model, simulate, validation, workflows
+from . import analysis, config, experiment, model, simulate, validation, workflows
 
 
 def _print_comparison(label: str, summary: dict[str, Any]) -> None:
@@ -16,12 +16,20 @@ def _print_comparison(label: str, summary: dict[str, Any]) -> None:
           f"within limits: {c['within_limits']}")
 
 
+def _print_experiment(summary: dict[str, Any]) -> None:
+    for step in summary["steps"]:
+        print(f"+{step['amplitude_a'] * 1e3:g} mA: error {step['relative_error'] * 100:.2f}% of "
+              f"{step['max_excursion_v'] * 1e3:.3f} mV, within limit: {step['within_limit']}")
+    print(f"baseline valid: {summary['baseline_valid']}")
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ldotf", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     for name, text in (("analyze", "Build the nominal model and compare it with nominal AC"),
                        ("predict", "Predict and freeze one variant; never runs AC"),
                        ("validate", "Run one variant's AC reference after its freeze"),
+                       ("experiment", "Run the load-step applicability experiment"),
                        ("all", "Reproduce everything in a fresh directory")):
         command = commands.add_parser(name, help=text)
         command.add_argument("--conditions", type=Path, required=True)
@@ -47,12 +55,13 @@ def main(argv: list[str] | None = None) -> int:
         elif arguments.command == "validate":
             _print_comparison(arguments.variant, validation.validate(
                 arguments.conditions, arguments.variant, arguments.out))
+        elif arguments.command == "experiment":
+            _print_experiment(experiment.run(arguments.conditions, arguments.out))
         else:
             summary = validation.reproduce(arguments.conditions, arguments.llm_archive, arguments.out)
             for variant, result in summary["variants"].items():
                 _print_comparison(variant, result)
-            print(f"additional experiment: {summary['experiment']}", file=sys.stderr)
-            return 3
+            _print_experiment(summary["experiment"])
     except (config.ConfigError, model.ModelError, analysis.AnalysisError, simulate.ProtocolError,
             simulate.SimulationError, ValueError) as error:
         print(f"ldotf: {error}", file=sys.stderr)

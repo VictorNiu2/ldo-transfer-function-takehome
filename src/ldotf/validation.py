@@ -12,12 +12,11 @@ from typing import Any
 
 import numpy as np
 
-from . import compare, config, model, plots, simulate, workflows
+from . import compare, config, experiment, model, plots, simulate, workflows
 from .analysis import Response
 from .simulate import ProtocolError
 
 LLM_BUNDLE_FILES = ("prompt.md", "metadata.json", "response.txt", "parsed.json")
-PENDING_EXPERIMENT = "not implemented yet"
 
 
 def _reference(condition: config.ResolvedCondition, circuit: model.Circuit, role: str,
@@ -144,6 +143,6 @@ def reproduce(config_path: Path, llm_archive: Path, out: Path) -> dict[str, Any]
     llm_case = bundle["variant"]
     llm = compare_llm(bundle, out / llm_case, out / "llm")
     summary = {"label": "reproduction, not a blind run", "variants": results, "llm": llm,
-               "experiment": PENDING_EXPERIMENT}
+               "experiment": experiment.run(config_path, out)}
     workflows.write_json(out / "summary.json", summary)
     return summary
