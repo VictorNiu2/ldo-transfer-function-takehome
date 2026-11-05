@@ -19,10 +19,11 @@ Saved nominal results, including raw simulation output and plots, are in
 Implemented: `config`, `simulate`, `model`, `analysis`, `compare`, `workflows`,
 `validation`, `plots` and the CLI, with tests.
 
-Not done yet: the frozen A, B and C predictions, the blind LLM call
-(`scripts/llm_predict.py`), the additional experiment (`experiment.py`), and the
-report. `ldotf all` exits with code 3 until the experiment exists. The optional
-symbolic form and reference pole check are not built.
+All assignment work is complete. Start with the [report](docs/REPORT.md). Results
+are in [results/run1](results/run1): frozen predictions, references, comparisons
+and plots for nominal, A, B and C, plus the archived blind LLM call and the
+load-step experiment. The optional symbolic form and reference pole check are not
+built.
 
 ## Setup
 
@@ -61,6 +62,20 @@ python3.14 -m venv .venv
 ```bash
 .venv/bin/ldotf validate --conditions materials/ldo/conditions.json --variant C --out results/run1
 ```
+
+```bash
+.venv/bin/ldotf experiment --conditions materials/ldo/conditions.json --out results/run1
+```
+
+To reproduce everything in a new directory, reusing the archived LLM response:
+
+```bash
+.venv/bin/ldotf all --conditions materials/ldo/conditions.json --llm-archive results/run1/llm --out results/rerun
+```
+
+`results/run1` is already complete, and its output directories are never reused,
+so use a new `--out` to run the first four commands yourself. A rerun is not a new
+blind experiment.
 
 `predict` cannot run AC, and `validate` refuses to run unless a frozen prediction
 exists and every hashed input, code file and artifact still matches. An output

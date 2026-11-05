@@ -1,9 +1,8 @@
 # LDO transfer-function tool: refined design
 
-Status: approach reviewed with Claude Code on 2026-11-04. The tool's command paths
-are implemented and tested on nominal and synthetic variants; see
-[the implementation review](reviews/implementation-2026-11-04/README.md). No case
-A, B or C operating point, AC reference, or prediction has been produced here.
+Status: implemented and run. Results and limitations are in [the report](REPORT.md).
+This document records the design as planned, so its pending language describes
+that time. See also [the implementation review](reviews/implementation-2026-11-04/README.md).
 This review is separate from Task 2's future blind LLM prediction.
 The implementable interfaces and command sequencing are specified in
 [ARCHITECTURE.md](ARCHITECTURE.md), reviewed with the original Claude author.

@@ -79,7 +79,7 @@ def step_figure(path: Path, time: np.ndarray, linear: np.ndarray,
     axis.set_xlabel("Time (us)", color=MUTED)
     axis.set_ylabel("Delta V / delta I (ohm)", color=MUTED)
     axis.set_title("Load-step response per ampere", color=TEXT, loc="left", fontsize=12)
-    axis.legend(frameon=False, labelcolor=MUTED, loc="lower right")
+    axis.legend(frameon=False, labelcolor=MUTED, loc="upper right")
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=150)
     plt.close(figure)

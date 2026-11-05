@@ -1,0 +1,290 @@
+{
+  "experiment": {
+    "baseline_valid": true,
+    "declared": {
+      "amplitudes_a": [
+        0.0001,
+        0.001,
+        0.005,
+        0.02
+      ],
+      "error_limit": 0.05,
+      "rise_s": 1e-06,
+      "start_s": 1e-06,
+      "step_s": 2e-09,
+      "stop_s": 1e-05
+    },
+    "first_amplitude_over_limit_a": 0.005,
+    "numerics": {
+      "converged": true,
+      "limit": 0.01,
+      "linear_backward_euler_relative": 0.0003558554850179706,
+      "linear_halved_step_relative": 1.0321900507966103e-06,
+      "spice_halved_step_relative": 1.6739653188988313e-06
+    },
+    "steps": [
+      {
+        "amplitude_a": 0.0001,
+        "max_error_v": 9.437616363086964e-08,
+        "max_excursion_v": 2.297777575799298e-05,
+        "relative_error": 0.0041072802095755605,
+        "settled_linear_v": -2.0086878424131862e-05,
+        "settled_spice_v": -2.0017902327973403e-05,
+        "within_limit": true
+      },
+      {
+        "amplitude_a": 0.001,
+        "max_error_v": 8.98452722714033e-06,
+        "max_excursion_v": 0.0002242310259730207,
+        "relative_error": 0.04006817160182526,
+        "settled_linear_v": -0.00020086878424131863,
+        "settled_spice_v": -0.00019434077351299095,
+        "within_limit": true
+      },
+      {
+        "amplitude_a": 0.005,
+        "max_error_v": 0.00018479449501738218,
+        "max_excursion_v": 0.0010196900404719766,
+        "relative_error": 0.18122614488991937,
+        "settled_linear_v": -0.0010043439212065932,
+        "settled_spice_v": -0.0008715528577130094,
+        "within_limit": false
+      },
+      {
+        "amplitude_a": 0.02,
+        "max_error_v": 0.0017729062228497008,
+        "max_excursion_v": 0.00316920180948968,
+        "relative_error": 0.5594172695285639,
+        "settled_linear_v": -0.004017375684826373,
+        "settled_spice_v": -0.0027205021654159722,
+        "within_limit": false
+      }
+    ]
+  },
+  "label": "reproduction, not a blind run",
+  "llm": {
+    "llm_max_db_error": 1.0184221407289642,
+    "llm_max_deg_error": 9.87658300440768,
+    "rows": [
+      {
+        "hz": 10.0,
+        "llm_db_error": 0.9380844429031692,
+        "llm_deg_error": -3.239898063245196e-05,
+        "reference_abs_ohm": 0.10334376569272162,
+        "tool_db_error": -7.917425888346178e-06,
+        "tool_deg_error": -7.2295752650213116e-09
+      },
+      {
+        "hz": 31.62277660168376,
+        "llm_db_error": 0.9380844329685074,
+        "llm_deg_error": -0.00010194633159722847,
+        "reference_abs_ohm": 0.10334376586317416,
+        "tool_db_error": -7.917407325989855e-06,
+        "tool_deg_error": -3.10675646986879e-08
+      },
+      {
+        "hz": 99.99999999999969,
+        "llm_db_error": 0.9380843336126219,
+        "llm_deg_error": -0.0003239897412671013,
+        "reference_abs_ohm": 0.10334376756747204,
+        "tool_db_error": -7.917419934582972e-06,
+        "tool_deg_error": -9.492790432608706e-08
+      },
+      {
+        "hz": 316.2277660168366,
+        "llm_db_error": 0.9380833402985704,
+        "llm_deg_error": -0.0010194612617671326,
+        "reference_abs_ohm": 0.10334378461091877,
+        "tool_db_error": -7.91751456701651e-06,
+        "tool_deg_error": -3.000231146918138e-07
+      },
+      {
+        "hz": 999.9999999999944,
+        "llm_db_error": 0.9380734046152134,
+        "llm_deg_error": -0.0032398324534544253,
+        "reference_abs_ohm": 0.10334395504197108,
+        "tool_db_error": -7.917888542227887e-06,
+        "tool_deg_error": -9.487090215029436e-07
+      },
+      {
+        "hz": 3162.277660168356,
+        "llm_db_error": 0.9381249619127261,
+        "llm_deg_error": -0.010195895162433563,
+        "reference_abs_ohm": 0.10334565936085954,
+        "tool_db_error": -7.921658518321562e-06,
+        "tool_deg_error": -2.9999514035698373e-06
+      },
+      {
+        "hz": 9999.999999999915,
+        "llm_db_error": 0.9381874530408539,
+        "llm_deg_error": -0.032417727309177115,
+        "reference_abs_ohm": 0.10336270316706556,
+        "tool_db_error": -7.959830311325466e-06,
+        "tool_deg_error": -9.483095346950305e-06
+      },
+      {
+        "hz": 31622.77660168348,
+        "llm_db_error": 0.9388042902706564,
+        "llm_deg_error": -0.1019725866931332,
+        "reference_abs_ohm": 0.10353320327410485,
+        "tool_db_error": -8.342408126789447e-06,
+        "tool_deg_error": -2.9874426502669606e-05
+      },
+      {
+        "hz": 99999.99999999882,
+        "llm_db_error": 0.9470007996186955,
+        "llm_deg_error": -0.33134363423389007,
+        "reference_abs_ohm": 0.10524446197897198,
+        "tool_db_error": -1.2109462691478524e-05,
+        "tool_deg_error": -9.092286463794752e-05
+      },
+      {
+        "hz": 316227.7660168335,
+        "llm_db_error": 1.0184221407289642,
+        "llm_deg_error": -1.3336322298228436,
+        "reference_abs_ohm": 0.12302982026075794,
+        "tool_db_error": -4.490162592209224e-05,
+        "tool_deg_error": -0.00018721197352603068
+      },
+      {
+        "hz": 999999.9999999842,
+        "llm_db_error": 0.04252637979669315,
+        "llm_deg_error": -9.87658300440768,
+        "reference_abs_ohm": 0.2938056009700111,
+        "tool_db_error": -1.15023649513636e-05,
+        "tool_deg_error": 0.0011655121556845287
+      },
+      {
+        "hz": 3162277.660168325,
+        "llm_db_error": -0.1158930367847181,
+        "llm_deg_error": -0.13224333811443342,
+        "reference_abs_ohm": 0.07871787357938002,
+        "tool_db_error": 2.487613105588852e-05,
+        "tool_deg_error": -0.000126409964639775
+      },
+      {
+        "hz": 9999999.999999812,
+        "llm_db_error": -0.01315998490056908,
+        "llm_deg_error": 0.02171626084289321,
+        "reference_abs_ohm": 0.05294027578983847,
+        "tool_db_error": 2.6747834808100638e-06,
+        "tool_deg_error": -4.8839984118514623e-05
+      }
+    ],
+    "tool_max_db_error": 4.490162592209224e-05,
+    "tool_max_deg_error": 0.0011655121556845287
+  },
+  "variants": {
+    "A": {
+      "comparison": {
+        "high_frequency": {
+          "hz": 9999999.999999812,
+          "predicted_abs_ohm": 0.05197385247298582,
+          "reference_abs_ohm": 0.051973842153053854
+        },
+        "limits": {
+          "max_db": 0.1,
+          "max_deg": 1.0
+        },
+        "low_frequency": {
+          "hz": 10.0,
+          "predicted_real_ohm": -0.2008687838656726,
+          "reference_real_ohm": -0.2008688202806242
+        },
+        "max_db_error": 6.9559284766202e-05,
+        "max_db_error_hz": 489778.819368439,
+        "max_deg_error": 0.0005200662034861102,
+        "max_deg_error_hz": 741310.241300906,
+        "max_relative_error": 9.535374436951145e-06,
+        "max_relative_error_hz": 645654.2290346457,
+        "peak": {
+          "predicted_abs_ohm": 0.27453806890028915,
+          "predicted_hz": 575439.9373371484,
+          "reference_abs_ohm": 0.27453999206029966,
+          "reference_hz": 575439.9373371484
+        },
+        "within_limits": true
+      },
+      "op_agreement": {
+        "agrees": true,
+        "failures": [],
+        "max_current_delta_a": 0.0,
+        "max_voltage_delta_v": 0.0
+      }
+    },
+    "B": {
+      "comparison": {
+        "high_frequency": {
+          "hz": 9999999.999999812,
+          "predicted_abs_ohm": 0.10218092688274752,
+          "reference_abs_ohm": 0.10218087729381863
+        },
+        "limits": {
+          "max_db": 0.1,
+          "max_deg": 1.0
+        },
+        "low_frequency": {
+          "hz": 10.0,
+          "predicted_real_ohm": -0.2008687838581311,
+          "reference_real_ohm": -0.2008688202730529
+        },
+        "max_db_error": 7.291167713342685e-05,
+        "max_db_error_hz": 537031.7963702448,
+        "max_deg_error": 0.0005443856038713671,
+        "max_deg_error_hz": 870963.589956067,
+        "max_relative_error": 9.949532907447395e-06,
+        "max_relative_error_hz": 741310.241300906,
+        "peak": {
+          "predicted_abs_ohm": 0.276145329060008,
+          "predicted_hz": 676082.9753919714,
+          "reference_abs_ohm": 0.27614721232898676,
+          "reference_hz": 676082.9753919714
+        },
+        "within_limits": true
+      },
+      "op_agreement": {
+        "agrees": true,
+        "failures": [],
+        "max_current_delta_a": 1.7295193055488767e-15,
+        "max_voltage_delta_v": 2.9976021664879227e-14
+      }
+    },
+    "C": {
+      "comparison": {
+        "high_frequency": {
+          "hz": 9999999.999999812,
+          "predicted_abs_ohm": 0.05294029209257807,
+          "reference_abs_ohm": 0.05294027578983847
+        },
+        "limits": {
+          "max_db": 0.5,
+          "max_deg": 3.0
+        },
+        "low_frequency": {
+          "hz": 10.0,
+          "predicted_real_ohm": -0.1033436714856587,
+          "reference_real_ohm": -0.1033437656862836
+        },
+        "max_db_error": 0.0001187113575105489,
+        "max_db_error_hz": 724435.9600749789,
+        "max_deg_error": 0.0011655121556845287,
+        "max_deg_error_hz": 999999.9999999842,
+        "max_relative_error": 2.038506990838976e-05,
+        "max_relative_error_hz": 999999.9999999842,
+        "peak": {
+          "predicted_abs_ohm": 0.29380521189564446,
+          "predicted_hz": 999999.9999999842,
+          "reference_abs_ohm": 0.2938056009700111,
+          "reference_hz": 999999.9999999842
+        },
+        "within_limits": true
+      },
+      "op_agreement": {
+        "agrees": true,
+        "failures": [],
+        "max_current_delta_a": 0.0,
+        "max_voltage_delta_v": 0.0
+      }
+    }
+  }
+}

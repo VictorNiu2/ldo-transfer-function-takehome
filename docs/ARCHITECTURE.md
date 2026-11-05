@@ -298,6 +298,6 @@ Interface changes from section 3:
 - `check_device` adds a runtime series-resistance check against the OP voltage
   drop at every operating point.
 
-Not built yet: `experiment.py`, `scripts/llm_predict.py`, and the optional
-`compact.py` and `reference_pole_check`. `all` records the experiment as pending
-and exits with code 3.
+All build steps are complete. Not built: the optional `compact.py` and
+`reference_pole_check`. `experiment.py` lives outside the frozen construction
+identity and reuses `simulate.run`, so it changed no frozen prediction.

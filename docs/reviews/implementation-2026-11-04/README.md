@@ -61,7 +61,8 @@ removes the conflict between code hashing and later report fixes.
 
 ## Build verification
 
-- 124 tests pass, including hand-solved RC, common-source and singular-C cases.
+- 124 tests passed at this stage, including hand-solved RC, common-source and
+  singular-C cases. The final count is in the report.
 - `tools/mutation_check.py` injects 14 deliberate bugs into a scratch copy of the
   source. A first pass was invalid because the baseline had two failing tests,
   so it was discarded. From a clean baseline 12 of 14 were caught, and the two
