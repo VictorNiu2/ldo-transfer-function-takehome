@@ -159,8 +159,6 @@ def main() -> int:
     anchors = [float(f) for f in grid[::50]]
     summary = nominal_summary(arguments.out, grid)
     prompt = build_prompt(condition, summary, anchors)
-    if "0.03" in json.dumps(summary):
-        print("note: the digits 0.03 appear in nominal numeric data", file=sys.stderr)
     started = datetime.now(timezone.utc).isoformat()
     text, events, metadata, command = call(prompt)
 

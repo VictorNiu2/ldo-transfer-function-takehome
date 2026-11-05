@@ -1,8 +1,9 @@
 """Linear-integrator checks use analytic answers; no load-step SPICE run here."""
+
 import numpy as np
 import pytest
-
 from conftest import CONDITIONS
+
 from ldotf import config, experiment, model, simulate
 
 
@@ -13,7 +14,9 @@ def rc():
     stamper.conductance("a", "x", 1e-3)
     stamper.conductance("x", "0", 1e-3)
     r = 1 / (1e-3 + 5e-4)
-    return model.DescriptorModel(stamper.G, stamper.C, np.array([-1.0, 0]), np.array([1.0, 0]), stamper.nodes), r
+    return model.DescriptorModel(
+        stamper.G, stamper.C, np.array([-1.0, 0]), np.array([1.0, 0]), stamper.nodes
+    ), r
 
 
 @pytest.mark.parametrize("method", ["trapezoidal", "backward_euler"])
@@ -24,7 +27,7 @@ def test_integrators_match_a_singular_c_rc_ramp(method):
     t = np.clip(time - experiment.START_S, 0, experiment.RISE_S)
     ramp = r * 1e-3 / experiment.RISE_S * (t - tau * (1 - np.exp(-t / tau)))
     end = time > experiment.START_S + experiment.RISE_S
-    ramp[end] = (r * 1e-3 - (r * 1e-3 - ramp[end][0]) * np.exp(-(time[end] - time[end][0]) / tau))
+    ramp[end] = r * 1e-3 - (r * 1e-3 - ramp[end][0]) * np.exp(-(time[end] - time[end][0]) / tau)
     assert np.abs(output + ramp).max() < 1e-3 * r * 1e-3
 
 

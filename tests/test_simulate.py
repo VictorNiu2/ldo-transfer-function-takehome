@@ -1,10 +1,9 @@
 import json
-from pathlib import Path
 
 import pytest
-
 from conftest import CONDITIONS
-from ldotf import config, model, simulate
+
+from ldotf import config, simulate
 
 CONDITION = config.resolve(CONDITIONS)
 DEVICES = {"xpass": "m.xldo.xpass.msky130_fd_pr__pfet_01v8"}
@@ -27,26 +26,48 @@ def test_variant_values_reach_the_deck_without_changing_sources():
 
 
 def test_portable_hash_ignores_checkout_location():
-    moved = simulate.Deck(OP.name, OP.text.replace(OP.root, "/other"), OP.analyses, OP.outputs,
-                          OP.probes, "/other")
+    moved = simulate.Deck(
+        OP.name, OP.text.replace(OP.root, "/other"), OP.analyses, OP.outputs, OP.probes, "/other"
+    )
     assert moved.portable_hash == OP.portable_hash
 
 
-@pytest.mark.parametrize("inserted", [
-    "ac dec 10 1 1000", "AC DEC 10 1 1000", "tran 1n 1u", "shell true", "source x.cir",
-    "run", "linearize", "noise v(vout) iload dec 1 1 10", "pz vout 0 vout 0 cur pz",
-])
+@pytest.mark.parametrize(
+    "inserted",
+    [
+        "ac dec 10 1 1000",
+        "AC DEC 10 1 1000",
+        "tran 1n 1u",
+        "shell true",
+        "source x.cir",
+        "run",
+        "linearize",
+        "noise v(vout) iload dec 1 1 10",
+        "pz vout 0 vout 0 cur pz",
+    ],
+)
 def test_prediction_rejects_undotted_commands(inserted):
     text = OP.text.replace("write op.raw", f"{inserted}\nwrite op.raw")
     with pytest.raises(simulate.ProtocolError):
         simulate.audit_deck(text, "prediction", CONDITION)
 
 
-@pytest.mark.parametrize("card", [
-    ".ac dec 10 1 1000", ".AC DEC 10 1 1000", ".tran 1n 1u", ".noise v(vout) i 1", ".pz a b c d",
-    ".sens v(vout)", '.include "/tmp/other.spi"', '*#ac dec 10 1 100', ".func f(x) x",
-    "BX a 0 V=1", "EX a 0 b 0 1",
-])
+@pytest.mark.parametrize(
+    "card",
+    [
+        ".ac dec 10 1 1000",
+        ".AC DEC 10 1 1000",
+        ".tran 1n 1u",
+        ".noise v(vout) i 1",
+        ".pz a b c d",
+        ".sens v(vout)",
+        '.include "/tmp/other.spi"',
+        "*#ac dec 10 1 100",
+        ".func f(x) x",
+        "BX a 0 V=1",
+        "EX a 0 b 0 1",
+    ],
+)
 def test_prediction_rejects_cards(card):
     text = OP.text.replace(".control", f"{card}\n.control")
     with pytest.raises(simulate.ProtocolError):
@@ -59,12 +80,17 @@ def test_ac_deck_cannot_run_in_a_prediction_role(tmp_path):
     assert not (tmp_path / "r").exists()
 
 
-@pytest.mark.parametrize("role,variant", [
-    ("nominal_validation", "C"), ("model_construction", "A"), ("validation", None), ("prediction", None)])
+@pytest.mark.parametrize(
+    "role,variant",
+    [("nominal_validation", "C"), ("model_construction", "A"), ("validation", None), ("prediction", None)],
+)
 def test_roles_are_bound_to_nominal_or_variant_conditions(tmp_path, role, variant):
     condition = config.resolve(CONDITIONS, variant)
-    deck = simulate.ac_deck(condition, ["vout"], DEVICES, ["gm"]) if "validation" in role else \
-        simulate.op_deck(condition, ["vout"], DEVICES, ["gm"])
+    deck = (
+        simulate.ac_deck(condition, ["vout"], DEVICES, ["gm"])
+        if "validation" in role
+        else simulate.op_deck(condition, ["vout"], DEVICES, ["gm"])
+    )
     with pytest.raises(simulate.ProtocolError, match="does not apply"):
         simulate.run(deck, role, tmp_path / "r", condition, simulate.Ledger(tmp_path / "l"))
     assert not (tmp_path / "r").exists()
@@ -114,14 +140,22 @@ def test_output_directory_is_never_reused(tmp_path):
         simulate.run(OP, "model_construction", tmp_path / "r", CONDITION, simulate.Ledger(tmp_path / "l"))
 
 
-@pytest.mark.parametrize("text", [
-    "Error: no such parameter gm", "Fatal: out of memory", "simulation(s) aborted",
-    "Warning from checkvalid: vector v(x) is not available or has zero length",
-    "doAnalyses: Too many iterations", "no such vector v(x)",
-])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Error: no such parameter gm",
+        "Fatal: out of memory",
+        "simulation(s) aborted",
+        "Warning from checkvalid: vector v(x) is not available or has zero length",
+        "doAnalyses: Too many iterations",
+        "no such vector v(x)",
+    ],
+)
 def test_every_failure_text_is_detected_on_its_own(text):
     assert simulate._FAILURE.search(text)
 
 
 def test_normal_output_is_not_a_failure():
-    assert not simulate._FAILURE.search("Note: No compatibility mode selected!\nDoing analysis at TEMP = 27\n")
+    assert not simulate._FAILURE.search(
+        "Note: No compatibility mode selected!\nDoing analysis at TEMP = 27\n"
+    )

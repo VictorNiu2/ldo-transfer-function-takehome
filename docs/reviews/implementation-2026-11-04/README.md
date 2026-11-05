@@ -77,3 +77,34 @@ removes the conflict between code hashing and later report fixes.
 | Sampled peak | 676.08 kHz, 0.32143 ohm in both |
 | Reduction delivered | 2 poles, 0.00010 dB and 0.00062 deg against full MNA |
 | Output-branch identity | 6.4e-10 |
+
+## Final code review
+
+Reviewed all source, tests, tools and docs after the blind run, with a linter and a
+read-through. No behavior bug was found in the numerical or protocol path.
+
+**Fixed, outside the frozen files:**
+
+- The LLM comparison had been produced by a one-off snippet. `ldotf compare-llm` now
+  does it, and adds the missing plot.
+- There was no command to check a finished run. `ldotf verify` now rechecks the
+  ledger, event order, and every frozen file and code hash without simulating.
+- `analyze` and `predict` now print the transfer function, as Task 1 requires.
+- `mutation_check.py` now requires a passing baseline first, which would have
+  prevented the invalid first pass recorded above. It also gained a mutant for the
+  new order check.
+- Removed unused imports, an import inside a loop, and a no-op check in the LLM
+  script. Tests and tools were reformatted.
+
+**Left alone, because these files are hashed into the frozen predictions:**
+
+| File | Issue | Effect |
+|---|---|---|
+| `simulate.py` | `field` is imported but unused | None |
+| `simulate.py` | `Deck.root` assumes the config sits at least two folders deep | A config directly under the filesystem root raises an unhandled error |
+| `simulate.py` | `_fixture_lines` is private but used by `experiment.py` | Style only |
+| `model.py` | `kind in "ri" or kind in "vc"` could be simpler | Style only |
+| `analysis.py` | `reduce` has a call in its default argument | None: the object is immutable |
+| `simulate.py`, `model.py`, `config.py` | `audit_deck`, `parse_circuit` and `resolve` are long | Readability only |
+
+Fix these only in a new, labeled run.

@@ -2,13 +2,15 @@ import dataclasses
 
 import numpy as np
 import pytest
-
 from conftest import CONDITIONS
+
 from ldotf import config, model, simulate
 
 CONDITION = config.resolve(CONDITIONS)
 MODELS = (CONDITION.pdk_dir / "models_fet.spice").read_text()
-CIRCUIT = model.parse_circuit(CONDITION.circuit_path.read_text(), CONDITION.fixture_path.read_text(), MODELS)
+CIRCUIT = model.parse_circuit(
+    CONDITION.circuit_path.read_text(), CONDITION.fixture_path.read_text(), MODELS
+)
 ZERO = {k: 0.0 for k in model.OP_PARAMETERS}
 
 
@@ -54,8 +56,19 @@ def test_stamps_conserve_current_for_a_common_mode_shift():
     matrix = np.arange(16.0).reshape(4, 4)
     matrix -= matrix.mean(axis=1, keepdims=True)
     matrix -= matrix.mean(axis=0, keepdims=True)
-    values = {**ZERO, "gm": 2.0, "gds": 3.0, "gmbs": 5.0, "gbd": 1.0, "gbs": 1.0, "cgso": 1.0,
-              "cgdo": 1.0, "cgbo": 1.0, "capbd": 1.0, "capbs": 1.0}
+    values = {
+        **ZERO,
+        "gm": 2.0,
+        "gds": 3.0,
+        "gmbs": 5.0,
+        "gbd": 1.0,
+        "gbs": 1.0,
+        "cgso": 1.0,
+        "cgdo": 1.0,
+        "cgbo": 1.0,
+        "capbd": 1.0,
+        "capbs": 1.0,
+    }
     for i, a in enumerate(model.CHARGE_TERMINALS):
         for j, b in enumerate(model.CHARGE_TERMINALS):
             values[f"c{a}{b}"] = matrix[i, j]
@@ -91,12 +104,23 @@ def test_parser_derives_devices_and_nets():
     assert CIRCUIT.net("gate") == CIRCUIT.net("gate_drive") != model.GROUND
 
 
-@pytest.mark.parametrize("old,new,message", [
-    ("sky130_fd_pr__nfet_01v8 l=1.0 w=64 nf=8\nXINN", "sky130_fd_pr__nfet_g5v0d10v5 l=1.0 w=64 nf=8\nXINN", "unsupported device cell"),
-    (" l=0.5 w=64 nf=8", " l=0.5 w=64 nf=8 sa=1", "unsupported device parameter"),
-    ("XBIAS ibias ibias vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=64 nf=8", "RX ibias vss 1k", "unsupported subcircuit"),
-    (" l=0.5 w=64 nf=8", "\n+ l=0.5 w=64 nf=8", "continuation"),
-])
+@pytest.mark.parametrize(
+    "old,new,message",
+    [
+        (
+            "sky130_fd_pr__nfet_01v8 l=1.0 w=64 nf=8\nXINN",
+            "sky130_fd_pr__nfet_g5v0d10v5 l=1.0 w=64 nf=8\nXINN",
+            "unsupported device cell",
+        ),
+        (" l=0.5 w=64 nf=8", " l=0.5 w=64 nf=8 sa=1", "unsupported device parameter"),
+        (
+            "XBIAS ibias ibias vss vss sky130_fd_pr__nfet_01v8 l=0.5 w=64 nf=8",
+            "RX ibias vss 1k",
+            "unsupported subcircuit",
+        ),
+        (" l=0.5 w=64 nf=8", "\n+ l=0.5 w=64 nf=8", "continuation"),
+    ],
+)
 def test_unsupported_circuit_is_rejected(old, new, message):
     text = CONDITION.circuit_path.read_text()
     assert old in text
@@ -160,7 +184,9 @@ def test_broken_charge_conservation_is_rejected(nominal_op):
 @pytest.mark.ngspice
 def test_wrong_series_resistance_is_rejected(nominal_op):
     d = device("xpass")
-    wrong = dataclasses.replace(d, wrapper=dataclasses.replace(d.wrapper, rsh_offset=d.wrapper.rsh_offset * 1.2))
+    wrong = dataclasses.replace(
+        d, wrapper=dataclasses.replace(d.wrapper, rsh_offset=d.wrapper.rsh_offset * 1.2)
+    )
     with pytest.raises(model.ModelError, match="series drop"):
         model.check_device(wrong, nominal_op.devices["xpass"], nominal_op.voltages)
 
@@ -170,19 +196,26 @@ def test_nmos_given_the_pmos_formula_is_rejected(nominal_op):
     d = device("xinp")
     pmos = device("xpass").wrapper
     with pytest.raises(model.ModelError, match="series drop"):
-        model.check_device(dataclasses.replace(d, wrapper=pmos), nominal_op.devices["xinp"], nominal_op.voltages)
+        model.check_device(
+            dataclasses.replace(d, wrapper=pmos), nominal_op.devices["xinp"], nominal_op.voltages
+        )
 
 
 @pytest.mark.ngspice
 @pytest.mark.parametrize("key,value", [("rgatemod", 1), ("acnqsmod", 1), ("m", 2), ("nf", 4)])
 def test_unsupported_options_are_rejected(nominal_op, key, value):
     with pytest.raises(model.ModelError, match=key):
-        model.check_device(device("xpass"), altered(nominal_op, "xpass", **{key: value}), nominal_op.voltages)
+        model.check_device(
+            device("xpass"), altered(nominal_op, "xpass", **{key: value}), nominal_op.voltages
+        )
 
 
 @pytest.mark.ngspice
 def test_current_imbalance_is_rejected(nominal_op):
-    devices = {**nominal_op.devices, "xpass": altered(nominal_op, "xpass", id=nominal_op.devices["xpass"]["id"] + 1e-6)}
+    devices = {
+        **nominal_op.devices,
+        "xpass": altered(nominal_op, "xpass", id=nominal_op.devices["xpass"]["id"] + 1e-6),
+    }
     op = simulate.OperatingPoint(nominal_op.voltages, devices, nominal_op.device_models, "x")
     with pytest.raises(model.ModelError, match="current balance"):
         model.build(CONDITION, CIRCUIT, op)

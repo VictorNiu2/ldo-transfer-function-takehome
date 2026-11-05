@@ -33,7 +33,9 @@ def test_mismatched_grids_are_rejected():
 
 def test_nonfinite_values_are_rejected():
     with pytest.raises(compare.ComparisonError):
-        compare.compare(Response(F, np.array([np.nan, 1, 1], complex)), Response(F, np.ones(3, complex)), LIMITS)
+        compare.compare(
+            Response(F, np.array([np.nan, 1, 1], complex)), Response(F, np.ones(3, complex)), LIMITS
+        )
 
 
 def op(voltage=1.0, current=1e-3):

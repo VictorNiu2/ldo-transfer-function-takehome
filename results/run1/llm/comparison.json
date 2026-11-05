@@ -1,6 +1,10 @@
 {
   "llm_max_db_error": 1.0184221407289642,
   "llm_max_deg_error": 9.87658300440768,
+  "llm_peak": {
+    "hz": 935000.0,
+    "magnitude_ohm": 0.3
+  },
   "rows": [
     {
       "hz": 10.0,

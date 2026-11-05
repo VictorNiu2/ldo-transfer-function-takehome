@@ -119,19 +119,54 @@ def check_llm_bundle(path: Path, config_path: Path) -> dict[str, Any]:
     return bundle
 
 
-def compare_llm(bundle: dict[str, Any], case: Path, destination: Path) -> dict[str, Any]:
+def compare_llm(config_path: Path, archive: Path, out: Path) -> dict[str, Any]:
+    """Compare an archived LLM response with the tool and its reference."""
+    bundle = check_llm_bundle(archive, config_path)
+    case = out / bundle["variant"]
+    if not (case / "reference" / "response.npz").exists():
+        raise ProtocolError(f"validate {bundle['variant']} before comparing the LLM response")
     prediction = workflows.load_response(case / "prediction" / "transfer" / "response.npz")
     reference = workflows.load_response(case / "reference" / "response.npz")
     anchors = np.array([row["hz"] for row in bundle["anchors"]])
     values = np.array([complex(row["real_ohm"], row["imag_ohm"]) for row in bundle["anchors"]])
     result = compare.anchor_comparison(anchors, values, prediction, reference)
-    workflows.write_json(destination / "comparison.json", result)
+    result["llm_peak"] = bundle.get("peak")
+    workflows.write_json(out / "llm" / "comparison.json", result)
+    plots.llm_figure(out / "llm" / "comparison.png", reference.frequency_hz, prediction.values,
+                     reference.values, anchors, values)
     return result
+
+
+def verify_run(config_path: Path, out: Path) -> dict[str, Any]:
+    """Recheck a finished run: materials, ledger order and every frozen prediction."""
+    condition = config.resolve(config_path)
+    mismatches = config.verify_supplied_materials(condition.config_path)
+    if mismatches:
+        raise ProtocolError(f"supplied files changed: {mismatches}")
+    ledger = simulate.Ledger(out / "ledger.jsonl")
+    ledger.verify()
+    events = ledger.events()
+    if not events:
+        raise ProtocolError(f"no ledger found in {out}")
+    variants = {}
+    for variant in [v["id"] for v in workflows.read_json(config_path)["variants"]]:
+        resolved = config.resolve(config_path, variant)
+        manifest = workflows.verify_manifest(out / variant / "prediction", resolved)
+        order = [e["sequence"] for e in events if e["payload"].get("variant") == variant
+                 and e["event"] in {"prediction_frozen", "validation_started"}]
+        frozen = [e for e in events if e["event"] == "prediction_frozen"
+                  and e["payload"]["variant"] == variant]
+        if len(frozen) != 1 or frozen[0]["payload"]["manifest_hash"] != manifest["manifest_hash"]:
+            raise ProtocolError(f"{variant}: the ledger does not match the frozen manifest")
+        if order != sorted(order) or order[0] != frozen[0]["sequence"]:
+            raise ProtocolError(f"{variant}: validation is not recorded after the freeze")
+        variants[variant] = manifest["manifest_hash"]
+    return {"ledger_entries": len(events), "variants": variants}
 
 
 def reproduce(config_path: Path, llm_archive: Path, out: Path) -> dict[str, Any]:
     """Rerun everything in a fresh directory. A rerun is not a new blind experiment."""
-    bundle = check_llm_bundle(llm_archive, config_path)
+    check_llm_bundle(llm_archive, config_path)
     if out.exists() and any(out.iterdir()):
         raise ProtocolError(f"{out} must be new or empty")
     analyze(config_path, out)
@@ -140,8 +175,7 @@ def reproduce(config_path: Path, llm_archive: Path, out: Path) -> dict[str, Any]
         workflows.predict(config_path, variant, out)
     shutil.copytree(llm_archive, out / "llm")
     results = {variant: validate(config_path, variant, out) for variant in variants}
-    llm_case = bundle["variant"]
-    llm = compare_llm(bundle, out / llm_case, out / "llm")
+    llm = compare_llm(config_path, out / "llm", out)
     summary = {"label": "reproduction, not a blind run", "variants": results, "llm": llm,
                "experiment": experiment.run(config_path, out)}
     workflows.write_json(out / "summary.json", summary)

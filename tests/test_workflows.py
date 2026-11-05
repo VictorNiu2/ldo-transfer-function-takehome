@@ -1,4 +1,5 @@
 """Blind-protocol gates, exercised only on synthetic nominal-valued variants."""
+
 import json
 import shutil
 
@@ -30,8 +31,14 @@ def test_nominal_within_limits_and_op_agrees(nominal_run):
 
 def test_nominal_artifacts_exist(nominal_run):
     out, _ = nominal_run
-    for name in ("environment.json", "nominal/model/model.npz", "nominal/transfer/transfer_function.json",
-                 "nominal/transfer/response.csv", "nominal/reference/ac.raw", "nominal/comparison/response.png"):
+    for name in (
+        "environment.json",
+        "nominal/model/model.npz",
+        "nominal/transfer/transfer_function.json",
+        "nominal/transfer/response.csv",
+        "nominal/reference/ac.raw",
+        "nominal/comparison/response.png",
+    ):
         assert (out / name).exists(), name
     assert roles(out) == ["model_construction", "nominal_validation"]
 
@@ -78,8 +85,15 @@ def test_validate_requires_a_prediction(run, synthetic_config):
     assert len(roles(run)) == before
 
 
-@pytest.mark.parametrize("target", ["transfer/response.npz", "model/model.npz", "op/operating_point.json",
-                                    "transfer/transfer_function.json"])
+@pytest.mark.parametrize(
+    "target",
+    [
+        "transfer/response.npz",
+        "model/model.npz",
+        "op/operating_point.json",
+        "transfer/transfer_function.json",
+    ],
+)
 def test_altered_frozen_file_blocks_validation(run, synthetic_config, target):
     workflows.predict(synthetic_config, "T1", run)
     path = run / "T1" / "prediction" / target
@@ -202,8 +216,17 @@ def test_op_reuse_allowlist(synthetic_config):
 
 
 def test_all_fails_before_simulating_without_llm_archive(tmp_path, synthetic_config):
-    code = cli.main(["all", "--conditions", str(synthetic_config), "--out", str(tmp_path / "x"),
-                     "--llm-archive", str(tmp_path / "none")])
+    code = cli.main(
+        [
+            "all",
+            "--conditions",
+            str(synthetic_config),
+            "--out",
+            str(tmp_path / "x"),
+            "--llm-archive",
+            str(tmp_path / "none"),
+        ]
+    )
     assert code == 2 and not (tmp_path / "x").exists()
 
 
@@ -226,18 +249,20 @@ def llm_bundle(path, variant, hz, real):
     return path
 
 
-@pytest.mark.parametrize("change", [
-    lambda b: b.update(variant="unknown"),
-    lambda b: b.pop("variant"),
-    lambda b: b.pop("anchors"),
-    lambda b: b.update(anchors=[]),
-    lambda b: b["anchors"][0].update(hz=0),
-    lambda b: b["anchors"][0].update(hz=11.1),
-    lambda b: b["anchors"][0].update(real_ohm=float("nan")),
-    lambda b: b["anchors"][0].update(real_ohm=0, imag_ohm=0),
-])
-def test_invalid_llm_archive_is_rejected_before_simulation(
-        tmp_path, synthetic_config, monkeypatch, change):
+@pytest.mark.parametrize(
+    "change",
+    [
+        lambda b: b.update(variant="unknown"),
+        lambda b: b.pop("variant"),
+        lambda b: b.pop("anchors"),
+        lambda b: b.update(anchors=[]),
+        lambda b: b["anchors"][0].update(hz=0),
+        lambda b: b["anchors"][0].update(hz=11.1),
+        lambda b: b["anchors"][0].update(real_ohm=float("nan")),
+        lambda b: b["anchors"][0].update(real_ohm=0, imag_ohm=0),
+    ],
+)
+def test_invalid_llm_archive_is_rejected_before_simulation(tmp_path, synthetic_config, monkeypatch, change):
     bundle = llm_bundle(tmp_path / "llm", "T2", [10.0], [-0.2])
     path = bundle / "parsed.json"
     data = json.loads(path.read_text())
@@ -260,8 +285,55 @@ def test_all_freezes_every_variant_before_any_variant_ac(tmp_path, synthetic_con
     last_freeze = max(e["sequence"] for e in entries if e["event"] == "prediction_frozen")
     first_ac = min(e["sequence"] for e in entries if e["event"] == "validation_started")
     assert last_freeze < first_ac
-    assert (out / "llm" / "comparison.json").exists()
+    assert (out / "llm" / "comparison.json").exists() and (out / "llm" / "comparison.png").exists()
     assert summary["llm"]["tool_max_db_error"] < 1e-3
+    assert set(validation.verify_run(synthetic_config, out)["variants"]) == {"T1", "T2"}
+    for variant in ("T1", "T2"):
+        assert (out / variant / "comparison" / "metrics.json").exists()
+    entries_before = Ledger(out / "ledger.jsonl").events()
+    response = out / "T1" / "prediction" / "transfer" / "response.npz"
+    original = response.read_bytes()
+    response.write_bytes(original + b" ")
+    with pytest.raises(ProtocolError, match="altered"):
+        validation.verify_run(synthetic_config, out)
+    response.write_bytes(original)
+    assert Ledger(out / "ledger.jsonl").events() == entries_before
+    ledger_text = (out / "ledger.jsonl").read_text().splitlines()
+    swapped = [json.loads(line) for line in ledger_text]
+    started = next(i for i, e in enumerate(swapped) if e["event"] == "validation_started")
+    frozen = next(i for i, e in enumerate(swapped) if e["event"] == "prediction_frozen")
+    for entry, position in (
+        (swapped[frozen], swapped[started]["sequence"]),
+        (swapped[started], swapped[frozen]["sequence"]),
+    ):
+        entry["sequence"] = position
+    relinked = sorted(swapped, key=lambda e: e["sequence"])
+    previous = None
+    for entry in relinked:
+        entry["previous"] = previous
+        body = {k: v for k, v in entry.items() if k != "hash"}
+        entry["hash"] = config.sha256_json(body)
+        previous = entry["hash"]
+    (out / "ledger.jsonl").write_text("\n".join(json.dumps(e, sort_keys=True) for e in relinked) + "\n")
+    with pytest.raises(ProtocolError, match="after the freeze"):
+        validation.verify_run(synthetic_config, out)
+
+
+def test_llm_comparison_requires_a_reference(run, tmp_path, synthetic_config):
+    workflows.predict(synthetic_config, "T2", run)
+    llm_bundle(run / "llm", "T2", [10.0], [-0.2])
+    with pytest.raises(ProtocolError, match="before comparing"):
+        validation.compare_llm(synthetic_config, run / "llm", run)
+
+
+def test_verify_requires_a_ledger(tmp_path, synthetic_config):
+    assert cli.main(["verify", "--conditions", str(synthetic_config), "--out", str(tmp_path / "none")]) == 2
+
+
+def test_cli_analyze_reports_the_transfer_function(tmp_path, synthetic_config, capsys):
+    assert cli.main(["analyze", "--conditions", str(synthetic_config), "--out", str(tmp_path / "x")]) == 0
+    text = capsys.readouterr().out
+    assert "H(0) = -0.20086" in text and "poles (Hz)" in text
 
 
 def test_cli_analyze_rejects_reuse(tmp_path, nominal_run, synthetic_config, capsys):

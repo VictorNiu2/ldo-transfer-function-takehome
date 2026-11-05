@@ -15,6 +15,7 @@ MUTED = "#52514e"
 GRID = "#e6e5e0"
 SERIES = ("#2a78d6", "#eb6834")
 STEP_SERIES = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100")
+LLM_SERIES = "#6250d6"
 
 
 def anchored_phase_deg(values: np.ndarray) -> np.ndarray:
@@ -57,6 +58,32 @@ def response_figure(path: Path, title: str, frequency: np.ndarray, model: np.nda
         axes[3].plot(frequency, np.degrees(np.angle(ratio)), color=TEXT, linewidth=1.5)
         axes[0].legend(frameon=False, labelcolor=MUTED, loc="upper left")
     axes[0].set_title(title, color=TEXT, loc="left", fontsize=12)
+    axes[-1].set_xlabel("Frequency (Hz)", color=MUTED)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=150)
+    plt.close(figure)
+
+
+def llm_figure(path: Path, frequency: np.ndarray, tool: np.ndarray, reference: np.ndarray,
+               anchors_hz: np.ndarray, llm: np.ndarray) -> None:
+    """SPICE and tool curves, with the LLM's stated values as markers only."""
+    figure, axes = plt.subplots(2, 1, sharex=True, figsize=(8, 6), facecolor=SURFACE,
+                                layout="constrained")
+    _style(axes[0], "|H| (ohm)")
+    axes[0].set_yscale("log")
+    _style(axes[1], "Phase (deg)")
+    axes[0].plot(frequency, np.abs(tool), color=SERIES[0], linewidth=2, label="ldotf")
+    axes[0].plot(frequency, np.abs(reference), color=SERIES[1], linewidth=2,
+                 linestyle=(0, (4, 3)), label="ngspice AC")
+    axes[1].plot(frequency, anchored_phase_deg(tool), color=SERIES[0], linewidth=2)
+    axes[1].plot(frequency, anchored_phase_deg(reference), color=SERIES[1], linewidth=2,
+                 linestyle=(0, (4, 3)))
+    axes[0].scatter(anchors_hz, np.abs(llm), color=LLM_SERIES, marker="D", s=36, zorder=3,
+                    label="Blind LLM")
+    axes[1].scatter(anchors_hz, anchored_phase_deg(llm), color=LLM_SERIES, marker="D", s=36,
+                    zorder=3)
+    axes[0].legend(frameon=False, labelcolor=MUTED, loc="upper left")
+    axes[0].set_title("Case C: blind LLM, tool and ngspice AC", color=TEXT, loc="left", fontsize=12)
     axes[-1].set_xlabel("Frequency (Hz)", color=MUTED)
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=150)

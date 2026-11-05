@@ -25,8 +25,17 @@ def test_singular_c_modes_match_direct_response():
     assert np.linalg.matrix_rank(descriptor.C) < 3
     found = analysis.modes(descriptor)
     assert found.infinite_count == 1 and len(found.poles) == 2
-    expected = np.sort(np.linalg.eigvals(
-        -np.linalg.solve(descriptor.C[:2, :2], (descriptor.G[:2, :2] - np.outer(descriptor.G[:2, 2], descriptor.G[2, :2]) / descriptor.G[2, 2]))))
+    expected = np.sort(
+        np.linalg.eigvals(
+            -np.linalg.solve(
+                descriptor.C[:2, :2],
+                (
+                    descriptor.G[:2, :2]
+                    - np.outer(descriptor.G[:2, 2], descriptor.G[2, :2]) / descriptor.G[2, 2]
+                ),
+            )
+        )
+    )
     assert np.sort(found.poles.real) == pytest.approx(expected, rel=1e-9)
     ddc = analysis.dc_value(descriptor) + (found.residues / found.poles).sum().real
     rebuilt = analysis.pole_residue_values(found.poles, found.residues, ddc, GRID)

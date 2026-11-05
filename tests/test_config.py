@@ -2,8 +2,8 @@ import json
 import shutil
 
 import pytest
-
 from conftest import CONDITIONS
+
 from ldotf import config
 
 
@@ -13,8 +13,9 @@ def test_nominal_values():
     assert condition.parameters["LOAD_A"] == 0.01 and condition.overrides == {}
 
 
-@pytest.mark.parametrize("variant,key,value", [
-    ("A", "COUT_F", 1.2e-6), ("B", "ESR_OHM", 0.1), ("C", "LOAD_A", 0.03)])
+@pytest.mark.parametrize(
+    "variant,key,value", [("A", "COUT_F", 1.2e-6), ("B", "ESR_OHM", 0.1), ("C", "LOAD_A", 0.03)]
+)
 def test_variants_override_only_their_key(variant, key, value):
     nominal, condition = config.resolve(CONDITIONS), config.resolve(CONDITIONS, variant)
     assert condition.overrides == {key: value}
@@ -31,13 +32,16 @@ def test_identity_ignores_location(tmp_path):
     assert config.resolve(moved).identity == config.resolve(CONDITIONS).identity
 
 
-@pytest.mark.parametrize("edit,message", [
-    (lambda d: d.update(schema_version=2), "schema_version"),
-    (lambda d: d["nominal"]["parameters"].update(LOAD_A=0), "positive"),
-    (lambda d: d["nominal"]["parameters"].pop("BIAS_A"), "missing"),
-    (lambda d: d["nominal"]["parameters"].update(LOAD_A="10m"), "number"),
-    (lambda d: d["analysis"].update(transfer="other"), "supported"),
-])
+@pytest.mark.parametrize(
+    "edit,message",
+    [
+        (lambda d: d.update(schema_version=2), "schema_version"),
+        (lambda d: d["nominal"]["parameters"].update(LOAD_A=0), "positive"),
+        (lambda d: d["nominal"]["parameters"].pop("BIAS_A"), "missing"),
+        (lambda d: d["nominal"]["parameters"].update(LOAD_A="10m"), "number"),
+        (lambda d: d["analysis"].update(transfer="other"), "supported"),
+    ],
+)
 def test_bad_configuration_is_rejected(tmp_path, edit, message):
     data = json.loads(CONDITIONS.read_text())
     data["circuit"] = str(CONDITIONS.parent / "circuit.spi")

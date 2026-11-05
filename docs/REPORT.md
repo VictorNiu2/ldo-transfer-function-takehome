@@ -105,7 +105,8 @@ Each AC deck repeats the OP. Model and reference bias agreed to within 3e-14 V a
 I used a fresh `claude-opus-5-5` call through Claude Code, with no tools, MCP
 servers or saved settings, after the tool's freeze and before any case C reference.
 It received the circuit, fixture and nominal AC and bias data, with no 30 mA data.
-The [prompt, raw response and metadata](../results/run1/llm/) are archived.
+The [prompt, raw response and metadata](../results/run1/llm/) are archived, and the
+[plot](../results/run1/llm/comparison.png) shows all three together.
 
 | At 13 anchors, case C | Max magnitude error | Max phase error |
 |---|---:|---:|
@@ -167,11 +168,11 @@ the tool now rejects. The accuracy shown here would need new validation.
 
 ## 8. How the tool was validated
 
-- 142 tests, including hand-solved RC, common-source and singular-C cases, parser
+- 145 tests, including hand-solved RC, common-source and singular-C cases, parser
   and option rejection, wrong-role decks, and altered frozen files.
-- Mutation check: 14 deliberately injected bugs, all caught from a clean baseline on
-  the final code. An earlier run caught 12, and its two survivors exposed test gaps
-  that are now closed. This covers those 14 bugs only.
+- Mutation check: 15 deliberately injected bugs, all caught from a passing baseline
+  on the final code. An earlier run caught 12 of 14, and its two survivors exposed
+  test gaps that are now closed. This covers those 15 bugs only.
 - Runtime checks at each operating point: charge conservation, current balance,
   forward mode, and series resistance against measured voltage drop.
 - Clean-clone reproduction: new virtual environment, all tests, then `ldotf all`.
@@ -198,6 +199,11 @@ the tool now rejects. The accuracy shown here would need new validation.
 
 ## 10. Unfinished work
 
+- Six minor issues remain in the frozen source files, because editing them would
+  invalidate the blind record. They are listed in the
+  [implementation review](reviews/implementation-2026-11-04/README.md). One is a small
+  robustness gap: a config file placed directly under the filesystem root would
+  raise an unhandled error.
 - No symbolic expression is delivered. A compact 8-node form was explored in
   `docs/spikes/`, but it did not meet the 0.01 dB reduction limit.
 - The optional reference pole check and isolated-device Y-parameter fixtures were

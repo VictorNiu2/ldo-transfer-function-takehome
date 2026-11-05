@@ -301,3 +301,16 @@ Interface changes from section 3:
 All build steps are complete. Not built: the optional `compact.py` and
 `reference_pole_check`. `experiment.py` lives outside the frozen construction
 identity and reuses `simulate.run`, so it changed no frozen prediction.
+
+Added after the design:
+
+- `ldotf compare-llm` runs `validation.compare_llm(config, archive, out)`, which needs
+  the case's reference and writes `comparison.json` and `comparison.png`.
+- `ldotf verify` runs `validation.verify_run(config, out)`. It rechecks materials,
+  the ledger, every frozen file and code hash, and freeze-before-validation order
+  without simulating.
+- `ldotf experiment` runs after every variant is validated.
+
+The six files in the construction identity are locked. Editing them, even
+cosmetically, makes `results/run1` fail verification. Later changes belong in
+`compare`, `validation`, `experiment`, `plots` or `cli`, or need a new labeled run.

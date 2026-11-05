@@ -2,11 +2,37 @@
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 from pathlib import Path
 from typing import Any
 
 from . import analysis, config, experiment, model, simulate, validation, workflows
+
+_COMMANDS = {
+    "analyze": "Build the nominal model and compare it with nominal AC",
+    "predict": "Predict and freeze one variant; never runs AC",
+    "validate": "Run one variant's AC reference after its freeze",
+    "compare-llm": "Compare an archived LLM response with the tool and ngspice",
+    "experiment": "Run the load-step applicability experiment",
+    "verify": "Recheck a finished run's ledger, order and frozen files",
+    "all": "Reproduce everything in a fresh directory",
+}
+_CHECKED_ERRORS = (config.ConfigError, model.ModelError, analysis.AnalysisError,
+                   simulate.ProtocolError, simulate.SimulationError, ValueError, OSError)
+
+
+def _print_transfer(directory: Path) -> None:
+    transfer = workflows.read_json(directory / "transfer_function.json")
+    reduction = transfer["reduction"]
+    print(f"  H(s) = c^T solve(G + s*C, b); H(0) = {transfer['dc_value_ohm']:.6f} ohm")
+    if reduction["delivered"]:
+        print(f"  reduced: Ddc = {reduction['ddc']:.6f} ohm, poles (Hz):")
+        for real, imag in reduction["poles"]:
+            print(f"    {real / math.tau:.5g} {imag / math.tau:+.5g}j")
+    else:
+        print(f"  no reduced form delivered: {reduction['reason']}")
+    print(f"  full model and response: {directory.parent}")
 
 
 def _print_comparison(label: str, summary: dict[str, Any]) -> None:
@@ -14,6 +40,11 @@ def _print_comparison(label: str, summary: dict[str, Any]) -> None:
     print(f"{label}: max {c['max_db_error']:.5f} dB at {c['max_db_error_hz']:.4g} Hz, "
           f"{c['max_deg_error']:.5f} deg at {c['max_deg_error_hz']:.4g} Hz, "
           f"within limits: {c['within_limits']}")
+
+
+def _print_llm(result: dict[str, Any]) -> None:
+    print(f"LLM: max {result['llm_max_db_error']:.3f} dB, {result['llm_max_deg_error']:.3f} deg")
+    print(f"tool: max {result['tool_max_db_error']:.5f} dB, {result['tool_max_deg_error']:.5f} deg")
 
 
 def _print_experiment(summary: dict[str, Any]) -> None:
@@ -26,11 +57,7 @@ def _print_experiment(summary: dict[str, Any]) -> None:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ldotf", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name, text in (("analyze", "Build the nominal model and compare it with nominal AC"),
-                       ("predict", "Predict and freeze one variant; never runs AC"),
-                       ("validate", "Run one variant's AC reference after its freeze"),
-                       ("experiment", "Run the load-step applicability experiment"),
-                       ("all", "Reproduce everything in a fresh directory")):
+    for name, text in _COMMANDS.items():
         command = commands.add_parser(name, help=text)
         command.add_argument("--conditions", type=Path, required=True)
         command.add_argument("--out", type=Path, required=True)
@@ -43,27 +70,40 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _run(arguments: argparse.Namespace) -> None:
+    conditions, out = arguments.conditions, arguments.out
+    if arguments.command == "analyze":
+        summary = validation.analyze(conditions, out, arguments.circuit)
+        _print_comparison("nominal", summary)
+        _print_transfer(out / "nominal" / "transfer")
+    elif arguments.command == "predict":
+        manifest = workflows.predict(conditions, arguments.variant, out)
+        print(f"{arguments.variant}: frozen {manifest['manifest_hash']}")
+        _print_transfer(out / arguments.variant / "prediction" / "transfer")
+    elif arguments.command == "validate":
+        _print_comparison(arguments.variant, validation.validate(conditions, arguments.variant, out))
+    elif arguments.command == "compare-llm":
+        _print_llm(validation.compare_llm(conditions, out / "llm", out))
+    elif arguments.command == "experiment":
+        _print_experiment(experiment.run(conditions, out))
+    elif arguments.command == "verify":
+        result = validation.verify_run(conditions, out)
+        print(f"ledger verified: {result['ledger_entries']} entries")
+        for variant, manifest_hash in result["variants"].items():
+            print(f"{variant}: frozen files, code and order verified ({manifest_hash[:12]})")
+    else:
+        summary = validation.reproduce(conditions, arguments.llm_archive, out)
+        for variant, result in summary["variants"].items():
+            _print_comparison(variant, result)
+        _print_llm(summary["llm"])
+        _print_experiment(summary["experiment"])
+
+
 def main(argv: list[str] | None = None) -> int:
     arguments = _parser().parse_args(argv)
     try:
-        if arguments.command == "analyze":
-            _print_comparison("nominal", validation.analyze(
-                arguments.conditions, arguments.out, arguments.circuit))
-        elif arguments.command == "predict":
-            manifest = workflows.predict(arguments.conditions, arguments.variant, arguments.out)
-            print(f"{arguments.variant}: frozen {manifest['manifest_hash']}")
-        elif arguments.command == "validate":
-            _print_comparison(arguments.variant, validation.validate(
-                arguments.conditions, arguments.variant, arguments.out))
-        elif arguments.command == "experiment":
-            _print_experiment(experiment.run(arguments.conditions, arguments.out))
-        else:
-            summary = validation.reproduce(arguments.conditions, arguments.llm_archive, arguments.out)
-            for variant, result in summary["variants"].items():
-                _print_comparison(variant, result)
-            _print_experiment(summary["experiment"])
-    except (config.ConfigError, model.ModelError, analysis.AnalysisError, simulate.ProtocolError,
-            simulate.SimulationError, ValueError) as error:
+        _run(arguments)
+    except _CHECKED_ERRORS as error:
         print(f"ldotf: {error}", file=sys.stderr)
         return 2
     return 0

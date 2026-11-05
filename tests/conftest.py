@@ -2,6 +2,7 @@
 
 Protocol paths run on synthetic variants whose overrides equal nominal values.
 """
+
 import json
 from pathlib import Path
 

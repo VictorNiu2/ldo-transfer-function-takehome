@@ -117,7 +117,8 @@ def score(amplitude: float, time: np.ndarray, linear: np.ndarray, spice_time: np
 
 def _require_validated(out: Path, config_path: Path) -> None:
     variants = [v["id"] for v in workflows.read_json(config_path)["variants"]]
-    done = {e["payload"]["variant"] for e in simulate.Ledger(out / "ledger.jsonl").events("validation_finished")}
+    finished = simulate.Ledger(out / "ledger.jsonl").events("validation_finished")
+    done = {entry["payload"]["variant"] for entry in finished}
     missing = [v for v in variants if v not in done]
     if missing:
         raise ProtocolError(f"validate {missing} before the experiment")
@@ -171,6 +172,8 @@ def run(config_path: Path, out: Path) -> dict[str, Any]:
     }
     workflows.write_json(directory / "summary.json", summary)
     plots.step_figure(directory / "load_step.png", time, unit, traces)
-    ledger.append("experiment_finished", {"baseline_valid": baseline_valid,
-                                          "first_amplitude_over_limit_a": summary["first_amplitude_over_limit_a"]})
+    ledger.append("experiment_finished", {
+        "baseline_valid": baseline_valid,
+        "first_amplitude_over_limit_a": summary["first_amplitude_over_limit_a"],
+    })
     return summary
