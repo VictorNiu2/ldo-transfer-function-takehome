@@ -8,6 +8,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.colors import LogNorm
 
 SURFACE = "#fcfcfb"
 TEXT = "#0b0b0b"
@@ -85,6 +86,39 @@ def llm_figure(path: Path, frequency: np.ndarray, tool: np.ndarray, reference: n
     axes[0].legend(frameon=False, labelcolor=MUTED, loc="upper left")
     axes[0].set_title("Case C: blind LLM, tool and ngspice AC", color=TEXT, loc="left", fontsize=12)
     axes[-1].set_xlabel("Frequency (Hz)", color=MUTED)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=150)
+    plt.close(figure)
+
+
+def whatif_figure(path: Path, table: dict[str, np.ndarray],
+                  marks: dict[str, tuple[float, float, tuple[int, int]]],
+                  spots: list[tuple[float, float]]) -> None:
+    """Peaking across Cout and ESR, with damping contours and checked points."""
+    figure, axis = plt.subplots(figsize=(8, 5), facecolor=SURFACE, layout="constrained")
+    cout_uf, esr_mohm = table["cout_f"] * 1e6, table["esr_ohm"] * 1e3
+    image = axis.pcolormesh(cout_uf, esr_mohm, table["peak_over_dc"], cmap="Blues", shading="gouraud",
+                            norm=LogNorm(vmin=1, vmax=table["peak_over_dc"].max()))
+    contours = axis.contour(cout_uf, esr_mohm, table["damping"], levels=[0.3, 0.5, 0.7],
+                            colors=TEXT, linewidths=1)
+    axis.clabel(contours, fmt="zeta %.1f", fontsize=9)
+    axis.set_xscale("log")
+    axis.set_yscale("log")
+    for label, (cout, esr, offset) in marks.items():
+        axis.scatter(cout * 1e6, esr * 1e3, color=SERIES[1], s=36, zorder=3)
+        axis.annotate(label, (cout * 1e6, esr * 1e3), textcoords="offset points", xytext=offset,
+                      color=TEXT, fontsize=9)
+    axis.scatter([c * 1e6 for c, _ in spots], [r * 1e3 for _, r in spots], marker="D", s=36,
+                 facecolors=SURFACE, edgecolors=TEXT, zorder=3, label="Checked against ngspice AC")
+    axis.legend(frameon=False, labelcolor=TEXT, loc="upper right")
+    axis.set_xlabel("Output capacitance (uF)", color=MUTED)
+    axis.set_ylabel("ESR (milliohm)", color=MUTED)
+    axis.tick_params(colors=MUTED, length=0, which="both")
+    axis.set_title("Peak |H| over DC |H| at 10 mA, from one operating point", color=TEXT,
+                   loc="left", fontsize=12)
+    bar = figure.colorbar(image, ax=axis)
+    bar.set_label("Peak / DC", color=MUTED)
+    bar.ax.tick_params(colors=MUTED, length=0)
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=150)
     plt.close(figure)

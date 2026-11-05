@@ -3,6 +3,9 @@
 | Path | Contents |
 |---|---|
 | `run1/` | The archived blind run. This is the result of record. |
+| `llm_with_op/` | Later LLM call with the 30 mA operating point. Not blind in order |
+| `whatif/` | Cout and ESR map, with its own ledger and spot checks |
+| `interpretation.json` | Resistor-and-inductor reading and divider sensitivity |
 | `reproduction_summary.json` | Metrics from a later clean-clone rerun, labeled as a reproduction |
 | `final_review_verification.json` | Checks from Codex's final review and full rerun after the verification fixes |
 | `nominal-development/` | An earlier nominal-only development run, from before the blind run |

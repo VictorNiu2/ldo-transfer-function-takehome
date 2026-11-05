@@ -5,10 +5,12 @@ builds H_I(s) = ΔVout(s) / ΔIload(s) from one ngspice DC operating point, with
 fitting to AC data, predicts specified changes, and validates them against ngspice
 AC under a blind protocol.
 
-The assignment is in [TASK.md](TASK.md). For results and reasoning, read
-[docs/REPORT.md](docs/REPORT.md).
-The requirement-by-requirement completion check is in
-[docs/COMPLETION.md](docs/COMPLETION.md).
+The assignment is in [TASK.md](TASK.md).
+
+**To review this quickly:** read this page, then [docs/REPORT.md](docs/REPORT.md),
+especially its physical reading in section 3. [docs/COMPLETION.md](docs/COMPLETION.md)
+checks each assignment requirement. Everything in [docs/reviews](docs/reviews/README.md)
+is an appendix of process history, and you don't need it to follow the results.
 
 Repository: [VictorNiu2/ldo-transfer-function-takehome](https://github.com/VictorNiu2/ldo-transfer-function-takehome) (private).
 
@@ -26,12 +28,22 @@ validation, not a blind test, because a bug was found and fixed against it.
 
 - **LLM comparison (case C):** a blind `claude-opus-5-5` call was off by up to 1.02 dB
   and 9.88°, while the tool was off by at most 0.00004 dB and 0.00117° at the same
-  13 frequencies.
+  13 frequencies. Given the tool's 30 mA operating point in a later, labeled call, the
+  LLM improved to 0.14 dB and 0.88°.
 - **Load-step experiment:** the linear model stays within 5% of nonlinear ngspice
   transient for steps up to +1 mA (4.0%). It fails at +5 mA (18.1%) and +20 mA (55.9%).
 
+- **What-if sweep:** 1681 Cout and ESR combinations took 1.1 s, about one ngspice AC
+  run. Damping collapses to ζ = 0.018 at 0.22 µF and 5 mΩ, and four spot checks
+  agree with ngspice within 0.0031 dB and 0.022°.
+
 The AC agreement shows the tool faithfully reproduces ngspice's own linearization.
 It does not show large-signal accuracy or agreement with silicon.
+
+**Physically,** the regulator behaves like 0.2 Ω in series with 54 nH at 10 mA. The
+peak is that inductance resonating with the output capacitor, near ζ = 0.48. Both
+elements scale with pass-device gm, so at 30 mA they nearly halve and the peak
+sharpens. The report derives this.
 
 ## Where to find each deliverable
 
@@ -46,8 +58,9 @@ It does not show large-signal accuracy or agreement with silicon.
 | Predictions | `results/run1/{A,B,C}/prediction/` |
 | Reference simulation artifacts | `results/run1/{nominal,A,B,C}/reference/` |
 | Comparison plots and metrics | `results/run1/{nominal,A,B,C}/comparison/` |
-| LLM prediction and comparison | [results/run1/llm](results/run1/llm) |
+| LLM prediction and comparison | [results/run1/llm](results/run1/llm), and the labeled same-inputs call in [results/llm_with_op](results/llm_with_op) |
 | Additional experiment | [results/run1/experiment](results/run1/experiment) |
+| What-if map and physical reading | [results/whatif](results/whatif), [results/interpretation.json](results/interpretation.json) |
 | Report | [docs/REPORT.md](docs/REPORT.md) |
 
 ## How it works
@@ -103,14 +116,35 @@ new, labeled prediction.
 
 ## Setup
 
-You need [ngspice](https://ngspice.sourceforge.io/) 47 and Python 3.14. The tool
-refuses other ngspice major versions. On macOS with Homebrew:
+You need [ngspice](https://ngspice.sourceforge.io/) 47 and Python 3.12 or later, below
+3.15. On macOS with Homebrew:
 
 ```bash
 brew install ngspice python@3.14
 ```
 
-From the repository root, create the environment:
+| Environment | Status |
+|---|---|
+| Python 3.14 | Used for the archived results |
+| Python 3.12 | All tests pass, and a full `all` run gave the same results |
+| Python 3.13 | Untested |
+| ngspice 47 | Used for the archived results |
+| ngspice 46 or 48 | **Refused** with "unsupported simulator" |
+
+> **Warning: ngspice version.** The supplied materials were checked on ngspice 46, but
+> this tool only runs simulations on 47. Without ngspice 47, you can still run `verify`,
+> `tools/physical_interpretation.py`, and the 86 tests that don't need ngspice:
+>
+> ```bash
+> .venv/bin/python -m pytest -m "not ngspice"
+> ```
+>
+> To try another version, copy the repository, change `SUPPORTED_NGSPICE_MAJOR` in
+> `src/ldotf/simulate.py`, and use a new output folder. `simulate.py` is frozen, so the
+> copy can't verify `results/run1`. Results on another version are untested.
+
+From the repository root, create the environment, using whichever supported Python
+you have:
 
 ```bash
 python3.14 -m venv .venv
@@ -146,9 +180,10 @@ so choose a new `--out` for your own run. `results/run1` is the archived blind r
 | `analyze` | Builds the nominal model, prints H(s), compares with nominal AC | `.op`, `.ac` |
 | `predict --variant X` | Predicts and freezes one case | Nothing, or one `.op` |
 | `validate --variant X` | Runs AC after verifying the freeze, then compares | `.ac` |
-| `compare-llm` | Compares `<out>/llm` with the tool and SPICE | None |
+| `compare-llm` | Compares `<out>/llm`, or `--llm-archive PATH`, with the tool and SPICE | None |
 | `experiment` | Runs load steps, after all cases are validated | Transient |
 | `verify` | Rechecks a finished run | None |
+| `whatif --run DIR` | Maps peaking across Cout and ESR from a finished run | 4 `.ac` spot checks |
 | `all` | Runs everything in a new directory, reusing an archived LLM response | All of the above |
 
 `analyze` also accepts `--circuit PATH` to use a different netlist. The netlist must
@@ -180,6 +215,18 @@ Then predict and validate each case, shown here for C:
 
 `experiment` needs all three cases validated first. A rerun is not a new blind
 experiment, because the answers are already known.
+
+To map the output branch from the archived run, without touching it:
+
+```bash
+.venv/bin/ldotf whatif --conditions materials/ldo/conditions.json --run results/run1 --out results/my-whatif
+```
+
+To recompute the physical reading from saved matrices, with no simulation:
+
+```bash
+.venv/bin/python tools/physical_interpretation.py materials/ldo/conditions.json results/run1 results/my-interpretation.json
+```
 
 **Exit codes:** 0 means success, and 2 means a checked error, printed as one line.
 A case outside its limits still exits 0, and `within_limits` in its metrics is false.
@@ -217,6 +264,7 @@ More detail is in [results/README.md](results/README.md).
 | `scripts/llm_predict.py` | The one-time blind LLM call. It refuses to run if a bundle or case C reference exists |
 | `tools/mutation_check.py` | Confirms the tests catch injected bugs |
 | `tools/body_network_diagnostic.py` | Post-reference `rbodymod=0` check. It refuses to rerun over its output |
+| `tools/physical_interpretation.py` | Resistor-and-inductor reading and divider sensitivity, from saved matrices |
 | `materials/` | Supplied circuit, fixture, conditions and models, unchanged |
 | `results/` | Saved runs |
 | `docs/` | [Report](docs/REPORT.md), [design](docs/DESIGN.md), [architecture](docs/ARCHITECTURE.md), [reviews](docs/reviews/README.md) and [spikes](docs/spikes/README.md) |
@@ -231,6 +279,7 @@ More detail is in [results/README.md](results/README.md).
 | `compare.py` | Error metrics, bias agreement, LLM anchors | No |
 | `validation.py` | Reference runs, reports, `verify`, `all` | No |
 | `experiment.py` | Load-step experiment | No |
+| `whatif.py` | Output-branch sweep from a finished run | No |
 | `plots.py`, `cli.py` | Figures and command line | No |
 
 ## Testing
@@ -257,7 +306,7 @@ a few minutes.
 
 **Supported and tested:** the supplied seven-MOSFET LDO and fixture, ngspice 47,
 BSIM4v5 Sky130 1.8 V wrappers, TT at 27 °C, and parameter changes through
-`conditions.json`.
+`conditions.json`. `whatif` changes Cout and ESR only, at the run's bias.
 
 **Not supported:** other device families, reverse-mode operation, NQS, `rgatemod`, or
 floating ideal sources carrying signal. The tool rejects cases it can detect instead
@@ -275,7 +324,9 @@ code do not depend on this topology. See section 7 of the
   its operating point.
 - The body resistor network is omitted. Its effect is tiny at the tested biases.
 - The package was checked on ngspice 46 and this work used 47. The difference was
-  not tested.
+  not tested, and simulations refuse other versions.
+- Some netlist assumptions would block other circuits. Each raises an error, and
+  section 7 of the report lists them.
 - No symbolic expression is delivered. The delivered forms are the matrix model and
   a pole-residue approximation.
 

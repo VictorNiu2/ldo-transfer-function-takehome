@@ -11,6 +11,9 @@ That agreement shows faithful extraction of ngspice's own linearization. It does
 not show large-signal accuracy: in a load-step experiment the linear model passes
 a 5% limit at +1 mA, and fails it at +5 mA and +20 mA.
 
+Physically, the regulator behaves like a resistor in series with an inductor, and
+the response peak is that inductor resonating with the output capacitor (section 3).
+
 ## 1. Method
 
 Each MOSFET's `.op` values (gm, gds, gmbs, the 16 charge derivatives, overlap and
@@ -48,7 +51,8 @@ devices only. The tool rejects reverse operation and unsupported model options.
 
 ## 2. Reduced transfer functions
 
-Poles are shown divided by 2 pi, and each ± pairs a pole with its residue. Use poles in rad/s in the formula. Residues are in ohm rad/s. The full matrices are in each
+Poles are shown divided by 2 pi, and each ± pairs a pole with its residue. Use poles
+in rad/s in the formula. Residues are in ohm rad/s. The full matrices are in each
 case's `model/` folder.
 
 | Case | Ddc (ohm) | Poles (kHz) | Residues (1e5) |
@@ -84,6 +88,65 @@ an AC reference rerun with `rbodymod=0`, the same frozen predictions differ by
 about 2e-6 dB for A and B, and 8e-6 dB for C. This diagnostic came after the
 references and changes no prediction ([data](../results/run1/diagnostics/body_network/summary.json)).
 
+### Physical reading
+
+The matrix model is accurate but not readable, so this section explains it. Removing
+the output capacitor branch leaves the regulator's own output impedance, which is
+close to a resistor R in series with an inductor L below about 1 MHz.
+[`tools/physical_interpretation.py`](../tools/physical_interpretation.py) computes
+these values from the saved matrices, with no simulation
+([data](../results/interpretation.json)). This came after the references.
+
+| Case | R (Ω) | L (nH) | Pole frequency | Damping ζ | Peak / DC | ESR zero |
+|---|---:|---:|---:|---:|---:|---:|
+| Nominal | 0.2009 | 54.4 | 756 kHz | 0.48 | 1.60 | 3.18 MHz |
+| A: 1.2 µF | 0.2009 | 54.4 | 694 kHz | 0.55 | 1.37 | 2.65 MHz |
+| B: 100 mΩ | 0.2009 | 54.4 | 786 kHz | 0.61 | 1.37 | 1.59 MHz |
+| C: 30 mA | 0.1033 | 29.0 | 1029 kHz | 0.33 | 2.84 | 3.18 MHz |
+
+Both elements come from the loop. With feedback factor β, amplifier gain A,
+amplifier transconductance gm_ota and pass-gate capacitance C_gate:
+
+```text
+R ≈ 1 / (β A gm_pass)              nominal 0.193 Ω vs 0.201 Ω; C 0.100 Ω vs 0.103 Ω
+L ≈ C_gate / (β gm_ota gm_pass)    nominal 44 nH vs 54 nH;     C 24 nH vs 29 nH
+```
+
+Loop gain falls with frequency, so the closed-loop impedance rises, which looks like
+an inductor. That inductor resonates with Cout near 1/(2π√(LC)), which gives 683 kHz
+at nominal against the 756 kHz pole frequency.
+
+- **A:** only C changes, so the resonance falls by about 1/√1.2 and damping rises.
+- **B:** R and L don't change. More ESR adds damping, and the high-frequency limit
+  moves toward −ESR.
+- **C:** R and L both nearly halve, tracking pass gm. Less series resistance outweighs
+  the smaller L, so damping drops. With the DC value also halved, the peak grows from
+  1.6 to 2.8 times the DC value.
+
+Treating this as a series RLC, ζ ≈ (R + ESR)/2 · √(C/L) gives 0.54, 0.59, 0.65 and 0.45
+for nominal, A, B and C, against 0.48, 0.55, 0.61 and 0.33. The trend is right, but the
+estimate reads high, most of all at 30 mA.
+
+**Limits of this picture:** the real part of the impedance falls with frequency (0.11
+Ω at 1 MHz) and goes negative by 3 MHz (−0.60 Ω), because of extra phase lag in the
+loop. So the first zero of the regulator's impedance is at 722 kHz, not the 588 kHz
+that R/L suggests. Using R + sL with the output branch gives errors of 1.0 to 1.3 dB
+for nominal, A and B, and 2.5 dB for C. It explains the behaviour, but it is not an
+accurate model, and the matrix model remains the prediction.
+
+**The mode near 3.1 MHz is the feedback-divider pole.** Scaling both divider resistors
+in the saved nominal matrices, at fixed bias, moves it in proportion. This is reasonable
+because the divider carries only about 1.3 µA. A plain RC estimate (200 kΩ with 0.34 pF
+at the feedback node) gives 2.3 MHz before the loop shifts it. A larger divider also
+reduces damping of the main resonance.
+
+| Divider resistance | Mode frequency | Main-pair damping ζ |
+|---|---:|---:|
+| ×2 | 1.69 MHz | 0.36 |
+| ×1 | 3.14 MHz | 0.48 |
+| ×0.5 | 6.34 MHz | 0.53 |
+| ×0.25 | 12.9 MHz | 0.56 |
+
 ## 4. Simulation calls
 
 All runs are in the hash-linked [ledger](../results/run1/ledger.jsonl).
@@ -96,6 +159,7 @@ All runs are in the hash-linked [ledger](../results/run1/ledger.jsonl).
 | Validation | 1 AC run each for A, B and C, after freeze |
 | Experiment | 5 transient runs |
 | Post-reference diagnostic | 4 AC runs with `rbodymod=0` |
+| What-if spot checks (separate ledger) | 4 AC runs, not case A, B or C |
 
 Each AC deck repeats the OP. Model and reference bias agreed to within 3e-14 V and
 2e-15 A. Commit order was code, frozen predictions, LLM response, then validation.
@@ -121,8 +185,23 @@ The [prompt, raw response and metadata](../results/run1/llm/) are archived, and 
 
 The LLM's structure was sound. It got the sign, the shape and the high-frequency
 limit right. Most of its low-frequency error follows from estimating gm 9% low
-without a 30 mA operating point. A one-off call shows one sample of model
-behaviour, not a general ranking.
+without a 30 mA operating point.
+
+That comparison isn't like-for-like, because the tool had a 30 mA operating point
+and the LLM didn't. So I made a second fresh call with the same prompt plus that
+operating point ([archive](../results/llm_with_op/), [plot](../results/llm_with_op/comparison.png)).
+
+| At 13 anchors, case C | Max magnitude error | Max phase error |
+|---|---:|---:|
+| LLM with nominal data only (blind) | 1.02 dB | 9.88° |
+| LLM with the 30 mA operating point | 0.136 dB | 0.875° |
+| `ldotf` | 0.00004 dB | 0.00117° |
+
+With the same inputs the LLM improved about sevenfold in magnitude and elevenfold in
+phase, so most of the gap was missing data. The second call came after the references
+existed. The model saw no case C AC result, but it is not blind in order, and I had
+already seen the first response. Each row is one sample of model behaviour, not a
+general ranking.
 
 ## 6. Additional experiment
 
@@ -147,6 +226,23 @@ case C: droop per ampere falls as gm rises. Re-linearizing fixes small-signal
 prediction at a new bias, but it does not describe a large swing between biases.
 These are four samples, not a general boundary ([plot](../results/run1/experiment/load_step.png)).
 
+### What-if sweep
+
+The AC validation shows the tool equals ngspice's own small-signal model, so on its
+own the tool could be a slower `.ac`. Its practical advantage is that output-branch
+changes need no simulation. `ldotf whatif` maps peaking and damping over 0.22 to 10 µF
+and 5 to 500 mΩ at 10 mA ([plot](../results/whatif/whatif.png), [data](../results/whatif/summary.json)):
+
+- 1681 points took 1.1 s, about the time of one ngspice AC run (1.2 s).
+- Every grid point is stable. Damping collapses toward the low-capacitance, low-ESR
+  corner, reaching ζ = 0.018 at 0.22 µF and 5 mΩ.
+- Four spot checks against ngspice AC agree within 0.0031 dB and 0.022°.
+  The worst is that near-unstable corner.
+
+Peak values use the 100-per-decade grid, so the sharpest corner peaks are
+underestimated. This covers 10 mA only, and it is an application of the nominal
+model, not a blind prediction.
+
 ## 7. Scope
 
 **Supported:** the supplied seven-MOSFET LDO and fixture, with ngspice 47, BSIM4v5
@@ -166,9 +262,18 @@ not depend on this topology.
 for other device types, and handle `rgatemod`, NQS, reverse mode or other options
 the tool now rejects. The accuracy shown here would need new validation.
 
+**Hidden assumptions in `model.py`.** Each of these raises an error instead of giving
+a wrong answer, and each sits in a frozen file, so it stays until a new labeled run:
+
+- The current-balance check treats every net merged into AC ground as 0 V, though
+  `vin` is really 1.8 V. A resistor to `vin` would falsely fail that check.
+- Output-branch detection looks for the literal `{ESR_OHM}` and `{COUT_F}` parameters.
+- Value parsing accepts m, u, n, p, k and meg only, with no f or g prefixes or trailing
+  units such as `1uF`.
+
 ## 8. How the tool was validated
 
-- 156 tests, including hand-solved RC, common-source and singular-C cases, parser
+- 161 tests, including hand-solved RC, common-source and singular-C cases, parser
   and option rejection, wrong-role decks, and altered frozen files.
 - Mutation check: 15 deliberately injected bugs, all caught from a passing baseline
   on the final code. An earlier run caught 12 of 14, and its two survivors exposed
@@ -180,6 +285,9 @@ the tool now rejects. The accuracy shown here would need new validation.
   This is a rerun, not a new blind result.
 - An independent design review by Codex, whose three implementation findings were
   fixed before the freeze ([review](reviews/codex-implementation-2026-11-04.md)).
+- An external review recomputed all four cases from the saved matrices and confirmed
+  the published numbers. It could not run the tool. Its findings and my two corrections
+  to it are [recorded](reviews/external-review-2026-11-04.md).
 - A second implementation review strengthened finished-run verification, guarded
   the experiment and diagnostic, and prevented the mutation tool from deleting
   existing source folders ([review](reviews/codex-final-2026-11-04.md)). These
@@ -197,7 +305,8 @@ the tool now rejects. The accuracy shown here would need new validation.
 - **The blind record is self-attested.** Hashes and local commits show internal
   consistency, not independent proof of timing.
 - **ngspice version:** the package was checked on 46, and this work used 47. The
-  difference was not tested.
+  difference was not tested, and the tool refuses other major versions, so a reviewer
+  on 46 can't run simulations without the workaround in the README.
 - **The AC grid is 100 points per decade.** Peak values are sampled. The model's
   nominal peak on a finer grid is near 672 kHz.
 
@@ -212,11 +321,13 @@ the tool now rejects. The accuracy shown here would need new validation.
   `docs/spikes/`, but it did not meet the 0.01 dB reduction limit.
 - The optional reference pole check and isolated-device Y-parameter fixtures were
   not built, and no tighter-tolerance OP study was run.
-- The mechanism of the mode near 3.1 MHz is unresolved. Its nominal eigenvector
-  sits mainly on the gate node, not `fb`.
+- An earlier version of this report called the mode near 3.1 MHz unresolved, because
+  its raw eigenvector sits mainly on the gate node. That was the wrong test. The
+  divider sensitivity in section 3 identifies it as the feedback-divider pole.
 
 ## AI use
 
 Claude Code and Codex were used for design, code and review, and their review
 records are in `docs/reviews/`. AI assistance was confirmed as allowed. The blind
-LLM prediction was a separate controlled call from the same model family, and it shared no session context.
+LLM prediction was a separate controlled call from the same model family, and it
+shared no session context.

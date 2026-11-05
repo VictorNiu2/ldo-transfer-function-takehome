@@ -1,0 +1,99 @@
+{
+  "analyses": [
+    "ac",
+    "op"
+  ],
+  "command": [
+    "ngspice",
+    "-n",
+    "-b",
+    "ac.cir"
+  ],
+  "deck": "ac.cir",
+  "deck_portable_hash": "e541eb1f16e4f123c4efd403d605df3602812d4460cd4467af18f0f4c6eaad73",
+  "directory": "results/whatif/spot_2",
+  "ngspice_version": "ngspice-47",
+  "output_hashes": {
+    "ac.cir": "08a728adb6ec055e518571d77fe1390a02054018b67a81bdb8b6d93c6060e91c",
+    "ac.raw": "bd98171858071f008f8d938f10161c2cf8263fb1e9e01ebf39bb557bb1ba6406",
+    "op.raw": "9744f9050dda757404df1f2822cecdf7243df455c38419b202c65004cbf82e63"
+  },
+  "plots": [
+    "Operating Point",
+    "AC Analysis"
+  ],
+  "probes": {
+    "devices": {
+      "xbias": "m.xldo.xbias.msky130_fd_pr__nfet_01v8",
+      "xinn": "m.xldo.xinn.msky130_fd_pr__nfet_01v8",
+      "xinp": "m.xldo.xinp.msky130_fd_pr__nfet_01v8",
+      "xload": "m.xldo.xload.msky130_fd_pr__pfet_01v8",
+      "xlout": "m.xldo.xlout.msky130_fd_pr__pfet_01v8",
+      "xpass": "m.xldo.xpass.msky130_fd_pr__pfet_01v8",
+      "xtail": "m.xldo.xtail.msky130_fd_pr__nfet_01v8"
+    },
+    "nodes": [
+      "fb_div",
+      "gate",
+      "gate_drive",
+      "ibias",
+      "vcap",
+      "vin",
+      "vout",
+      "vref",
+      "vss",
+      "xldo.nleft",
+      "xldo.tail"
+    ],
+    "parameters": [
+      "gm",
+      "gds",
+      "gmbs",
+      "id",
+      "isub",
+      "vds",
+      "vgs",
+      "vbs",
+      "vdsat",
+      "vth",
+      "cgso",
+      "cgdo",
+      "cgbo",
+      "capbd",
+      "capbs",
+      "gbd",
+      "gbs",
+      "m",
+      "nf",
+      "l",
+      "w",
+      "nrd",
+      "nrs",
+      "rbodymod",
+      "rgatemod",
+      "trnqsmod",
+      "acnqsmod",
+      "geomod",
+      "cgg",
+      "cgd",
+      "cgs",
+      "cgb",
+      "cdg",
+      "cdd",
+      "cds",
+      "cdb",
+      "csg",
+      "csd",
+      "css",
+      "csb",
+      "cbg",
+      "cbd",
+      "cbs",
+      "cbb"
+    ]
+  },
+  "returncode": 0,
+  "role": "experiment",
+  "status": "ok",
+  "variant": "whatif2"
+}

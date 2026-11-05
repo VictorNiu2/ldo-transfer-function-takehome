@@ -5,6 +5,11 @@ reference exists. Each call is a fresh, tool-free, non-persisted Claude Code
 session in an empty directory. The prompt contains the assignment's circuit,
 fixture, conditions and a nominal summary, and nothing from case C.
 
+With --with-case-c-op, the prompt also gets the 30 mA operating point the tool
+used, so both have the same inputs. That second call came after the references
+existed. The model saw no AC result for case C, but it is labeled as not blind in
+order. It writes to its own directory and never changes the blind archive.
+
 The call pattern is adapted from claude_proposer.py in the author's earlier
 small-signal project.
 """
@@ -51,7 +56,17 @@ def nominal_summary(out: Path, grid: np.ndarray) -> dict:
     }
 
 
-def build_prompt(condition: config.ResolvedCondition, summary: dict, anchors: list[float]) -> str:
+def case_c_block(out: Path) -> str:
+    op = workflows.load_op(out / "C" / "prediction" / "op" / "operating_point.json")
+    data = {"node_voltages_v": op.voltages,
+            "device_operating_points": {name: {k: values[k] for k in DEVICE_FIELDS}
+                                        for name, values in op.devices.items()}}
+    return ("30 mA operating point from ngspice, in the same JSON form:\n"
+            f"{json.dumps(data, indent=1)}\n")
+
+
+def build_prompt(condition: config.ResolvedCondition, summary: dict, anchors: list[float],
+                 extra: str = "No 30 mA data is available.\n") -> str:
     return f"""Predict the small-signal response of the Sky130 PMOS-pass LDO below for one change.
 
 Target: H_I(s) = delta Vout(s) / delta Iload(s). Positive load current flows from vout to vss.
@@ -65,8 +80,10 @@ Circuit file:
 Fixture:
 {condition.fixture_path.read_text()}
 Nominal 10 mA data from ngspice, in JSON. Device currents, conductances and capacitances
-include multiplicity. No 30 mA data is available.
+include multiplicity.
 {json.dumps(summary, indent=1)}
+
+{extra}
 
 Return one JSON object and nothing else, with these keys:
 "variant": "C"
@@ -146,19 +163,24 @@ def parse(text: str, anchors: list[float]) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--conditions", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True, help="run directory")
+    parser.add_argument("--with-case-c-op", type=Path, metavar="BUNDLE",
+                        help="make the same-inputs call and archive it in BUNDLE")
     arguments = parser.parse_args()
-    bundle = arguments.out / "llm"
+    bundle = arguments.with_case_c_op or arguments.out / "llm"
     if bundle.exists():
-        raise SystemExit("the LLM bundle already exists; the blind call runs once")
-    if (arguments.out / "C" / "reference").exists():
+        raise SystemExit("the LLM bundle already exists; each call runs once")
+    if not arguments.with_case_c_op and (arguments.out / "C" / "reference").exists():
         raise SystemExit("case C already has a reference; the call would no longer be blind")
     condition = config.resolve(arguments.conditions, "C")
     manifest = workflows.verify_manifest(arguments.out / "C" / "prediction", condition)
     grid = workflows.frequency_grid(condition)
     anchors = [float(f) for f in grid[::50]]
     summary = nominal_summary(arguments.out, grid)
-    prompt = build_prompt(condition, summary, anchors)
+    if arguments.with_case_c_op:
+        prompt = build_prompt(condition, summary, anchors, case_c_block(arguments.out))
+    else:
+        prompt = build_prompt(condition, summary, anchors)
     started = datetime.now(timezone.utc).isoformat()
     text, events, metadata, command = call(prompt)
 
@@ -168,6 +190,7 @@ def main() -> int:
     (bundle / "events.jsonl").write_text(events)
     workflows.write_json(bundle / "metadata.json", {
         **metadata, "command": command, "system_prompt": SYSTEM, "started_utc": started,
+        "blind_in_order": not arguments.with_case_c_op,
         "cli_version": subprocess.run(["claude", "--version"], capture_output=True, text=True).stdout.strip(),
         "tool_prediction_manifest_at_call": manifest["manifest_hash"],
         "prompt_sha256": sha256(prompt), "response_sha256": sha256(text),

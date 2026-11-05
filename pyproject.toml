@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "ldotf"
 version = "0.1.0"
 description = "Operating-point-derived small-signal transfer-function tool for the Sky130 LDO take-home"
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.12,<3.15"
 dependencies = ["numpy==2.5.4", "scipy==1.18.1", "matplotlib==3.11.2"]
 
 [project.optional-dependencies]
