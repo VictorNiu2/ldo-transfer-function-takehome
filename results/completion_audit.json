@@ -1,0 +1,57 @@
+{
+  "cases": {
+    "A": {
+      "changed_parameters": {
+        "COUT_F": 1.2e-06
+      },
+      "max_db_error": 6.9559284766202e-05,
+      "max_deg_error": 0.0005200662034861102,
+      "points": 601,
+      "reduced_poles": 3,
+      "within_limits": true
+    },
+    "B": {
+      "changed_parameters": {
+        "ESR_OHM": 0.1
+      },
+      "max_db_error": 7.291167713342685e-05,
+      "max_deg_error": 0.0005443856038713671,
+      "points": 601,
+      "reduced_poles": 3,
+      "within_limits": true
+    },
+    "C": {
+      "changed_parameters": {
+        "LOAD_A": 0.03
+      },
+      "max_db_error": 0.0001187113575105489,
+      "max_deg_error": 0.0011655121556845287,
+      "points": 601,
+      "reduced_poles": 2,
+      "within_limits": true
+    },
+    "nominal": {
+      "changed_parameters": {},
+      "max_db_error": 8.018978415003596e-05,
+      "max_deg_error": 0.0006394874377018667,
+      "points": 601,
+      "reduced_poles": 2,
+      "within_limits": true
+    }
+  },
+  "llm_anchor_count": 13,
+  "llm_metrics_match": true,
+  "missing_files": [],
+  "required_tracked_files_checked": 80,
+  "reviewed_commit": "e53df05f3e5ffc4cfda2c302015b21a85443ebcc",
+  "task_pdf_sha256": "a9efc7e83229ed638d7726d195819b6b33efa120482152940ed28eae7560cd3d",
+  "technical_deliverables_complete": true,
+  "verified_run": {
+    "ledger_entries": 26,
+    "variants": {
+      "A": "2e2335feeebcfe7ac2a6015b8ff779d0f4c0d9bbb35919472279df0e81205cef",
+      "B": "c6b787f78f604963f41b6d5e4591c67f38eca09f4a576688be14a8139419e6b8",
+      "C": "d0cb665ea77a1c1be3bdd765af03864cf3775c83f59f942e8f8f9ec490c69c0f"
+    }
+  }
+}

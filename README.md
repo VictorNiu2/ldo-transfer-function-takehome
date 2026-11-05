@@ -7,6 +7,8 @@ AC under a blind protocol.
 
 The assignment is in [TASK.md](TASK.md). For results and reasoning, read
 [docs/REPORT.md](docs/REPORT.md).
+The requirement-by-requirement completion check is in
+[docs/COMPLETION.md](docs/COMPLETION.md).
 
 Repository: [VictorNiu2/ldo-transfer-function-takehome](https://github.com/VictorNiu2/ldo-transfer-function-takehome) (private).
 
