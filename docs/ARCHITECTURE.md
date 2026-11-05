@@ -307,9 +307,13 @@ Added after the design:
 - `ldotf compare-llm` runs `validation.compare_llm(config, archive, out)`, which needs
   the case's reference and writes `comparison.json` and `comparison.png`.
 - `ldotf verify` runs `validation.verify_run(config, out)`. It rechecks materials,
-  the ledger, every frozen file and code hash, and freeze-before-validation order
-  without simulating.
-- `ldotf experiment` runs after every variant is validated.
+  nominal provenance, the ledger, and every frozen file and code hash without
+  simulating. Each case needs exactly one freeze, validation start, validation
+  simulation and validation finish, in that order and tied to the same manifest.
+  It verifies reference deck/raw hashes and the parsed response against raw AC.
+- `ldotf experiment` and the body-network diagnostic run only after this completed
+  validation check. The load-step model is rebuilt from the verified nominal OP,
+  so it cannot silently use a saved model from different conditions.
 
 The six files in the construction identity are locked. Editing them, even
 cosmetically, makes `results/run1` fail verification. Later changes belong in

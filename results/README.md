@@ -4,6 +4,7 @@
 |---|---|
 | `run1/` | The archived blind run. This is the result of record. |
 | `reproduction_summary.json` | Metrics from a later clean-clone rerun, labeled as a reproduction |
+| `final_review_verification.json` | Checks from Codex's final review and full rerun after the verification fixes |
 | `nominal-development/` | An earlier nominal-only development run, from before the blind run |
 
 ## How to read `run1`

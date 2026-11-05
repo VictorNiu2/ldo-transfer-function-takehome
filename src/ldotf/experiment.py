@@ -20,7 +20,7 @@ from typing import Any
 import numpy as np
 import scipy.linalg as sl
 
-from . import config, plots, simulate, workflows
+from . import config, model, plots, simulate, validation, workflows
 from .model import DescriptorModel
 from .simulate import Deck, ProtocolError, RunRecord
 
@@ -122,6 +122,7 @@ def _require_validated(out: Path, config_path: Path) -> None:
     missing = [v for v in variants if v not in done]
     if missing:
         raise ProtocolError(f"validate {missing} before the experiment")
+    validation.verify_run(config_path, out)
 
 
 def run(config_path: Path, out: Path) -> dict[str, Any]:
@@ -133,7 +134,8 @@ def run(config_path: Path, out: Path) -> dict[str, Any]:
     condition = config.resolve(config_path)
     ledger = simulate.Ledger(out / "ledger.jsonl")
     ledger.verify()
-    descriptor = workflows.load_model(out / "nominal" / "model")
+    _, op = workflows._nominal_origin(condition, out)
+    descriptor = model.build(condition, workflows.load_circuit(condition), op)
 
     def spice(amplitude: float, step: float, name: str) -> tuple[np.ndarray, np.ndarray]:
         record = simulate.run(transient_deck(condition, amplitude, step), "experiment",

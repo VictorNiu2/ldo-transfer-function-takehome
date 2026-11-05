@@ -168,7 +168,7 @@ the tool now rejects. The accuracy shown here would need new validation.
 
 ## 8. How the tool was validated
 
-- 145 tests, including hand-solved RC, common-source and singular-C cases, parser
+- 156 tests, including hand-solved RC, common-source and singular-C cases, parser
   and option rejection, wrong-role decks, and altered frozen files.
 - Mutation check: 15 deliberately injected bugs, all caught from a passing baseline
   on the final code. An earlier run caught 12 of 14, and its two survivors exposed
@@ -180,6 +180,10 @@ the tool now rejects. The accuracy shown here would need new validation.
   This is a rerun, not a new blind result.
 - An independent design review by Codex, whose three implementation findings were
   fixed before the freeze ([review](reviews/codex-implementation-2026-11-04.md)).
+- A second implementation review strengthened finished-run verification, guarded
+  the experiment and diagnostic, and prevented the mutation tool from deleting
+  existing source folders ([review](reviews/codex-final-2026-11-04.md)). These
+  fixes changed no frozen construction code or archived prediction.
 
 ## 9. Limitations
 

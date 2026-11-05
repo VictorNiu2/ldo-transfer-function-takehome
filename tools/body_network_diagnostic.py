@@ -16,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ldotf import config, model, simulate, workflows
+from ldotf import config, model, simulate, validation, workflows
 from ldotf.analysis import Response
 
 
@@ -32,6 +32,7 @@ def main(conditions: Path, out: Path) -> None:
     destination = out / "diagnostics" / "body_network"
     if destination.exists():
         raise SystemExit(f"{destination} already exists")
+    validation.verify_run(conditions, out)
     ledger = simulate.Ledger(out / "ledger.jsonl")
     ledger.verify()
     rows = {}

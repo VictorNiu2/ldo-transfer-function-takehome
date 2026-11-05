@@ -1,0 +1,55 @@
+{
+  "archived_run_verification": {
+    "ledger_entries": 26,
+    "variants": {
+      "A": "2e2335feeebcfe7ac2a6015b8ff779d0f4c0d9bbb35919472279df0e81205cef",
+      "B": "c6b787f78f604963f41b6d5e4591c67f38eca09f4a576688be14a8139419e6b8",
+      "C": "d0cb665ea77a1c1be3bdd765af03864cf3775c83f59f942e8f8f9ec490c69c0f"
+    }
+  },
+  "construction_code": {
+    "__init__.py": "a8ea4ab15dbd5ace617fa5756247cd3d6ae8d8befa9aeb4e4d0edff0375c2a9b",
+    "analysis.py": "73eb9965ae2be22962b923cf3ddf5ac1d7dd8c7f8aa4be6a967f0c450d820ccf",
+    "config.py": "c3b59b5e99f8eb8b67b97e058b3b9e13d1c7ef400b730824280d02330be99d99",
+    "model.py": "4ecfbf781677f183e328167dafc4ddb6935edd8a769bdbede23406a5a2dae83d",
+    "simulate.py": "7839431ac2835d9515e9c88b065bb27ab62a70325f701a790f7c842ec606d561",
+    "workflows.py": "628da8a1773fa8fdf8ed5e75ad60dde4662044b1b83a2c94cb6f572712fb3152"
+  },
+  "experiment_summary_identical": true,
+  "label": "Final implementation review; rerun, not a new blind result",
+  "materials_mismatches": [],
+  "maximum_response_difference_ohm": {
+    "A": {
+      "prediction/transfer/response.npz": 0.0,
+      "reference/response.npz": 0.0
+    },
+    "B": {
+      "prediction/transfer/response.npz": 0.0,
+      "reference/response.npz": 0.0
+    },
+    "C": {
+      "prediction/transfer/response.npz": 0.0,
+      "reference/response.npz": 0.0
+    },
+    "nominal": {
+      "reference/response.npz": 0.0,
+      "transfer/response.npz": 0.0
+    }
+  },
+  "mutation_check": {
+    "caught": 15,
+    "clean_baseline_passed": true,
+    "total": 15
+  },
+  "pytest": {
+    "passed": 156
+  },
+  "rerun_verification": {
+    "ledger_entries": 22,
+    "variants": {
+      "A": "2e2335feeebcfe7ac2a6015b8ff779d0f4c0d9bbb35919472279df0e81205cef",
+      "B": "c6b787f78f604963f41b6d5e4591c67f38eca09f4a576688be14a8139419e6b8",
+      "C": "f52ee9504b32a7e79ea2915782d57920553226c3bbf3b4eeeb8fa76d9b69a6a7"
+    }
+  }
+}

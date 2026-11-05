@@ -124,8 +124,11 @@ python3.14 -m venv .venv
 
 ## Check the saved results
 
-This reruns no simulation. It rechecks the supplied files, the ledger, the event
-order, and every frozen file and code hash:
+This reruns no simulation. It rechecks the supplied files, nominal provenance,
+every frozen file and code hash, and completed validation of every configured
+case. It checks freeze → validation start → AC simulation → validation finish
+order, matching manifest identities, reference deck/raw hashes, and agreement
+between the saved reference response and raw AC data:
 
 ```bash
 .venv/bin/ldotf verify --conditions materials/ldo/conditions.json --out results/run1
@@ -244,8 +247,9 @@ To confirm the tests catch a set of injected bugs:
 .venv/bin/python tools/mutation_check.py scratch/mutants
 ```
 
-It first requires the unmodified suite to pass, then edits a scratch copy only, in a
-folder Git ignores. It takes a few minutes.
+It first requires the unmodified suite to pass, then edits a new temporary copy
+inside the specified folder. Existing files in that folder are preserved. It takes
+a few minutes.
 
 ## Scope
 

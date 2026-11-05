@@ -12,7 +12,7 @@ from typing import Any
 
 import numpy as np
 
-from . import compare, config, experiment, model, plots, simulate, workflows
+from . import compare, config, model, plots, simulate, workflows
 from .analysis import Response
 from .simulate import ProtocolError
 
@@ -148,24 +148,63 @@ def verify_run(config_path: Path, out: Path) -> dict[str, Any]:
     events = ledger.events()
     if not events:
         raise ProtocolError(f"no ledger found in {out}")
+    workflows._nominal_origin(condition, out)
     variants = {}
     for variant in [v["id"] for v in workflows.read_json(config_path)["variants"]]:
         resolved = config.resolve(config_path, variant)
         manifest = workflows.verify_manifest(out / variant / "prediction", resolved)
-        order = [e["sequence"] for e in events if e["payload"].get("variant") == variant
-                 and e["event"] in {"prediction_frozen", "validation_started"}]
-        frozen = [e for e in events if e["event"] == "prediction_frozen"
-                  and e["payload"]["variant"] == variant]
+        case_events = [e for e in events if e["payload"].get("variant") == variant]
+        frozen = [e for e in case_events if e["event"] == "prediction_frozen"]
         if len(frozen) != 1 or frozen[0]["payload"]["manifest_hash"] != manifest["manifest_hash"]:
             raise ProtocolError(f"{variant}: the ledger does not match the frozen manifest")
-        if order != sorted(order) or order[0] != frozen[0]["sequence"]:
+        started = [e for e in case_events if e["event"] == "validation_started"]
+        finished = [e for e in case_events if e["event"] == "validation_finished"]
+        reference = [e for e in case_events if e["event"] == "simulation"
+                     and e["payload"].get("role") == "validation"]
+        if any(len(group) != 1 for group in (started, reference, finished)):
+            raise ProtocolError(f"{variant}: validation is incomplete or recorded more than once")
+        if any(e["payload"].get("manifest_hash") != manifest["manifest_hash"]
+               for e in (started[0], finished[0])):
+            raise ProtocolError(f"{variant}: validation refers to a different manifest")
+        if not (frozen[0]["sequence"] < started[0]["sequence"]
+                < reference[0]["sequence"] < finished[0]["sequence"]):
             raise ProtocolError(f"{variant}: validation is not recorded after the freeze")
+        _verify_reference(out / variant / "reference", resolved, reference[0]["payload"])
         variants[variant] = manifest["manifest_hash"]
     return {"ledger_entries": len(events), "variants": variants}
 
 
+def _verify_reference(directory: Path, condition: config.ResolvedCondition,
+                      recorded: dict[str, Any]) -> None:
+    """Check reference artifacts against the simulation's ledger entry."""
+    hashes = recorded.get("output_hashes", {})
+    if (set(recorded.get("analyses", [])) != {"op", "ac"}
+            or set(hashes) != {"ac.cir", "op.raw", "ac.raw"}):
+        raise ProtocolError(f"{condition.variant}: incomplete reference simulation record")
+    for name, digest in hashes.items():
+        path = directory / name
+        if not path.is_file() or config.sha256_file(path) != digest:
+            raise ProtocolError(f"{condition.variant}: reference {name} is missing or altered")
+    try:
+        record_data = workflows.read_json(directory / "run.json")
+        if any(record_data.get(k) != v for k, v in recorded.items()):
+            raise ProtocolError(f"{condition.variant}: reference run record was altered")
+        # Saved runs retain the original machine's paths; use this checkout.
+        record_data["directory"] = str(directory)
+        record = simulate.RunRecord(**record_data)
+        frequency, values = simulate.read_ac(record, len(workflows.frequency_grid(condition)))
+        response = workflows.load_response(directory / "response.npz")
+        if not (np.array_equal(response.frequency_hz, frequency)
+                and np.array_equal(response.values, values)):
+            raise ProtocolError(f"{condition.variant}: reference response differs from raw AC")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise ProtocolError(f"{condition.variant}: reference artifacts are incomplete: {error}") from error
+
+
 def reproduce(config_path: Path, llm_archive: Path, out: Path) -> dict[str, Any]:
     """Rerun everything in a fresh directory. A rerun is not a new blind experiment."""
+    from . import experiment
+
     check_llm_bundle(llm_archive, config_path)
     if out.exists() and any(out.iterdir()):
         raise ProtocolError(f"{out} must be new or empty")

@@ -12,6 +12,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 MUTANTS = (
@@ -93,7 +94,8 @@ MUTANTS = (
     (
         "run verification order check removed",
         "validation.py",
-        'if order != sorted(order) or order[0] != frozen[0]["sequence"]:',
+        'if not (frozen[0]["sequence"] < started[0]["sequence"]\n'
+        '                < reference[0]["sequence"] < finished[0]["sequence"]):',
         "if False:",
     ),
 )
@@ -121,16 +123,19 @@ def main() -> int:
         return 2
 
     survivors = []
+    arguments.work_directory.mkdir(parents=True, exist_ok=True)
     for name, filename, old, new in MUTANTS:
-        source = arguments.work_directory / "src"
-        shutil.rmtree(source, ignore_errors=True)
-        shutil.copytree(root / "src", source)
-        target = source / "ldotf" / filename
-        text = target.read_text()
-        if old not in text:
-            raise SystemExit(f"mutant no longer applies: {name}")
-        target.write_text(text.replace(old, new))
-        done = run_tests(root, source)
+        # Only this newly allocated directory belongs to the tool. Never delete
+        # a caller's existing src tree, even if they pass the project directory.
+        with tempfile.TemporaryDirectory(prefix="ldotf-mutant-", dir=arguments.work_directory) as work:
+            source = Path(work) / "src"
+            shutil.copytree(root / "src", source)
+            target = source / "ldotf" / filename
+            text = target.read_text()
+            if old not in text:
+                raise SystemExit(f"mutant no longer applies: {name}")
+            target.write_text(text.replace(old, new))
+            done = run_tests(root, source)
         failures = [line for line in done.stdout.splitlines() if line.startswith(("FAILED", "ERROR"))]
         print(
             f"{'caught' if done.returncode else 'SURVIVED'}: {name}"
