@@ -315,6 +315,12 @@ Added after the design:
   validation check. The load-step model is rebuilt from the verified nominal OP,
   so it cannot silently use a saved model from different conditions.
 
+Added after the blind run, without changing it:
+
+- `whatif.py` reuses a finished run's nominal model. `with_branch` edits the output
+  branch in a copy, and `run` writes to a new folder with its own ledger.
+- `compare_llm` writes into the archive it reads, so a second bundle stays separate.
+
 The six files in the construction identity are locked. Editing them, even
 cosmetically, makes `results/run1` fail verification. Later changes belong in
 `compare`, `validation`, `experiment`, `plots` or `cli`, or need a new labeled run.

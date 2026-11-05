@@ -1,0 +1,61 @@
+{
+  "all_stable_on_grid": true,
+  "grid": {
+    "cout_f": [
+      2.2e-07,
+      1e-05
+    ],
+    "esr_ohm": [
+      0.005,
+      0.5
+    ],
+    "points": 1681
+  },
+  "highest_peak_over_dc": 54.06894025015654,
+  "label": "application of the nominal model, not a blind prediction",
+  "lowest_damping": {
+    "cout_f": 2.2e-07,
+    "damping": 0.018333949994974365,
+    "esr_ohm": 0.005
+  },
+  "mean_ac_seconds_per_point": 1.1764216457495422,
+  "spot_checks": [
+    {
+      "ac_seconds": 1.195388833002653,
+      "cout_f": 2.2e-07,
+      "esr_ohm": 0.005,
+      "max_db_error": 0.0031362410662742306,
+      "max_deg_error": 0.021745374880270226,
+      "op_agreement": true,
+      "within_limits": true
+    },
+    {
+      "ac_seconds": 1.1616364579967922,
+      "cout_f": 4.7e-07,
+      "esr_ohm": 0.02,
+      "max_db_error": 0.00020201110999091136,
+      "max_deg_error": 0.001959600511873769,
+      "op_agreement": true,
+      "within_limits": true
+    },
+    {
+      "ac_seconds": 1.1467307499988237,
+      "cout_f": 2.2e-06,
+      "esr_ohm": 0.3,
+      "max_db_error": 7.600716814825046e-05,
+      "max_deg_error": 0.0005715886474832013,
+      "op_agreement": true,
+      "within_limits": true
+    },
+    {
+      "ac_seconds": 1.2019305419999,
+      "cout_f": 4.7e-06,
+      "esr_ohm": 0.01,
+      "max_db_error": 2.3568391965279077e-05,
+      "max_deg_error": 0.0001406165688981074,
+      "op_agreement": true,
+      "within_limits": true
+    }
+  ],
+  "sweep_seconds": 1.1332102920023317
+}

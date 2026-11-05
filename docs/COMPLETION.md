@@ -1,5 +1,8 @@
 # Assignment completion audit
 
+This audit predates the external review. The physical reading, same-inputs LLM call
+and what-if sweep came later, and they are in the [report](REPORT.md).
+
 The technical work and repository deliverables satisfy the requirements in the
 original [assignment PDF](../task.pdf). This audit checked implementation commit
 `e53df05f3e5ffc4cfda2c302015b21a85443ebcc` against the complete one-page PDF.

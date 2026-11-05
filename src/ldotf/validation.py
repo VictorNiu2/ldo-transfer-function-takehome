@@ -131,8 +131,8 @@ def compare_llm(config_path: Path, archive: Path, out: Path) -> dict[str, Any]:
     values = np.array([complex(row["real_ohm"], row["imag_ohm"]) for row in bundle["anchors"]])
     result = compare.anchor_comparison(anchors, values, prediction, reference)
     result["llm_peak"] = bundle.get("peak")
-    workflows.write_json(out / "llm" / "comparison.json", result)
-    plots.llm_figure(out / "llm" / "comparison.png", reference.frequency_hz, prediction.values,
+    workflows.write_json(archive / "comparison.json", result)
+    plots.llm_figure(archive / "comparison.png", reference.frequency_hz, prediction.values,
                      reference.values, anchors, values)
     return result
 

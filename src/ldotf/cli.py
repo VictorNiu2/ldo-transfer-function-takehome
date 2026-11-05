@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from . import analysis, config, experiment, model, simulate, validation, workflows
+from . import analysis, config, experiment, model, simulate, validation, whatif, workflows
 
 _COMMANDS = {
     "analyze": "Build the nominal model and compare it with nominal AC",
@@ -16,6 +16,7 @@ _COMMANDS = {
     "compare-llm": "Compare an archived LLM response with the tool and ngspice",
     "experiment": "Run the load-step applicability experiment",
     "verify": "Recheck a finished run's ledger, order and frozen files",
+    "whatif": "Map peaking across Cout and ESR from a finished run, with spot checks",
     "all": "Reproduce everything in a fresh directory",
 }
 _CHECKED_ERRORS = (config.ConfigError, model.ModelError, analysis.AnalysisError,
@@ -54,6 +55,17 @@ def _print_experiment(summary: dict[str, Any]) -> None:
     print(f"baseline valid: {summary['baseline_valid']}")
 
 
+def _print_whatif(summary: dict[str, Any]) -> None:
+    lowest = summary["lowest_damping"]
+    print(f"{summary['grid']['points']} points in {summary['sweep_seconds']:.1f} s; "
+          f"one ngspice AC run takes {summary['mean_ac_seconds_per_point']:.1f} s")
+    print(f"lowest damping {lowest['damping']:.3f} at {lowest['cout_f'] * 1e6:.3g} uF, "
+          f"{lowest['esr_ohm'] * 1e3:.3g} milliohm")
+    for spot in summary["spot_checks"]:
+        print(f"check {spot['cout_f'] * 1e6:.3g} uF, {spot['esr_ohm'] * 1e3:.3g} milliohm: "
+              f"{spot['max_db_error']:.5f} dB, {spot['max_deg_error']:.5f} deg")
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="ldotf", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -67,6 +79,10 @@ def _parser() -> argparse.ArgumentParser:
             command.add_argument("--variant", required=True)
         if name == "all":
             command.add_argument("--llm-archive", type=Path, required=True)
+        if name == "compare-llm":
+            command.add_argument("--llm-archive", type=Path, help="defaults to <out>/llm")
+        if name == "whatif":
+            command.add_argument("--run", type=Path, required=True, help="finished run directory")
     return parser
 
 
@@ -83,7 +99,7 @@ def _run(arguments: argparse.Namespace) -> None:
     elif arguments.command == "validate":
         _print_comparison(arguments.variant, validation.validate(conditions, arguments.variant, out))
     elif arguments.command == "compare-llm":
-        _print_llm(validation.compare_llm(conditions, out / "llm", out))
+        _print_llm(validation.compare_llm(conditions, arguments.llm_archive or out / "llm", out))
     elif arguments.command == "experiment":
         _print_experiment(experiment.run(conditions, out))
     elif arguments.command == "verify":
@@ -91,6 +107,8 @@ def _run(arguments: argparse.Namespace) -> None:
         print(f"ledger verified: {result['ledger_entries']} entries")
         for variant, manifest_hash in result["variants"].items():
             print(f"{variant}: frozen files, code and order verified ({manifest_hash[:12]})")
+    elif arguments.command == "whatif":
+        _print_whatif(whatif.run(conditions, arguments.run, out))
     else:
         summary = validation.reproduce(conditions, arguments.llm_archive, out)
         for variant, result in summary["variants"].items():

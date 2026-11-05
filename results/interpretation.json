@@ -1,0 +1,123 @@
+{
+  "cases": {
+    "A": {
+      "esr_zero_hz": 2652582.3848649226,
+      "first_internal_zero_hz": 722318.1664678927,
+      "inductance_at_1mhz_nh": 54.4929031461881,
+      "inductance_nh": 54.37607489544782,
+      "lc_resonance_hz": 623053.8458348503,
+      "peak_over_dc": 1.3667532785154148,
+      "pole_damping": 0.5454203512465852,
+      "pole_natural_hz": 694129.5254272138,
+      "r_over_l_hz": 587928.7888891844,
+      "real_z_at_1mhz_ohm": 0.11320898785207188,
+      "real_z_at_3mhz_ohm": -0.596990333430392,
+      "resistance_ohm": 0.20086878382011245,
+      "rl_model_vs_full": {
+        "max_db": 1.0093564463691431,
+        "max_deg": 5.430953179691275
+      }
+    },
+    "B": {
+      "esr_zero_hz": 1591549.4309189534,
+      "first_internal_zero_hz": 722318.1664678927,
+      "inductance_at_1mhz_nh": 54.4929031461881,
+      "inductance_nh": 54.37607489544782,
+      "lc_resonance_hz": 682521.2918081875,
+      "peak_over_dc": 1.3747548212985876,
+      "pole_damping": 0.6083225348814577,
+      "pole_natural_hz": 785869.6727015993,
+      "r_over_l_hz": 587928.7888891844,
+      "real_z_at_1mhz_ohm": 0.11320898785207188,
+      "real_z_at_3mhz_ohm": -0.596990333430392,
+      "resistance_ohm": 0.20086878382011245,
+      "rl_model_vs_full": {
+        "max_db": 1.1507270438608455,
+        "max_deg": 6.291273409688363
+      }
+    },
+    "C": {
+      "esr_zero_hz": 3183098.8618379068,
+      "first_internal_zero_hz": 690786.4256280867,
+      "inductance_at_1mhz_nh": 29.104038062229545,
+      "inductance_nh": 29.038827737382473,
+      "lc_resonance_hz": 933964.9783176893,
+      "peak_over_dc": 2.8429918122089735,
+      "pole_damping": 0.3326796219754727,
+      "pole_natural_hz": 1029309.8538040852,
+      "r_over_l_hz": 566402.2081147361,
+      "real_z_at_1mhz_ohm": 0.055965812313025755,
+      "real_z_at_3mhz_ohm": -0.3280346163616254,
+      "resistance_ohm": 0.1033436714687528,
+      "rl_model_vs_full": {
+        "max_db": 2.546532042844673,
+        "max_deg": 12.952977381674197
+      }
+    },
+    "nominal": {
+      "esr_zero_hz": 3183098.8618379068,
+      "first_internal_zero_hz": 722318.1664678927,
+      "inductance_at_1mhz_nh": 54.4929031461881,
+      "inductance_nh": 54.37607489544782,
+      "lc_resonance_hz": 682521.2918081875,
+      "peak_over_dc": 1.6002130888780353,
+      "pole_damping": 0.47620597598554193,
+      "pole_natural_hz": 755784.8185013392,
+      "r_over_l_hz": 587928.7888891844,
+      "real_z_at_1mhz_ohm": 0.11320898785207188,
+      "real_z_at_3mhz_ohm": -0.596990333430392,
+      "resistance_ohm": 0.20086878382011245,
+      "rl_model_vs_full": {
+        "max_db": 1.261386809438922,
+        "max_deg": 6.708634169748918
+      }
+    }
+  },
+  "divider_rc_estimate_hz": 2317309.9169583637,
+  "divider_sensitivity": [
+    {
+      "main_pair_damping": 0.3595289821306567,
+      "main_pair_hz": 728469.7808857494,
+      "real_mode_hz": 1687125.1817544142,
+      "scale": 2.0
+    },
+    {
+      "main_pair_damping": 0.47620597598554193,
+      "main_pair_hz": 755784.8185013392,
+      "real_mode_hz": 3135520.6742405468,
+      "scale": 1.0
+    },
+    {
+      "main_pair_damping": 0.5340664554139067,
+      "main_pair_hz": 751626.6140173997,
+      "real_mode_hz": 6343790.666717771,
+      "scale": 0.5
+    },
+    {
+      "main_pair_damping": 0.5596361054855317,
+      "main_pair_hz": 745655.758842319,
+      "real_mode_hz": 12905231.679798743,
+      "scale": 0.25
+    }
+  ],
+  "fb_capacitance_f": 3.4340452679026564e-13,
+  "hand_estimates": {
+    "C": {
+      "amplifier_gain": 70.07499606260828,
+      "gate_capacitance_f": 2.797772279944956e-12,
+      "gm_ota_s": 0.0008164470932890687,
+      "gm_pass_s": 0.214087021916691,
+      "inductance_estimate_nh": 24.00961708800891,
+      "resistance_estimate_ohm": 0.09998568726305328
+    },
+    "nominal": {
+      "amplifier_gain": 70.76114941802147,
+      "gate_capacitance_f": 2.6542416653937067e-12,
+      "gm_ota_s": 0.0008240154701370775,
+      "gm_pass_s": 0.1096997731325544,
+      "inductance_estimate_nh": 44.0443927531235,
+      "resistance_estimate_ohm": 0.1932371621221393
+    }
+  },
+  "label": "post-reference interpretation; nothing here is a prediction"
+}
